@@ -19,5 +19,6 @@ await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 
 ## Cadence
 
+- Chaque jour : [[📥Inbox]], pour rattacher quelques notes sans déplacer les fichiers ni créer de projet inutile.
 - Chaque semaine : [[GTD - Sprint]], puis [[GTD - Contrôles#Étapes]] et [[GTD - Contrôles#Rattachements et statuts]].
 - Chaque mois : [[GTD - Portefeuille]], puis [[GTD - Contrôles#Projets]] et [[GTD - Contrôles#Objectifs, domaines et routines]].

@@ -1,0 +1,56 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("pages") || file.inFolder("fleeting")'
+    - '!file.inFolder("pages/4. Archives")'
+    - '!file.hasTag("archived")'
+    - 'type != "GTD-RaisonDetre" && type != "GTD-Vision" && type != "GTD-Objectif" && type != "GTD-Domaine" && type != "GTD-Projet" && type != "GTD-Etape" && type != "GTD-ProjetMonolithe" && type != "GTD-Routine"'
+properties:
+  file.name:
+    displayName: Note
+  type:
+    displayName: Type
+  topic:
+    displayName: Topic
+  parent:
+    displayName: Parent existant
+  gtd_projet:
+    displayName: Projet GTD
+  gtd_objectif:
+    displayName: Objectif GTD
+  gtd_domaine:
+    displayName: Domaine GTD
+views:
+  - type: table
+    name: À trier
+    filters:
+      and:
+        - 'topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty()'
+    order:
+      - file.name
+      - type
+      - topic
+      - parent
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: GTD sans Topic
+    filters:
+      and:
+        - 'topic.isEmpty()'
+        - '!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty()'
+    order:
+      - file.name
+      - type
+      - topic
+      - parent
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+    sort:
+      - property: file.name
+        direction: ASC

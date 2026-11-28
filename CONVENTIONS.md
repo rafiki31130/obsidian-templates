@@ -32,9 +32,12 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 ### Concept "inbox note"
 
-**N'existe pas dans ce workflow.** Il n'y a pas de dossier inbox ni de note inbox. Les tâches rapides vont dans le journal du jour. Les notes libres vont dans `pages/`.
+L'Inbox est désormais une **vue de tri**, [[📥Inbox]], et non un dossier de capture. Les tâches rapides restent dans le journal du jour ; les notes restent dans `pages/` et les captures dans `fleeting/`.
+
+La base `GTD.Inbox.base` propose « À trier » (notes ordinaires sans Topic ni rattachement GTD explicite) et « GTD sans Topic » (notes ordinaires déjà rattachées, dont le Topic est à apprécier). Elle exclut les archives et les objets GTD du référentiel, suivis dans [[GTD - Contrôles]]. `parent` reste un contexte visible, sans être assimilé automatiquement à un lien GTD. Les liens du corps et les liens entrants ne sont pas évalués. Aucun classement ni archivage n'est automatique. Mode d'emploi et périmètre détaillés dans [[📥Inbox]].
 
 ---
+
 
 ## Hiérarchie des notes
 
@@ -403,22 +406,17 @@ Depuis l'interface Obsidian, utiliser le bouton de sélection de type (disponibl
 
 ## Ressources clés
 
-| Fichier | Rôle |
-|---------|------|
-| `resources/✅Tasks.md` | Vue globale de toutes les tâches `#Todo` |
-| `resources/🛠️Projets.base` | Base Obsidian listant tous les projets par statut |
-| `resources/📥Inbox.md` | *(non utilisé dans ce workflow)* |
-| `templates/type_Props-Projet.md` | Template frontmatter projet |
-| `templates/Props-Archived.md` | Template archivage |
-| `templates/Props-AddToJournal.md` | Template « Add to journal » (`date:` du jour) |
-| `templater/Script_GenerateTypeTemplates.md` | Génère les templates `type_*` manquants |
-| `resources/Relations.base` | Notes connexes d'une page (vues *All*, *Projects*, *Meetings*, *Ops*, *Knowledge*) |
-| `resources/Deadlines.base` | Échéances (vues *Upcomming*, *All*, *Topic*) |
-| `resources/Splunk.base` | Fiches Splunk (vues *All*, *Application*, *Related*) |
-| `templater/Script_CreateTopicPages.md` | Crée les pages Topic manquantes et convertit `topic:` en liens |
-| `templates/Page-Journal.md` | Template journal quotidien |
-| `properties/statut/` | Fichiers de définition des valeurs de statut |
-| `properties/type/` | Fiches de définition des valeurs de `type` (une par type) |
+- `r_templates/resources/✅Tasks.md` : vue globale des tâches `#Todo`.
+- `r_templates/resources/🛠️Projets.base` : base des projets historiques ; les projets modernes utilisent `GTD.Projets.base`.
+- `r_templates/resources/📥Inbox.md` : tri quotidien des notes, avec `r_templates/resources/bases/GTD.Inbox.base` ; ce n'est pas un dossier de capture.
+- `type_Props-Projet.md` : ancien modèle projet ; modèles modernes `type_GTD-*.md`.
+- `Props-Archived.md` : archivage ; `Props-AddToJournal.md` : lien vers le journal du jour.
+- `Script_GenerateTypeTemplates.md` : génération des modèles de types manquants.
+- `Relations.base` : notes connexes ; `Deadlines.base` : échéances ; `Splunk.base` : fiches Splunk.
+- `Script_CreateTopicPages.md` : création des pages Topic manquantes et conversion des valeurs en liens.
+- `Page-Journal.md` : modèle du journal quotidien.
+- `properties/type/` : types historiques ; `r_templates/resources/bases_properties/` : schémas et types modernes.
+
 
 ## Pages de pilotage GTD
 
