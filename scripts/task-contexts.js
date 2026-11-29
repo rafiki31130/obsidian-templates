@@ -6,6 +6,9 @@ function taskLineLinks(text) {
     for (let at = 0; at < text.length;) {
         if (text[at] === '\\') { at += 2; continue; }
         if (text[at] === '`') { at = afterCode(at); continue; }
+        // Même famille externe que le filtre des liens, seulement entre chevrons.
+        const external = text[at] === '<' && /^<(?:[a-z][a-z0-9+.-]*:|\/\/)[^\s<>]*>/i.exec(text.slice(at));
+        if (external) { at += external[0].length; continue; }
         const wiki = /^\[\[([^\]\n]+)\]\]/.exec(text.slice(at));
         if (wiki) { links.push(wiki[1].split('|')[0]); at += wiki[0].length; continue; }
         if (text[at] !== '[') { at++; continue; }
