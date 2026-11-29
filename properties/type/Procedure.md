@@ -16,7 +16,7 @@ Template d'application : `templates/type_Procedure.md`.
 
 - `type: Procedure`
 - `parent:` lien facultatif vers le projet ou système auquel la procédure s’applique
-- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` classement transverse facultatif si un `parent` est renseigné. Minimum sous `pages/`, hors archives, hubs et notes techniques : `topic` OU `parent` ; `relations` seul ne suffit pas. Hors `pages/`, ce minimum n’est pas requis ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 
 Corps : Prérequis · Étapes (liste numérotée) · Vérification.
 
