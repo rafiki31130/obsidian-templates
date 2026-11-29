@@ -60,12 +60,6 @@ Les noms historiques des vues ci-dessous ne rétablissent pas une obligation de 
 - Distinguer propriété renseignée, cible résolue et cible correctement typée. Les liens du corps ou entrants ne fabriquent pas un rattachement explicite.
 - Préserver les parents réels, les auto-liens et les anciens liens GTD ; aucune migration de masse n’est déduite de ce tri.
 
-## À trier candidate
-
-Vue expérimentale indépendante, définie dans [[GTD.Inbox.base]]. Ce n’est ni un contrôle du minimum générique, ni une obligation de Topic, ni une règle de multirattachement GTD sur les notes ordinaires. Sortir de cette candidate ne prouve pas la complétude structurelle d’un objet GTD.
-
-![[GTD.Inbox.base#À trier candidate]]
-
 ## Topics transversaux
 
 Le fichier [[GTD.Topics.base]] conserve son chemin historique. Le type `Topic` reste hors GTD et son domaine est facultatif. Les fiches `GTD-Domaine` sont aussi des Topics légitimes et portent systématiquement leur propre lien dans `topic`, sans type supplémentaire. Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321
