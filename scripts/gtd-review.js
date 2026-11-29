@@ -16,6 +16,7 @@ function buildGtdReview(pages, resolvePath) {
     const isProject = p => ['GTD-Projet', 'GTD-ProjetMonolithe'].includes(p.type);
     const isStep = p => p.type === 'GTD-Etape';
     const isRoutine = p => p.type === 'GTD-Routine';
+    const isTopic = p => p.type === 'Topic';
     const routineOpen = r => ['1.en_essai', '2.active'].includes(r.gtd_statut_routine);
     const isActiveProject = p => isProject(p) && !archived(p) && ['2.actif','4.delegation_agent'].includes(p.gtd_statut_projet);
     const isOpen = p => !['8.termine', '9.abandonne'].includes(p.gtd_statut_projet);
@@ -97,6 +98,10 @@ function buildGtdReview(pages, resolvePath) {
         if (!archived(domain) && !active.length && !goals.length && !kept.length) add('domaine_sans_engagement','horizons','Domaines sans objectif, projet ni routine actifs',domain,'Vérifier pendant la revue si la responsabilité est suffisamment entretenue.');
         if (archived(domain) && (active.length || kept.length)) add('domaine_archive_actif','horizons','Domaines archivés avec projets ou routines actifs',domain,[...active, ...kept].map(p => p.file.name).join(' · '));
     }
+    // Topics : branche documentaire d'un domaine, sans statut ni engagement actif.
+    for (const t of all.filter(p => isTopic(p) && !archived(p))) {
+        if (!targets(t,'gtd_domaine').some(d => d.type === 'GTD-Domaine')) add('topic_sans_domaine','horizons','Topics sans domaine valide',t,'Renseigner au moins un lien gtd_domaine vers un domaine existant. L’auto-lien topic et le parent ne remplacent pas ce rattachement.');
+    }
     // Routines : tenue d'un domaine, revue chaque mois au Portefeuille. La fréquence est portée par la tâche récurrente 🔁.
     for (const r of routines) {
         if (!targets(r,'gtd_domaine').some(d => d.type === 'GTD-Domaine')) add('routine_sans_domaine','horizons','Routines sans domaine valide',r,'Renseigner le domaine dont la routine tient le niveau.');
@@ -107,7 +112,7 @@ function buildGtdReview(pages, resolvePath) {
     const allowedTypes = (p, field) => isRoutine(p) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
     const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.delegation_agent','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.a_preparer','2.prete','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};
     for (const p of all.filter(p => !archived(p))) {
-        const gtd = String(p.type || '').startsWith('GTD-');
+        const gtd = String(p.type || '').startsWith('GTD-') || isTopic(p);
         const filled = Object.keys(fields).filter(k => clean(p[k]).length);
         if (!gtd && filled.length > 1) add('note_multirattachement','rattachements','Notes ordinaires avec plusieurs rattachements GTD',p,filled.join(' · '));
         for (const field of filled) for (const link of links(p,field)) {
