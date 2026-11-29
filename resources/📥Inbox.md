@@ -3,70 +3,68 @@
 
 # Inbox : trier les notes
 
-Cette page rassemble les notes à rattacher, sans les déplacer. Les tâches rapides restent dans le journal du jour ; les captures restent dans `pages/` ou `fleeting/`.
+L’Inbox est une vue de tri, pas un dossier de capture. Les tâches rapides restent dans le journal ; les captures restent dans `pages/` ou `fleeting/`. Aucune vue ne classe, déplace ou supprime automatiquement une note.
 
 ## Tri quotidien
 
-- **Note ordinaire, Log ou ressource** : un `parent`, une `relations` ou un `gtd_topic` suffit. Ne pas imposer un champ GTD supplémentaire. Choisir selon le sens : hiérarchie, lien transversal ou sujet.
-- **Objet GTD** : compléter le rattachement GTD attendu pour son type, selon la liste ci-dessous. `parent`, `relations` et le contexte documentaire `gtd_topic` ne compensent pas son absence. Un Log lié à un projet reste un Log.
-- **Action** : tâche `#Todo` dans le journal, avec le lien utile ; les checklists restent dans leur note.
-- **Archive** : utiliser le bouton existant seulement après avoir décidé que la note n'est plus à trier.
+- **Toute note de contenu, y compris GTD** : au moins un `topic` explicite. Un parent, des relations ou un lien GTD ne dispensent pas du Topic. Les hubs, notes techniques et journaux sont exclus de cette obligation.
+- **Note ordinaire, Log, Meeting, Pensées ou fleeting** : `parent` direct et `relations` sont libres ; aucun formalisme GTD ni règle de multirattachement GTD ne s’applique. Conserver les anciens liens GTD sans migration destructive.
+- **Objet GTD** : compléter aussi les propriétés et le rattachement attendus de son type. Un auto-lien ou un `parent` vers soi n’est pas un ascendant réel.
+- **Topic** : sujet transversal hors GTD, type `Topic` et propriété `topic`. Son domaine est facultatif ; un `parent` direct et un éventuel `gtd_domaine` existant sont préservés. L’auto-topic n’est pas un rattachement à un domaine.
+- **Action** : tâche `#Todo` avec le lien utile ; les checklists locales restent dans leur note. L’archivage relève d’une décision, pas d’une disparition automatique de l’Inbox.
 
 ## À trier
 
-Cette vue réunit les notes ordinaires sans rattachement et les fiches GTD dont le rattachement attendu est vide. Elle conserve le tri par type puis par nom.
+Notes de contenu sans Topic et objets GTD dont le rattachement attendu manque. Ne pas inventer de Topic : la note reste à trier tant que son sujet pertinent n’a pas été identifié. Un Topic sans domaine n’est pas un objet GTD incomplet.
 
 ![[GTD.Inbox.base#À trier]]
 
 ## Rattachements GTD attendus
 
+Le formalisme est limité aux huit types suivants :
+
+- **Raison d’être** : racine, sans rattachement supérieur obligatoire.
 - **Vision** : `gtd_raison_detre`.
-- **Domaine** : `gtd_vision`.
+- **Domaine** : au moins `gtd_vision` **ou** `gtd_raison_detre` ; les deux sont possibles.
 - **Objectif** : au moins `gtd_vision` ou `gtd_domaine`.
 - **Projet et monolithe** : au moins `gtd_objectif` ou `gtd_domaine`.
-- **Étape** : `gtd_projet`.
-- **Routine** : `gtd_domaine` ; son éventuel projet d'installation ne suffit pas.
-- **Topic (`GTD-Topic`)** : `gtd_domaine` ; son auto-lien `gtd_topic` ne suffit pas.
-- **Raison d'être** : racine du modèle, sans parent obligatoire.
+- **Étape** : `gtd_projet`, vers un projet GTD, pas un monolithe.
+- **Routine** : `gtd_domaine` ; son projet d’installation ne suffit pas.
 
-Vue ciblée des mêmes fiches GTD que dans « À trier » :
+`parent`, `relations`, `topic` et les auto-liens d’identité ne compensent pas l’absence du rattachement supérieur requis.
 
 ![[GTD.Inbox.base#GTD à rattacher]]
 
-## Déjà liées au GTD, sans Topic
+## Notes de contenu sans Topic
 
-Vue complémentaire facultative des notes ordinaires ayant un rattachement GTD, sans `parent`, `relations` ni `gtd_topic`. Ce n'est pas une anomalie. Un parent ou une relation suffit à sortir de cette vue.
+Ce classement transverse est obligatoire pour le contenu, pas seulement pour les notes liées au GTD. Le nom historique de la vue suivante ne limite pas la règle aux objets GTD. Un `parent` ou des `relations` ne suffit pas à sortir du tri thématique.
+
+![[GTD.Inbox.base#Informations sans Topic]]
 
 ![[GTD.Inbox.base#GTD sans Topic]]
 
 ## Périmètre et limites
 
-- Périmètre commun actuel de la base : notes Markdown de `pages/`, ainsi que de `bases/` lorsque leur chemin contient `GTD`. Les captures restent possibles dans `fleeting/`, mais ce dossier n'est pas sélectionné par ce filtre commun.
-- Archives (`pages/4. Archives/`, tag `archived`) et hubs exclus ; les chemins hors du périmètre commun, notamment corbeille, modèles et miroirs, ne sont pas sélectionnés.
-- Les fiches GTD non archivées sont vérifiées indépendamment de leur statut, y compris attente ou pause ; cette règle de tri ne change pas les alertes de [[GTD - Contrôles]].
-- Contrôle des propriétés **renseignées**, pas de l'existence ni du type des cibles. Les liens cassés ou mal typés relèvent des contrôles de cohérence. Les liens du corps et entrants ne sont pas analysés ici.
-- Aucun parent n'est choisi automatiquement ; aucune note n'est classée, déplacée ou modifiée par cette vue.
-
-Retour : [[GTD - Pilotage]] · [[GTD - Contrôles]]
+- Les règles visent les notes de contenu, y compris les captures fleeting et les fiches GTD. Hubs (`hub`, ancienne casse `Hub`), notes techniques et journaux sont exclus du tri Topic ; modèles, miroirs, corbeille et archives restent hors tri actif.
+- Les filtres de [[GTD.Inbox.base]] définissent la portée effectivement sélectionnée. La lecture de cette documentation ne prouve ni l’exécution native des vues ni la synchronisation des clients.
+- Les fiches GTD non archivées restent à compléter indépendamment de leur statut. Cette règle de tri ne change pas les alertes d’attente ou de pause de [[GTD - Contrôles]].
+- Distinguer propriété renseignée, cible résolue et cible correctement typée. Les liens du corps ou entrants ne fabriquent pas un Topic explicite et ne choisissent pas un rattachement à la place de Christian.
+- Préserver les parents réels et les anciens liens ; aucune migration de masse n’est déduite de cette règle de tri.
 
 ## À trier candidate
 
-Vue expérimentale indépendante des règles par type ci-dessus : notes Markdown du périmètre commun de la base dont **aucun** des champs `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`, `gtd_routine`, `gtd_topic` n'est renseigné. `parent`, `relations`, le type et le statut ne jouent aucun rôle dans ce filtre. Un seul de ces sept champs rempli suffit à sortir de cette vue, y compris le seul `gtd_topic`.
+Vue expérimentale indépendante : absence simultanée de `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`, `gtd_routine` et `topic`. `parent` et `relations` ne jouent aucun rôle dans ce critère ; les exclusions communes restent appliquées.
 
-Les exclusions communes de la base restent appliquées. Cette vue candidate n'est pas un contrôle de conformité et ne remplace pas les vues existantes.
+Un de ces champs rempli peut faire sortir de la candidate sans satisfaire le tri normal. Ce n’est ni un contrôle de conformité ni une règle de multirattachement GTD sur les notes ordinaires.
 
 ![[GTD.Inbox.base#À trier candidate]]
 
-## Topics et informations à classer
+## Topics transversaux
 
-Les Topics portent le type `GTD-Topic` et appartiennent au modèle GTD documentaire. Ils sont enfants de domaines par `gtd_domaine`. Un Topic sans domaine remonte dans « À trier » et « GTD à rattacher », même si son auto-lien `gtd_topic` est renseigné.
+Le fichier [[GTD.Topics.base]] conserve son chemin historique, mais la collection `Topic` est hors GTD. L’absence de domaine y reste une exploration facultative, pas une anomalie à corriger pour sortir de l’Inbox.
 
-![[GTD.Topics.base#Sans domaine]]
+Définitions : [[r_templates/properties/type/Topic|Topic]] · [[r_templates/resources/bases_properties/Commun/topic|topic]]. Retour : [[GTD - Pilotage]] · [[GTD - Contrôles]].
 
-Une information qui n'entre dans aucun Topic appelle une décision : est-elle inutile, ou le Topic / domaine pertinent reste-t-il à identifier ? Aucune suppression n'est automatique. La vue suivante repère seulement l'absence de **contexte `gtd_topic` explicite** ; elle ne valide ni les cibles ni le contexte hérité. Lire le contexte, notamment le parent, avant de conclure.
+Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
-![[GTD.Inbox.base#Informations sans Topic]]
-
-Les hubs (`type: hub`, ancienne casse `Hub`) sont réservés aux pages de dossiers de bases et exclus de toutes les vues de l'Inbox, y compris la candidate. La candidate conserve son critère expérimental distinct, fondé sur les sept champs explicitement énumérés, dont `gtd_topic`. Ce dernier est un contexte documentaire, pas un rattachement métier ; il peut coexister avec `gtd_projet` ou `gtd_routine` sans multirattachement métier.
-
-Nommage aligné le 29 novembre 2026 : propriété `gtd_topic`, type `GTD-Topic`. Les noms des vues restent inchangés. Les cibles historiques vers des domaines sont préservées sous la clé migrée.
+Les consignes antérieures du 29 novembre sur les Topics GTD, leur domaine obligatoire et le caractère facultatif du classement Topic sont remplacées par cette décision.

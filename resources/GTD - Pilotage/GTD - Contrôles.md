@@ -5,7 +5,7 @@ Tous les signalements de cohérence, par famille. Ce sont des points à examiner
 
 ## Projets
 
-Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Le lien `gtd_topic` fournit un contexte documentaire indépendant du rattachement métier ; ses cibles historiques vers des domaines sont préservées.
+Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Le classement transverse `topic` est requis pour les notes de contenu, y compris GTD, mais ne remplace pas le domaine ou l’objectif du projet. Ses cibles historiques sont préservées.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "projets" });
@@ -23,20 +23,19 @@ await dv.view("r_templates/scripts/gtd-review", { section: "etapes" });
 
 ## Objectifs, domaines et routines
 
-Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une tâche récurrente 🔁 ouverte.
+Un domaine se rattache à une vision (`gtd_vision`) ou directement à une raison d’être (`gtd_raison_detre`) ; l’un des deux suffit. Son auto-lien et son auto-parent ne sont pas des ascendants réels. Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une tâche récurrente 🔁 ouverte.
 
-Les Topics (`GTD-Topic`) font partie de la branche documentaire du modèle : chacun doit avoir au moins un `gtd_domaine` valide. Leur auto-lien `gtd_topic` ne suffit pas. Les Topics sans domaine valide sont signalés ici ; un Topic n'ajoute aucune charge et ne constitue pas à lui seul un engagement actif du domaine.
+Les Topics sont transversaux et hors GTD (`type: Topic`, propriété `topic`). Leur domaine est facultatif ; un `parent` direct ou un ancien `gtd_domaine` peut être conservé. Un Topic sans domaine n’est pas une incohérence GTD. Son auto-topic n’est pas un rattachement à un domaine. Les Topics ne comptent ni dans la charge ni comme engagement actif d’un domaine.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
 ```
 
-![[GTD.Topics.base#Sans domaine]]
 
 
 ## Rattachements et statuts
 
-Liens inexistants ou de mauvais type, statuts manquants ou inconnus. Le rattachement métier GTD unique concerne les notes ordinaires ; un projet peut avoir à la fois un domaine et un objectif. Le contexte documentaire `gtd_topic` est indépendant : il ne compte pas dans ce multirattachement et peut coexister avec `gtd_projet` ou `gtd_routine`.
+Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce formalisme vise uniquement les huit types GTD. Un projet peut avoir à la fois un domaine et un objectif. Les notes ordinaires gardent librement `parent`, `relations` et leurs anciens liens GTD ; aucun contrôle de multirattachement GTD ne leur est imposé. `topic` relève du classement transverse de [[📥Inbox]], pas d’un workflow GTD.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
@@ -45,3 +44,5 @@ await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
 ## Notes de revue
 
 
+
+Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
