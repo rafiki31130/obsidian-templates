@@ -1,7 +1,7 @@
 filters:
   and:
     - file.ext == "md"
-    - 'type != "hub" && type != "Hub"'
+    - type != "hub" && type != "Hub"
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
     - or:
@@ -113,8 +113,8 @@ views:
       - gtd_domaine
       - gtd_vision
       - gtd_raison_detre
-      - parent
       - gtd_routine
+      - parent
     sort:
       - property: gtd_domaine
         direction: ASC
@@ -123,12 +123,12 @@ views:
       - property: file.name
         direction: ASC
     columnSize:
-      file.name: 478
+      file.name: 366
   - type: table
     name: Informations sans Topic
     filters:
       and:
-        - '!formula.objet_gtd && topic.isEmpty()'
+        - "!formula.objet_gtd && topic.isEmpty()"
     order:
       - file.name
       - type
