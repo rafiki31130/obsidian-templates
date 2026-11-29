@@ -1,11 +1,13 @@
 filters:
   and:
     - file.ext == "md"
-    - |-
-      file.inFolder("pages") ||
-      file.inFolder("bases/")
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
+    - or:
+        - file.inFolder("pages")
+        - and:
+            - file.inFolder("bases")
+            - file.path.contains("GTD")
 formulas:
   objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine"
   rattachement_gtd_manquant: (type == "GTD-Vision" && gtd_raison_detre.isEmpty()) || (type == "GTD-Domaine" && gtd_vision.isEmpty()) || (type == "GTD-Objectif" && gtd_vision.isEmpty() && gtd_domaine.isEmpty()) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && gtd_objectif.isEmpty() && gtd_domaine.isEmpty()) || (type == "GTD-Etape" && gtd_projet.isEmpty()) || (type == "GTD-Routine" && gtd_domaine.isEmpty())
@@ -53,6 +55,8 @@ views:
         direction: ASC
       - property: file.name
         direction: ASC
+    columnSize:
+      note.type: 113
   - type: table
     name: GTD sans Topic
     filters:
