@@ -16,9 +16,10 @@ Template d'application : `templates/type_Concepts.md`.
 
 - `type: Concepts`
 - `parent:` lien direct facultatif vers la note parente ; pas d’auto-parent sur ce type hors GTD
-- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 
 Corps : Définition · Exemples · Sources.
+
 
 ## Différence avec les autres types
 

@@ -16,7 +16,7 @@ Template d'application : `templates/type_SplunkLookup.md`.
 
 - `type: SplunkLookup`
 - `parent:` lien facultatif vers l’application ou le projet de rattachement
-- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `external reference:` nom ou URL de l'objet dans Splunk
 
 Corps : Summary · Fields (tableau) · Populated by · Related `![[Splunk.base#Related]]` (recherches et dashboards qui citent le lookup).

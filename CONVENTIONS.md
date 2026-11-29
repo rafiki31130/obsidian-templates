@@ -34,17 +34,18 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 L’Inbox est une **vue de tri**, [[📥Inbox]], pas un dossier de capture. Les tâches restent dans le journal et les captures dans `pages/` ou `fleeting/`.
 
-**Toute note de contenu, y compris GTD, doit avoir au moins un `topic` explicite.** Hubs, notes techniques et journaux sont exclus. Un parent, une relation ou un ancien lien GTD ne remplace pas ce classement. Une note sans Topic reste à trier ; ne pas inventer de sujet ni déduire une suppression.
+**Seules les notes de contenu sous `pages/`, y compris GTD, doivent avoir au moins un `topic` explicite**, hors archives, hubs et notes techniques. Un parent, une relation ou un ancien lien GTD ne remplace pas ce classement dans ce périmètre. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Ne pas inventer de sujet ni déduire une suppression.
 
 Une note ordinaire (Log, Meeting, Pensées, fleeting…) utilise librement `parent` et `relations`, sans formalisme GTD obligatoire. Préserver ses anciens liens `gtd_*`, sans migration destructive et sans règle de multirattachement GTD sur ces notes.
 
-Pour les huit types GTD, compléter aussi le rattachement propre au type : Vision → `gtd_raison_detre` ; Domaine → `gtd_vision` **ou** `gtd_raison_detre` ; Objectif → `gtd_vision` ou `gtd_domaine` ; Projet/Monolithe → `gtd_objectif` ou `gtd_domaine` ; Étape → `gtd_projet` ; Routine → `gtd_domaine`. La raison d’être est racine. Les auto-liens, le parent d’identité vers soi, `relations` et `topic` ne compensent pas l’absence d’un rattachement GTD supérieur attendu.
+Pour les huit types GTD, compléter aussi le rattachement propre au type : Vision → `gtd_raison_detre` ; Domaine → `gtd_vision` **ou** `gtd_raison_detre` ; Objectif → `gtd_vision` ou `gtd_domaine` ; Projet/Monolithe → `gtd_objectif` ou `gtd_domaine` ; Étape → `gtd_projet` ; Routine → `gtd_domaine`. La raison d’être est racine. Les auto-liens, le parent d’identité vers soi, `relations` et `topic` ne compensent pas l’absence d’un rattachement GTD supérieur attendu. Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif.
 
-« À trier » couvre donc le classement thématique manquant et les objets GTD incomplets. « GTD à rattacher » isole seulement ces objets GTD. Un Topic est hors GTD ; son domaine est facultatif. La vue de notes sans Topic est un tri obligatoire du contenu, non une simple vue facultative liée aux projets. Les vues ne classent ni ne déplacent automatiquement les notes. Les filtres de [[GTD.Inbox.base]] définissent le périmètre effectivement sélectionné, à distinguer des règles documentées ici et du rendu natif.
+« À trier » couvre donc le classement thématique manquant dans le seul périmètre `pages/` et, indépendamment, les objets GTD structurellement incomplets, y compris dans `bases/`. « GTD à rattacher » isole seulement ces objets GTD. Un Topic est hors GTD ; son domaine est facultatif. La vue de notes sans Topic est un tri du seul contenu sous `pages/`, hors archives, hubs et notes techniques ; elle ne signale pas l’absence de Topic dans les autres dossiers. Les vues ne classent ni ne déplacent automatiquement les notes. Les filtres de [[GTD.Inbox.base]] définissent le périmètre effectivement sélectionné, à distinguer des règles documentées ici et du rendu natif.
 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
 ---
+
 
 ## Hiérarchie des notes
 
@@ -237,12 +238,14 @@ Chaque dossier de données possède une note Markdown du même nom, qui intègre
 - Une étape peut être partagée entre plusieurs projets ; le lien `gtd_projet` accepte une liste.
 - Une routine (`GTD-Routine`) tient le niveau d’un domaine : `gtd_domaine` obligatoire, `gtd_objectif` facultatif, `gtd_statut_routine`. Elle ne porte ni fréquence, ni échéance, ni prédécesseurs, ni statut de projet ou d’étape : sa fréquence est celle de sa tâche récurrente. Le projet ou monolithe qui l’installe se référence dans `gtd_projet` ; une routine n’est pas une étape et ne compte ni au Sprint ni dans la charge. Elle porte sa tâche récurrente `#Todo 🔁` dans sa fiche (exception au journal du jour). Sa revue a lieu chaque mois au Portefeuille, sans propriété de date ni de verdict : la décision se consigne dans le journal des revues de la fiche.
 - Les notes ordinaires n’ont ni lien GTD obligatoire ni règle de multirattachement GTD. Conserver leurs anciens liens sans les migrer ou supprimer au nom du formalisme. Les objets GTD gardent leurs liens propres, y compris domaine et objectif ensemble sur un projet.
-- `topic` est un classement transverse hors GTD, requis sur toute note de contenu, y compris les fiches GTD ; hubs, notes techniques et journaux sont exclus.
+- `topic` est un classement transverse hors GTD, requis uniquement sur les notes de contenu sous `pages/`, y compris GTD, hors archives, hubs et notes techniques ; il est facultatif hors `pages/`, sans signalement de son absence.
+- Les contrôles structurels GTD restent indépendants : les objets GTD dans `bases/` restent contrôlés pour leur ascendant et leurs propriétés attendues.
 - Les critères de fin restent en texte et les dates ne changent pas. Les statuts modernes suivent le format numéro.description_snake_case défini ci-dessous.
 - Le type natif Obsidian de la propriété `type` est Texte, configuré une seule fois pour le vault.
 - Le corps d’une page commence par une ligne vide, après le frontmatter s’il existe. Chaque titre garde une ligne vide avant lui et une ligne prête à saisir après lui (vide, liste ou case à cocher suivant le cas).
 
 La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien contrat ne doit pas recréer les champs de classification supprimés.
+
 
 ## Frontmatter
 
@@ -258,7 +261,8 @@ Champs principaux : `type`, `statut`, `relations`, `tags`. Valeurs autorisées �
 
 ### Note classique (pages libres)
 
-**Pas de formalisme GTD obligatoire.** Les notes de contenu portent au moins un `topic` ; `parent` direct, `relations`, `tags` et titre personnalisé restent libres selon le besoin. Le template `Page-DynHierarchy` est appliqué par défaut par Templater à toute nouvelle page classique. Il propose systématiquement le choix du type (même action que le bouton `button-applytype` / `Script_ApplyType`) : les propriétés du template `type_*` choisi sont fusionnées avec `parent:` dans un frontmatter unique. Échap = page sans type.
+**Pas de formalisme GTD obligatoire.** Les notes de contenu sous `pages/`, hors archives, hubs et notes techniques, portent au moins un `topic` ; hors `pages/`, ce champ est facultatif et son absence n’est pas signalée. `parent` direct, `relations`, `tags` et titre personnalisé restent libres selon le besoin. Le template `Page-DynHierarchy` est appliqué par défaut par Templater à toute nouvelle page classique. Il propose systématiquement le choix du type (même action que le bouton `button-applytype` / `Script_ApplyType`) : les propriétés du template `type_*` choisi sont fusionnées avec `parent:` dans un frontmatter unique. Échap = page sans type.
+
 
 ### Journal (`journals/YYYY-MM-DD.md`)
 
@@ -276,7 +280,7 @@ Bouton `button-addjournal` (« Add to journal », présent sur les pages enfant 
 
 Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes propriétés et le même corps (les deux restent alignés). Les types codifiés GTD, CPT, RCT et SRC sont documentés sous `r_templates/resources/bases_properties/<Schéma>/type/` ; les types hors de ces familles, dont `Topic`, restent sous `properties/type/`. Principe : **structurer juste assez**. Chaque type ne porte que les propriétés qui servent une vue ou une recherche :
 
-- `topic:` liste de liens vers des `Topic`, classement transverse requis pour toute note de contenu, y compris GTD ; définition unique : [[r_templates/resources/bases_properties/Commun/topic|topic]] ; hubs, notes techniques et journaux sont exclus ;
+- `topic:` liste de liens vers des `Topic`, classement transverse requis uniquement sur les notes de contenu sous `pages/`, y compris GTD, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; définition unique : [[r_templates/resources/bases_properties/Commun/topic|topic]] ;
 - `parent:` lien direct facultatif vers le projet, dossier logique, système ou application de rattachement ; ne pas recopier une chaîne d’ascendants. Proposé sur Changement, Deadline, Documentation, Concepts, EntretienTech, Etude, Incident, Learning, Log, Meeting, Memento, Procedure, Projet, Reference, Scratch et les quatre types Splunk. Les types autonomes (Briefing, Journal, Pensées, Person, Recette et Topic) ne proposent pas ce champ par défaut ; il peut être renseigné si la note est explicitement créée comme enfant. La création ordinaire ne reprend jamais automatiquement la page active ; elle conserve la convention `Parent @ Enfant`.
 - `date: "[[YYYY-MM-DD]]"` (lien vers le journal du jour) sur les types datés : Briefing, Changement, EntretienTech, Incident, Journal, Log, Meeting, Pensées, Scratch ;
 - `person:` (liens) seulement là où il y a des interlocuteurs : Meeting, EntretienTech (et Person, qui se référence elle-même) ;
@@ -287,6 +291,7 @@ Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusio
 Le corps éventuel du template (sections à remplir, vues intégrées) est placé par `Page-DynHierarchy` en bas de page, avant `## Notes`, curseur sous la première section à remplir ; `Script_ApplyType` l'insère au curseur.
 
 Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour chaque valeur de `type:` du vault qui n'a pas encore de template (aucun template existant n'est écrasé), dans le dossier du plugin de base « Modèles » (`templates/`). Contenu de départ minimal, à personnaliser : `type` (text) et `topic` (liens, multitext).
+
 
 ### Vues intégrées (Bases)
 

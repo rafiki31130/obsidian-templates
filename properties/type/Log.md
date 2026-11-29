@@ -21,13 +21,14 @@ Template d'application : `templates/type_Log.md` (contient du code Templater : l
 - `type: Log`
 - `parent:` lien facultatif vers le projet ou page dont le Log suit l’activité
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers les personnes concernées
 - `rating:` note de 1 à 7
 - `tags:`
 - `gtd_routine:` lien(s) facultatif(s) vers une routine (`GTD-Routine`), sans remplacer le contexte documentaire ni le `parent` existant
 
 Corps : aucun (page libre, section Notes).
+
 
 ## Différence avec les autres types
 
