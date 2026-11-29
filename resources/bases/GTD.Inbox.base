@@ -56,6 +56,7 @@ views:
       - property: file.name
         direction: ASC
     columnSize:
+      file.name: 461
       note.type: 113
   - type: table
     name: GTD sans Topic
