@@ -17,7 +17,7 @@ Template d'application : `templates/type_EntretienTech.md`.
 - `type: EntretienTech`
 - `parent:` lien facultatif vers le projet ou dossier auquel l’entretien se rattache
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` classement transverse facultatif si un `parent` est renseigné. Minimum sous `pages/`, hors archives, hubs et notes techniques : `topic` OU `parent` ; `relations` seul ne suffit pas. Hors `pages/`, ce minimum n’est pas requis ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers le ou les interlocuteurs
 
 Corps : Contexte · Points abordés · Conclusion.

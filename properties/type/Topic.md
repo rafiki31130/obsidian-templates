@@ -6,7 +6,7 @@ type: Topic
 
 Un **Topic** est un sujet transversal qui organise les notes de contenu de tout type, y compris GTD. Il est hors du modèle d’action GTD et ne porte ni workflow, ni statut d’action, ni charge de travail.
 
-La propriété commune [[r_templates/resources/bases_properties/Commun/topic|topic]] classe les notes par sujet. L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Une note de contenu de `pages/` non classée reste à trier, sans Topic inventé.
+La propriété commune [[r_templates/resources/bases_properties/Commun/topic|topic]] classe les notes par sujet. Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas. Ne pas inventer un Topic pour une note déjà reliée par `parent`.
 
 ## Organisation
 
@@ -39,3 +39,5 @@ Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels
 Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
 
 Décision sur le rôle des domaines, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321
+
+Dernière décision de rattachement, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576615690066989251
