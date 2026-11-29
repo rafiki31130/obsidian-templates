@@ -12,7 +12,9 @@ Le classement thématique traverse les types de notes, y compris les huit types 
 
 ## Saisie et tri
 
-Chaque note de contenu doit avoir au moins un Topic explicite. Les hubs, notes techniques et journaux sont exclus de cette obligation. Une note sans Topic reste à trier, même avec un parent, des relations ou des liens GTD. Ne pas inventer de Topic pour la faire sortir de l’Inbox et ne pas en déduire une suppression.
+L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Une note de contenu sous `pages/` sans Topic reste à trier, même avec un parent, des relations ou des liens GTD. Ne pas inventer de Topic pour la faire sortir de l’Inbox et ne pas en déduire une suppression.
+
+Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif.
 
 Sur une fiche `Topic`, `topic` contient l’auto-lien et peut conserver les Topics parents utiles aux vues. L’auto-topic n’est pas un rattachement à un domaine. Le domaine d’un Topic est facultatif : un `parent` direct peut suffire à l’organiser ; un `gtd_domaine` existant est préservé et reste facultatif.
 
@@ -23,3 +25,5 @@ Restaurer la clé `topic` en préservant les valeurs et l’union des liens si l
 Les valeurs personnelles restent dans les notes de données, pas dans ce catalogue.
 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
+
+Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355

@@ -20,9 +20,10 @@ Template d'application : `templates/type_Deadline.md`.
 - `recurrence:` périodicité en texte libre (`1 an`, `6 mois`…), vide si unique
 - `notice_days:` préavis en jours (30 par défaut) : l'échéance remonte dans `Deadlines.base` quand `next_due` est à moins de `notice_days` jours
 - `action:` ce qu'il faut faire à l'échéance
-- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
+- `topic:` au moins un Topic pour une note de contenu sous `pages/`, hors archives, hubs et notes techniques ; facultatif hors `pages/`, sans signalement d’absence ; classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 
 Corps : aucun (page libre, section Notes).
+
 
 ## Différence avec les autres types
 

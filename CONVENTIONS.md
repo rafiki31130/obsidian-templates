@@ -521,7 +521,9 @@ Décision actuelle : https://discord.com/channels/1570093649499525302/1575236812
 
 Le type canonique est `Topic`, la propriété commune est `topic` et le modèle existant est `type_Topic.md`. Les Topics sont **hors GTD** et transversaux à toutes les notes. La base [[GTD.Topics.base]] garde son chemin historique ; son nom ne définit pas une appartenance GTD.
 
-Chaque note de contenu porte au moins un Topic, y compris les objets GTD. Hubs, notes techniques et journaux sont exclus. Les notes sans Topic restent à trier, sans rattachement inventé ni suppression automatique. Les loisirs, la curiosité et le plaisir sont des intérêts légitimes sans objectif productif.
+L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Les notes de contenu de `pages/` sans Topic restent à trier, sans rattachement inventé ni suppression automatique.
+
+Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif. Les loisirs, la curiosité et le plaisir sont des intérêts légitimes sans objectif productif.
 
 Le domaine d’un Topic est **facultatif**. Son organisation peut utiliser un `parent` direct ; conserver les parents existants et un éventuel `gtd_domaine`, sans exiger ce dernier. L’auto-topic identifie la fiche mais n’est pas un rattachement à un domaine. L’absence de domaine n’est pas une incohérence GTD sur un Topic. La vue « Sans domaine », si conservée, reste une exploration facultative.
 
@@ -529,15 +531,20 @@ Le domaine d’un Topic est **facultatif**. Son organisation peut utiliser un `p
 
 Références canoniques : [[r_templates/properties/type/Topic|Type Topic]] et [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]]. Restaurer la clé en conservant l’union des liens ; préserver les anciennes cibles vers des domaines sans retyper ou dupliquer ces domaines.
 
-La vue « À trier candidate » reste expérimentale, distincte de la règle normale : elle cherche l’absence simultanée des six champs `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`, `gtd_routine` et de `topic`. Sortir de cette candidate ne prouve ni un classement thématique suffisant ni la complétude d’un objet GTD.
+La vue « À trier candidate » reste expérimentale, distincte de la règle normale ; sa définition courante se lit dans [[GTD.Inbox.base]]. Ce n’est pas une alerte d’absence de Topic hors `pages/`. Sortir de cette candidate ne prouve ni un classement thématique suffisant dans `pages/` ni la complétude structurelle d’un objet GTD.
 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
 ### Décisions antérieures remplacées
 
+Précision finale du 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
+
+L’obligation Topic auparavant formulée pour toute note de contenu est restreinte à `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment `fleeting/`, `bases/`, `briefings/` et `journals/`, ce champ est facultatif et son absence n’est pas signalée. Les contrôles structurels GTD restent indépendants et couvrent notamment les objets GTD dans `bases/`.
+
 Les décisions du 25 novembre 2026 et les décisions antérieures du 29 novembre 2026 qui intégraient les Topics dans la branche documentaire GTD, imposaient un domaine au Topic, utilisaient `GTD-Topic` / `gtd_topic`, ou exigeaient un rattachement métier unique sur les notes ordinaires sont remplacées par la décision ci-dessus. Elles ne sont pas présentées comme ayant toujours exprimé le modèle actuel.
 
 Trace de la décision documentaire antérieure, désormais remplacée sur ces points : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
+
 
 ## Hubs : pages de dossiers de bases uniquement
 

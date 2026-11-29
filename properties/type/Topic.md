@@ -6,7 +6,7 @@ type: Topic
 
 Un **Topic** est un sujet transversal qui organise les notes de contenu de tout type, y compris GTD. Il est hors du modèle d’action GTD et ne porte ni workflow, ni statut d’action, ni charge de travail.
 
-La propriété commune [[r_templates/resources/bases_properties/Commun/topic|topic]] classe les notes par sujet. Au moins un Topic est requis pour toute note de contenu ; hubs, notes techniques et journaux sont exclus. Une note non classée reste à trier, sans Topic inventé.
+La propriété commune [[r_templates/resources/bases_properties/Commun/topic|topic]] classe les notes par sujet. L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Une note de contenu de `pages/` non classée reste à trier, sans Topic inventé.
 
 ## Organisation
 
@@ -31,3 +31,5 @@ Le corps conserve les vues `Relations.base` et `Deadlines.base#Topic`. Le fichie
 Un domaine GTD est une responsabilité durable ; un projet produit un résultat et une routine entretient un niveau. Un Topic organise des connaissances ou un thème transversal : il ne compte ni au Sprint, ni dans la charge, ni comme engagement actif d’un domaine. Le type `hub` reste réservé aux accueils des dossiers de bases.
 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
+
+Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355

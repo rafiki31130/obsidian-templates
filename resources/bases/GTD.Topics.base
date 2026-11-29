@@ -1,10 +1,11 @@
 filters:
   and:
     - 'file.ext == "md"'
-    - 'type == "Topic"'
+    - 'type == "Topic" || type == "GTD-Domaine"'
     - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
     - '!file.inFolder("pages/4. Archives") && !file.hasTag("archived")'
-# Chemin legacy conservé ; Topic est hors GTD. Sans domaine est une information, pas une anomalie.
+# Les domaines servent systématiquement aussi de Topics, sans changer leur type.
+# Chemin legacy conservé ; Sans domaine est une information, pas une anomalie.
 formulas:
   domaine_facultatif: '"Domaine facultatif, aucune anomalie"'
 properties:
@@ -43,6 +44,7 @@ views:
     name: Sans domaine
     filters:
       and:
+        - 'type == "Topic"'
         - 'list(parent).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0 && list(gtd_domaine).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0'
     order:
       - file.name
