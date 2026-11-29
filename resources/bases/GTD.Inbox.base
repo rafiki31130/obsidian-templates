@@ -115,6 +115,8 @@ views:
       - parent
       - gtd_routine
     sort:
+      - property: gtd_domaine
+        direction: ASC
       - property: type
         direction: ASC
       - property: file.name
