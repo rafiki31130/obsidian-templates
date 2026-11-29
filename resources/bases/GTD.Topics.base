@@ -1,7 +1,7 @@
 filters:
   and:
     - 'file.ext == "md"'
-    - 'type == "Topic"'
+    - 'type == "GTD-Topic"'
     - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
     - '!file.inFolder("pages/4. Archives") && !file.hasTag("archived")'
 properties:

@@ -11,7 +11,7 @@ views:
     order:
       - file.name
       - external reference
-      - topic
+      - gtd_topic
       - file.mtime
     sort:
       - property: file.name

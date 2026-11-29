@@ -1,28 +1,28 @@
 <%*
 // ─── Script_CreateTopicPages ──────────────────────────────────────────────────
 // Parcourt tout le vault et relève les topics référencés dans la propriété
-// `topic:` des notes, puis :
-//   1. crée dans `pages/` une page (type: Topic) pour chaque topic qui n'a pas
+// `gtd_topic:` des notes, puis :
+//   1. crée dans `pages/` une page (type: GTD-Topic) pour chaque topic qui n'a pas
 //      encore de page ;
-//   2. convertit en lien `[[Topic]]` les valeurs de `topic:` écrites en texte
-//      brut (ex. `topic: Vehicules` → `topic: "[[Vehicules]]"`).
+//   2. convertit en lien `[[Topic]]` les valeurs de `gtd_topic:` écrites en texte
+//      brut (ex. `gtd_topic: Vehicules` → `gtd_topic: "[[Vehicules]]"`).
 //
 // Un topic est considéré comme existant si un lien [[Topic]] se résout déjà vers
 // un fichier du vault, où qu'il soit (pas de doublon), ou si `pages/<Topic>.md`
 // existe. Aucune page existante n'est modifiée ni écrasée.
 //
-// Contenu d'une page créée : le template `type_Topic` du dossier du plugin de
+// Contenu d'une page créée : le template `type_GTD-Topic` du dossier du plugin de
 // base « Modèles » (variables {{title}}, {{date}}, {{time}} remplacées).
-// Garanti dans tous les cas : `type: Topic` et `topic:` contenant le lien vers
+// Garanti dans tous les cas : `type: GTD-Topic` et `gtd_topic:` contenant le lien vers
 // la page elle-même ([[Nom de la page]]). Repli si le template est introuvable :
 // ces deux propriétés seules.
 //
 // Les fichiers des dossiers de templates (Modèles et Templater) sont ignorés.
 
-const TOPIC_PROPS    = ["topic"];      // propriétés lues comme références de topic
+const TOPIC_PROPS    = ["gtd_topic"];      // propriétés lues comme références de topic
 const TOPIC_DIR      = "pages";        // dossier de création des pages manquantes
-const TOPIC_TEMPLATE = "type_Topic";   // template appliqué aux pages créées
-const TOPIC_TYPE     = "Topic";
+const TOPIC_TEMPLATE = "type_GTD-Topic";   // template appliqué aux pages créées
+const TOPIC_TYPE     = "GTD-Topic";
 
 // ─── 1. Dossiers de templates (exclus du scan) ───────────────────────────────
 const cleanDir = (s) => String(s ?? "").trim().replace(/^\/+|\/+$/g, "");
@@ -124,11 +124,11 @@ const renderCoreVars = (raw, title) => raw
 
 // Le topic d'une page Topic est la page elle-même, au format lien
 function selfTopic(fm, name) {
-  if (!fm.type) fm.type = TOPIC_TYPE;
+  fm.type = TOPIC_TYPE;
   const self = `[[${name}]]`;
-  const list = (fm.topic == null || fm.topic === "") ? [] : asList(fm.topic).map(toLink);
+  const list = (fm.gtd_topic == null || fm.gtd_topic === "") ? [] : asList(fm.gtd_topic).map(toLink);
   const has = list.some(v => parseTopic(v)?.name?.toLowerCase() === name.toLowerCase());
-  fm.topic = has ? list : [self, ...list];
+  fm.gtd_topic = has ? list : [self, ...list];
 }
 
 let created = 0;
@@ -167,7 +167,7 @@ for (const f of toFix) {
 
 // ─── 8. Récapitulatif ─────────────────────────────────────────────────────────
 let summary = `${created} page(s) Topic créée(s) dans ${TOPIC_DIR}/, ${fixed} note(s) convertie(s) en liens.`;
-if (!tplRaw && created) summary += `\n(Template ${TOPIC_TEMPLATE} introuvable : pages créées avec type et topic seuls.)`;
+if (!tplRaw && created) summary += `\n(Template ${TOPIC_TEMPLATE} introuvable : pages créées avec type et gtd_topic seuls.)`;
 if (errors.length) {
   console.error("Script_CreateTopicPages — erreurs :", errors);
   new Notice(`${summary}\n${errors.length} erreur(s) — voir console.`, 8000);

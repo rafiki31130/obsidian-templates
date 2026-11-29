@@ -10,15 +10,15 @@ filters:
             - file.inFolder("bases")
             - file.path.contains("GTD")
 formulas:
-  objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine" || type == "Topic"
-  rattachement_gtd_manquant: (type == "GTD-Vision" && gtd_raison_detre.isEmpty()) || (type == "GTD-Domaine" && gtd_vision.isEmpty()) || (type == "GTD-Objectif" && gtd_vision.isEmpty() && gtd_domaine.isEmpty()) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && gtd_objectif.isEmpty() && gtd_domaine.isEmpty()) || (type == "GTD-Etape" && gtd_projet.isEmpty()) || ((type == "GTD-Routine" || type == "Topic") && gtd_domaine.isEmpty())
-  note_ordinaire_a_trier: '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty() && gtd_routine.isEmpty()'
+  objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine" || type == "GTD-Topic"
+  rattachement_gtd_manquant: (type == "GTD-Vision" && gtd_raison_detre.isEmpty()) || (type == "GTD-Domaine" && gtd_vision.isEmpty()) || (type == "GTD-Objectif" && gtd_vision.isEmpty() && gtd_domaine.isEmpty()) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && gtd_objectif.isEmpty() && gtd_domaine.isEmpty()) || (type == "GTD-Etape" && gtd_projet.isEmpty()) || ((type == "GTD-Routine" || type == "GTD-Topic") && gtd_domaine.isEmpty())
+  note_ordinaire_a_trier: '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && gtd_topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty() && gtd_routine.isEmpty()'
 properties:
   file.name:
     displayName: Note
   type:
     displayName: Type
-  topic:
+  gtd_topic:
     displayName: Topic
   parent:
     displayName: Parent
@@ -45,7 +45,7 @@ views:
     order:
       - file.name
       - type
-      - topic
+      - gtd_topic
       - parent
       - relations
       - gtd_projet
@@ -66,12 +66,12 @@ views:
     name: GTD sans Topic
     filters:
       and:
-        - '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && topic.isEmpty()'
+        - '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && gtd_topic.isEmpty()'
         - "!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty() || !gtd_routine.isEmpty()"
     order:
       - file.name
       - type
-      - topic
+      - gtd_topic
       - parent
       - relations
       - gtd_projet
@@ -104,7 +104,7 @@ views:
     name: À trier candidate
     filters:
       and:
-        - gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty() && gtd_routine.isEmpty()
+        - gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty() && gtd_routine.isEmpty() && gtd_topic.isEmpty()
     order:
       - file.name
       - type
@@ -128,11 +128,11 @@ views:
     name: Informations sans Topic
     filters:
       and:
-        - "!formula.objet_gtd && topic.isEmpty()"
+        - "!formula.objet_gtd && gtd_topic.isEmpty()"
     order:
       - file.name
       - type
-      - topic
+      - gtd_topic
       - parent
       - gtd_projet
       - gtd_routine

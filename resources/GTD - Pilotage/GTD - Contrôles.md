@@ -5,7 +5,7 @@ Tous les signalements de cohérence, par famille. Ce sont des points à examiner
 
 ## Projets
 
-Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Un lien topic vers une ressource reste autorisé.
+Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Le lien `gtd_topic` fournit un contexte documentaire indépendant du rattachement métier ; ses cibles historiques vers des domaines sont préservées.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "projets" });
@@ -25,7 +25,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "etapes" });
 
 Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une tâche récurrente 🔁 ouverte.
 
-Les Topics font partie de la branche documentaire du modèle : chacun doit avoir au moins un `gtd_domaine` valide. Leur auto-topic ne suffit pas. Les Topics sans domaine valide sont signalés ici ; un Topic n'ajoute aucune charge et ne constitue pas à lui seul un engagement actif du domaine.
+Les Topics (`GTD-Topic`) font partie de la branche documentaire du modèle : chacun doit avoir au moins un `gtd_domaine` valide. Leur auto-lien `gtd_topic` ne suffit pas. Les Topics sans domaine valide sont signalés ici ; un Topic n'ajoute aucune charge et ne constitue pas à lui seul un engagement actif du domaine.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
@@ -36,7 +36,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
 
 ## Rattachements et statuts
 
-Liens inexistants ou de mauvais type, statuts manquants ou inconnus. Le rattachement GTD unique concerne les notes ordinaires ; un projet peut avoir à la fois un domaine et un objectif.
+Liens inexistants ou de mauvais type, statuts manquants ou inconnus. Le rattachement métier GTD unique concerne les notes ordinaires ; un projet peut avoir à la fois un domaine et un objectif. Le contexte documentaire `gtd_topic` est indépendant : il ne compte pas dans ce multirattachement et peut coexister avec `gtd_projet` ou `gtd_routine`.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });

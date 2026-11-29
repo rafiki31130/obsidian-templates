@@ -6,7 +6,7 @@ filters:
         - list(parent).contains(link(this.file.path))
         - list(author).contains(link(this.file.path))
         - list(relations).contains(link(this.file.path))
-        - list(topic).contains(link(this.file.path))
+        - list(gtd_topic).contains(link(this.file.path))
         - list(person).contains(link(this.file.path))
         - list(gtd_routine).contains(link(this.file.path))
         - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, list(date).contains(link(this.file.path)) || date == this.file.name)
@@ -57,7 +57,7 @@ views:
       - file.name
       - date
       - person
-      - topic
+      - gtd_topic
     sort:
       - property: date
         direction: DESC
@@ -75,7 +75,7 @@ views:
     order:
       - file.name
       - date
-      - topic
+      - gtd_topic
     sort:
       - property: date
         direction: DESC
@@ -92,7 +92,7 @@ views:
       direction: ASC
     order:
       - file.name
-      - topic
+      - gtd_topic
       - file.mtime
     sort:
       - property: file.mtime

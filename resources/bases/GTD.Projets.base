@@ -17,7 +17,7 @@ properties:
     displayName: Objectif
   gtd_echeance:
     displayName: Échéance
-  topic:
+  gtd_topic:
     displayName: Sujets
 views:
   - type: kanban
@@ -62,7 +62,7 @@ views:
       - gtd_domaine
       - gtd_objectif
       - gtd_echeance
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC
@@ -75,7 +75,7 @@ views:
       - gtd_domaine
       - gtd_objectif
       - gtd_echeance
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC
@@ -91,7 +91,7 @@ views:
       - gtd_domaine
       - gtd_objectif
       - gtd_echeance
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC
@@ -107,7 +107,7 @@ views:
       - gtd_domaine
       - gtd_objectif
       - gtd_echeance
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC
@@ -123,7 +123,7 @@ views:
       - gtd_domaine
       - gtd_objectif
       - gtd_echeance
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC

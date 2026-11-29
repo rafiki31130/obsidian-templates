@@ -19,7 +19,7 @@
 // Contenu par défaut d'un template généré (point de départ minimal, à
 // personnaliser ensuite : propriétés propres au type, sections du corps) :
 //   type:   <valeur relevée>   [text]
-//   topic:                     [links → multitext]
+//   gtd_topic:                     [links → multitext]
 //
 // Les types de propriétés Obsidian sont déclarés seulement si la propriété
 // n'a pas encore de type (aucun type existant n'est modifié).
@@ -32,7 +32,7 @@
 // (Obsidian n'a pas de type « links » : liste de liens = multitext)
 const DEFAULT_PROPS = [
   { key: "type",   obsidianType: "text" },
-  { key: "topic",  obsidianType: "multitext" },
+  { key: "gtd_topic",  obsidianType: "multitext" },
 ];
 
 // ─── 1. Normalisation d'une valeur de type ───────────────────────────────────

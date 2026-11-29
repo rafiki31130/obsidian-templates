@@ -8,7 +8,7 @@ Identifie le sous-type de fiche dans le schéma GTD. Une seule valeur est porté
 - Schéma : [[r_templates/resources/bases_properties/GTD/GTD|GTD]].
 - Type natif actuellement enregistré : Texte.
 
-Utilisée par : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Visions`.
+Utilisée par : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Topics`, `GTD.Visions`.
 
 ## Valeurs prévues par le schéma
 
@@ -19,9 +19,10 @@ Utilisée par : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `G
 - [[r_templates/resources/bases_properties/GTD/type/GTD-ProjetMonolithe|GTD-ProjetMonolithe]]
 - [[r_templates/resources/bases_properties/GTD/type/GTD-RaisonDetre|GTD-RaisonDetre]]
 - [[r_templates/resources/bases_properties/GTD/type/GTD-Routine|GTD-Routine]]
+- [[r_templates/resources/bases_properties/GTD/type/GTD-Topic|GTD-Topic]]
 - [[r_templates/resources/bases_properties/GTD/type/GTD-Vision|GTD-Vision]]
 
 ## Extension documentaire
 
-- [[r_templates/properties/type/Topic|Topic]] : type existant intégré au modèle GTD, enfant d'un domaine par `gtd_domaine`. La base `GTD.Topics` le sélectionne. Ne pas créer `GTD-Topic` ni une seconde propriété de classement.
+- `GTD-Topic` est le type canonique des sujets documentaires, enfants d'un domaine par `gtd_domaine`. La base `GTD.Topics` le sélectionne ; les notes s'y relient par [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]].
 - `hub` reste un type structurel réservé aux pages de dossiers de bases, hors objets métier et hors Inbox ; voir [[r_templates/properties/type/Hub|Hub]].

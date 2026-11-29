@@ -9,7 +9,7 @@ properties:
     displayName: Nom
   gtd_vision:
     displayName: Vision
-  topic:
+  gtd_topic:
     displayName: Sujets
 views:
   - type: table
@@ -17,7 +17,7 @@ views:
     order:
       - file.name
       - gtd_vision
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC
@@ -32,7 +32,7 @@ views:
     order:
       - file.name
       - gtd_vision
-      - topic
+      - gtd_topic
     sort:
       - property: file.name
         direction: ASC

@@ -171,7 +171,7 @@ Décision du 25/11/2026 — projet [[Nouvelle structure Projets]]. Cette section
 
 Le champ texte `type` contient `<PREFIXE>-<SousType>` : préfixe de **trois lettres majuscules**, tiret, sous-type en PascalCase sans accent. Il identifie à la fois la famille de BDD et l’objet. Exemples : `GTD-Projet`, `GTD-Etape`, `RCT-Recette`, `CPT-PosteBudgetaire`, `SRC-Livre`.
 
-`type: BDD` n’est plus utilisé pour les objets migrés. `gtd_type` et `DB_SRC_type` sont supprimés des fiches, des modèles et des requêtes actives. Le type est une valeur unique ; un domaine `GTD-Domaine` peut aussi jouer le rôle de topic sans ajouter `type: Topic`.
+`type: BDD` n’est plus utilisé pour les objets migrés. `gtd_type` et `DB_SRC_type` sont supprimés des fiches, des modèles et des requêtes actives. Le type est une valeur unique ; les cibles historiques de `gtd_topic` vers un domaine `GTD-Domaine` sont préservées sous la clé migrée, sans donner un second type au domaine.
 
 | Type | Objet |
 |---|---|
@@ -183,6 +183,7 @@ Le champ texte `type` contient `<PREFIXE>-<SousType>` : préfixe de **trois lett
 | `GTD-Etape` | etape |
 | `GTD-ProjetMonolithe` | projet monolithe |
 | `GTD-Routine` | routine |
+| `GTD-Topic` | sujet documentaire |
 | `RCT-Recette` | recette |
 | `CPT-BudgetAnnuel` | budget annuel |
 | `CPT-PosteBudgetaire` | poste du budget mensuel |
@@ -231,7 +232,7 @@ Chaque dossier de données possède une note Markdown du même nom, qui intègre
 - Un projet ou projet monolithe doit avoir au moins un domaine **ou** un objectif ; les deux sont autorisés. La revue signale l’absence des deux.
 - Une étape peut être partagée entre plusieurs projets ; le lien `gtd_projet` accepte une liste.
 - Une routine (`GTD-Routine`) tient le niveau d’un domaine : `gtd_domaine` obligatoire, `gtd_objectif` facultatif, `gtd_statut_routine`. Elle ne porte ni fréquence, ni échéance, ni prédécesseurs, ni statut de projet ou d’étape : sa fréquence est celle de sa tâche récurrente. Le projet ou monolithe qui l’installe se référence dans `gtd_projet` ; une routine n’est pas une étape et ne compte ni au Sprint ni dans la charge. Elle porte sa tâche récurrente `#Todo 🔁` dans sa fiche (exception au journal du jour). Sa revue a lieu chaque mois au Portefeuille, sans propriété de date ni de verdict : la décision se consigne dans le journal des revues de la fiche.
-- La règle du rattachement GTD unique vise les notes ordinaires, pas les liens propres aux objets GTD.
+- La règle du rattachement métier GTD unique vise les notes ordinaires, pas les liens propres aux objets GTD. Le contexte documentaire `gtd_topic` est indépendant des rattachements métier et n'entre pas dans ce comptage ; il peut coexister avec `gtd_projet` ou `gtd_routine`.
 - Les critères de fin restent en texte et les dates ne changent pas. Les statuts modernes suivent le format numéro.description_snake_case défini ci-dessous.
 - Le type natif Obsidian de la propriété `type` est Texte, configuré une seule fois pour le vault.
 - Le corps d’une page commence par une ligne vide, après le frontmatter s’il existe. Chaque titre garde une ligne vide avant lui et une ligne prête à saisir après lui (vide, liste ou case à cocher suivant le cas).
@@ -268,10 +269,10 @@ Bouton `button-addjournal` (« Add to journal », présent sur les pages enfant 
 
 ### Templates de type (`type_*`)
 
-Un template `templates/type_<Type>.md` par type ; sa fiche `properties/type/<Type>.md` décrit les mêmes propriétés et le même corps (les deux restent alignés). Principe : **structurer juste assez**. Chaque type ne porte que les propriétés qui servent une vue ou une recherche :
+Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes propriétés et le même corps (les deux restent alignés). Les types codifiés, dont `GTD-Topic`, sont documentés sous `r_templates/resources/bases_properties/<Schéma>/type/` ; les types historiques restent sous `properties/type/`. Principe : **structurer juste assez**. Chaque type ne porte que les propriétés qui servent une vue ou une recherche :
 
-- `topic:` (liens vers des Topics) sur presque tous les types ;
-- `parent:` lien facultatif vers le projet, dossier logique, système ou application de rattachement. Proposé sur Changement, Deadline, Documentation, EntretienTech, Etude, Hub, Incident, Learning, Log, Meeting, Memento, Procedure, Projet, Reference, Scratch et les quatre types Splunk. Les types autonomes (Briefing, Concepts, Journal, Pensées, Person, Recette et Topic) ne proposent pas ce champ par défaut ; il peut être renseigné si la note est explicitement créée comme enfant. La création ordinaire ne reprend jamais automatiquement la page active ; elle conserve la convention `Parent @ Enfant`.
+- `gtd_topic:` (liste de liens vers des `GTD-Topic`) comme contexte documentaire sur les types concernés ; définition unique : [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]] ;
+- `parent:` lien facultatif vers le projet, dossier logique, système ou application de rattachement. Proposé sur Changement, Deadline, Documentation, EntretienTech, Etude, Incident, Learning, Log, Meeting, Memento, Procedure, Projet, Reference, Scratch et les quatre types Splunk. Les types autonomes (Briefing, Concepts, Journal, Pensées, Person, Recette et GTD-Topic) ne proposent pas ce champ par défaut ; il peut être renseigné si la note est explicitement créée comme enfant. La création ordinaire ne reprend jamais automatiquement la page active ; elle conserve la convention `Parent @ Enfant`.
 - `date: "[[YYYY-MM-DD]]"` (lien vers le journal du jour) sur les types datés : Briefing, Changement, EntretienTech, Incident, Journal, Log, Meeting, Pensées, Scratch ;
 - `person:` (liens) seulement là où il y a des interlocuteurs : Meeting, EntretienTech (et Person, qui se référence elle-même) ;
 - propriétés propres : Deadline (`next_due`, `recurrence`, `notice_days`, `action`), Projet (`statut`, `relations`), Recette (`DB_CUI_REC_*`), Splunk* (`external reference`), Learning (`rating` de 1 à 7), Person (`Anniversaire`).
@@ -280,7 +281,7 @@ Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusio
 
 Le corps éventuel du template (sections à remplir, vues intégrées) est placé par `Page-DynHierarchy` en bas de page, avant `## Notes`, curseur sous la première section à remplir ; `Script_ApplyType` l'insère au curseur.
 
-Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour chaque valeur de `type:` du vault qui n'a pas encore de template (aucun template existant n'est écrasé), dans le dossier du plugin de base « Modèles » (`templates/`). Contenu de départ minimal, à personnaliser : `type` (text) et `topic` (liens, multitext).
+Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour chaque valeur de `type:` du vault qui n'a pas encore de template (aucun template existant n'est écrasé), dans le dossier du plugin de base « Modèles » (`templates/`). Contenu de départ minimal, à personnaliser : `type` (text) et `gtd_topic` (liens, multitext).
 
 ### Vues intégrées (Bases)
 
@@ -288,19 +289,19 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 
 | Base | Vue | Contenu | Intégrée dans |
 |------|-----|---------|---------------|
-| `Relations.base` | *All* (défaut) | notes qui pointent vers la page par `parent`, `author`, `relations`, `topic`, `person` ou `date`, groupées par type | Topic, Hub, Person (Liens), journal du jour (`Page-Journal`) |
+| `Relations.base` | *All* (défaut) | notes qui pointent vers la page par `parent`, `author`, `relations`, `gtd_topic`, `person`, `gtd_routine` ou `date`, groupées par type | GTD-Topic, hub (dossiers de bases), Person (Liens), journal du jour (`Page-Journal`) |
 | `Relations.base` | *Meetings* | Meetings et EntretienTech liés, par date | Person (Rencontres) |
 | `Relations.base` | *Projects*, *Ops*, *Knowledge* | projets ; incidents, changements, logs ; notes de connaissance | au choix, via le sélecteur de vue de l'intégration |
-| `Deadlines.base` | *Topic* | échéances dont `topic:` contient la page, avec jours restants | Topic (Échéances) |
+| `Deadlines.base` | *Topic* | échéances dont `gtd_topic:` contient la page, avec jours restants | GTD-Topic (Échéances) |
 | `Splunk.base` | *Application* | fiches Splunk dont `parent:` est la page | SplunkApplication |
 | `Splunk.base` | *Related* | fiches Splunk liées à la page dans un sens ou dans l'autre | SplunkDashboard, SplunkLookup, SplunkSavedsearch |
 | `Splunk.base` | *All* | toutes les fiches Splunk, par type | — |
 
 ### Pages Topic (`Script_CreateTopicPages`)
 
-Le script Templater `Script_CreateTopicPages` relève toutes les valeurs de la propriété `topic:` du vault, puis :
-- crée dans `pages/` une page `type: Topic` (template `type_Topic`) pour chaque topic sans page. Un topic dont le lien `[[Topic]]` se résout déjà vers un fichier, où qu'il soit, n'est pas recréé ;
-- convertit en liens les valeurs écrites en texte brut (`topic: Vehicules` → `topic: "[[Vehicules]]"`).
+Le script Templater `Script_CreateTopicPages` relève toutes les valeurs de la propriété `gtd_topic:` du vault, puis :
+- crée dans `pages/` une page `type: GTD-Topic` (template `type_GTD-Topic`) pour chaque Topic sans page. Un Topic dont le lien `[[Topic]]` se résout déjà vers un fichier, où qu'il soit, n'est pas recréé ;
+- convertit en liens les valeurs écrites en texte brut (`gtd_topic: Vehicules` → `gtd_topic: "[[Vehicules]]"`).
 
 Aucune page existante n'est écrasée ; les dossiers de templates sont ignorés.
 
@@ -496,7 +497,7 @@ Une étape en validation reste ouverte, compte dans la charge et nécessite au m
 
 ## Auto-liens des fiches GTD
 
-Les fiches `GTD-RaisonDetre`, `GTD-Vision`, `GTD-Domaine`, `GTD-Objectif`, `GTD-Projet`, `GTD-ProjetMonolithe` et `GTD-Routine` portent leur auto-lien dans la propriété correspondante : `gtd_raison_detre`, `gtd_vision`, `gtd_domaine`, `gtd_objectif`, `gtd_projet` (également pour les monolithes), `gtd_routine`. La valeur est une liste contenant `[[Nom exact de la fiche]]`. Les modèles utilisent `- "[[{{title}}]]"` ; conserver les guillemets doubles pour les titres avec apostrophes.
+Les fiches `GTD-RaisonDetre`, `GTD-Vision`, `GTD-Domaine`, `GTD-Objectif`, `GTD-Projet`, `GTD-ProjetMonolithe`, `GTD-Routine` et `GTD-Topic` portent leur auto-lien dans la propriété correspondante : `gtd_raison_detre`, `gtd_vision`, `gtd_domaine`, `gtd_objectif`, `gtd_projet` (également pour les monolithes), `gtd_routine`, `gtd_topic`. La valeur est une liste contenant `[[Nom exact de la fiche]]`. Les modèles utilisent `- "[[{{title}}]]"` ; conserver les guillemets doubles pour les titres avec apostrophes.
 
 Cette propriété fait partie du modèle et ne doit pas être retirée lors d'un nettoyage. Elle identifie la fiche sans remplacer son rattachement supérieur. Aucun auto-lien n'est ajouté aux étapes. L'exception de type pour un monolithe reste bornée à son propre auto-lien `gtd_projet` ; les règles des parents d'étapes et des prédécesseurs restent inchangées.
 
@@ -508,19 +509,21 @@ Décisions : https://discord.com/channels/1570093649499525302/157523681293316924
 
 ## Topics : branche documentaire du modèle GTD
 
-Extension décidée par Christian : le modèle comprend aussi `type: Topic`. Ce nom existant est conservé, ainsi que `topic`, sans créer `GTD-Topic` ni `gtd_topic`. Cette exception de compatibilité complète la nomenclature des types codifiés.
+Décision de nommage du 29 novembre 2026 : le type canonique est `GTD-Topic` et la propriété est `gtd_topic`, dans les fiches, modèles, Bases, exemples et requêtes. La compatibilité de nommage initialement retenue est abandonnée ; il n'existe pas deux définitions concurrentes. Les mots humains Topic et les noms existants des vues, notamment `#Topic`, restent inchangés.
 
-**Hiérarchie documentaire : Domaine → Topic → notes et informations.** Chaque Topic porte au moins un `gtd_domaine` vers une fiche `GTD-Domaine`. Son auto-lien `topic` ne remplace pas ce rattachement. Les sous-topics conservent leurs liens `parent` et leur domaine explicite. Les domaines, sujets et fiches métier ne deviennent pas des hubs.
+**Hiérarchie documentaire : Domaine → Topic → notes et informations.** Chaque Topic porte au moins un `gtd_domaine` vers une fiche `GTD-Domaine`. Son auto-lien `gtd_topic` ne remplace pas ce rattachement. Les sous-topics conservent leurs liens `parent` et leur domaine explicite. Les domaines, sujets et fiches métier ne deviennent pas des hubs.
 
 Le Topic sert à catégoriser ce qui n'est pas de l'action et à justifier l'intérêt de l'information dans le système. Si une note n'entre dans aucun Topic, son utilité est à revoir : soit elle est inutile, soit le sujet ou le domaine pertinent reste à identifier. Ce jugement n'autorise aucune suppression automatique. Les activités de plaisir, de curiosité et de loisir sont des intérêts légitimes, sans obligation de rentabilité.
 
-Un Topic ne porte pas de statut d'action, ne compte ni au Sprint ni dans la charge, et n'est pas un engagement actif de domaine à lui seul. La propriété `topic` reste commune aux types de notes ; les projets peuvent la conserver comme contexte documentaire sans devenir des Topics. Les anciens liens `topic` vers des domaines sont conservés pour compatibilité ; choisir un Topic identifié pour les nouvelles notes documentaires.
+Un Topic ne porte pas de statut d'action, ne compte ni au Sprint ni dans la charge, et n'est pas un engagement actif de domaine à lui seul. `gtd_topic` est un contexte documentaire partagé avec les autres types de notes, indépendant des liens métier comme `gtd_projet` et `gtd_routine` ; il ne compte pas dans le multirattachement métier. Les cibles historiques vers des domaines `GTD-Domaine` sont conservées sous la clé migrée ; choisir un Topic identifié pour les nouvelles notes documentaires.
 
-Références : [[r_templates/properties/type/Topic|Type Topic]], [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]], [[GTD.Topics.base]]. Le modèle `type_Topic` propose `gtd_domaine: []` et un auto-topic. `GTD.Topics.base` fournit Tous, Topics du domaine et Sans domaine. Les contrôles signalent les Topics sans domaine valide ; les données ne sont pas réaffectées automatiquement.
+Références canoniques : [[r_templates/resources/bases_properties/GTD/type/GTD-Topic|Type GTD-Topic]], [[r_templates/resources/bases_properties/GTD/gtd_topic|Propriété gtd_topic]], [[GTD.Topics.base]]. Le modèle `type_GTD-Topic` propose `gtd_domaine: []` et un auto-lien `gtd_topic`. `GTD.Topics.base` fournit Tous, Topics du domaine et Sans domaine. Les contrôles signalent les Topics sans domaine valide ; les données ne sont pas réaffectées automatiquement.
 
-Dans l'Inbox, les Topics sans domaine remontent même avec leur auto-topic. La vue « Informations sans Topic » aide à examiner les notes sans Topic explicite, y compris celles ayant un parent : vérifier le contexte avant de conclure qu'une note est inutile. La vue candidate garde son critère expérimental distinct d'absence de champ `gtd_*`.
+Dans l'Inbox, les Topics sans domaine remontent même avec leur auto-lien. La vue « Informations sans Topic » aide à examiner les notes sans contexte `gtd_topic` explicite, y compris celles ayant un parent : vérifier le contexte avant de conclure qu'une note est inutile. Elle ne valide ni les cibles ni le contexte hérité.
 
-Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
+La vue « À trier candidate » conserve son nom et son rôle expérimental. Son critère est désormais l'absence simultanée de `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`, `gtd_routine` et `gtd_topic`. Un seul de ces sept champs rempli suffit à en sortir, y compris le seul `gtd_topic`. `parent`, `relations`, type et statut ne jouent aucun rôle dans ce critère ; les exclusions communes de la base, notamment archives et hubs, restent appliquées. Ce n'est ni un contrôle de conformité ni une règle de multirattachement métier.
+
+Source de l'intégration documentaire, antérieure à cette décision de nommage : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
 
 ## Hubs : pages de dossiers de bases uniquement
 
