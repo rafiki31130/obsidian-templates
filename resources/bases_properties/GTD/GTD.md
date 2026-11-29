@@ -57,9 +57,9 @@ Le type `Topic` reste indépendant et hors GTD. L’identité thématique systé
 
 Le classement [[r_templates/resources/bases_properties/Commun/topic|topic]] est possible sur toute note de contenu, y compris les fiches GTD, mais appartient au schéma Commun.
 
-L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée.
+Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas.
 
-Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif. Le type [[r_templates/properties/type/Topic|Topic]] est hors GTD. Le chemin historique [[GTD.Topics.base]] ne change pas pour éviter un renommage inutile.
+Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues. L’auto-parent GTD remplit la présence du rattachement minimum générique, mais ne valide jamais un ascendant GTD structurel. Domaine → `gtd_vision` OU `gtd_raison_detre` reste notamment inchangé. Le type [[r_templates/properties/type/Topic|Topic]] est hors GTD. Le chemin historique [[GTD.Topics.base]] ne change pas pour éviter un renommage inutile.
 
 Le domaine d’un Topic est facultatif ; conserver son `parent` direct et son éventuel `gtd_domaine`. L’auto-topic n’est pas une preuve de rattachement à un domaine. Les Topics ne comptent ni au Sprint ni dans la charge.
 
@@ -73,3 +73,5 @@ Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels
 Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
 
 Décision sur le rôle des domaines, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321
+
+Dernière décision de rattachement, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576615690066989251

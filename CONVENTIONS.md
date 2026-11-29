@@ -522,11 +522,17 @@ Décision actuelle : https://discord.com/channels/1570093649499525302/1575236812
 
 ## Topics transversaux, hors GTD
 
+Chaque domaine est systématiquement aussi un Topic : sa fiche garde l’unique `type: GTD-Domaine` et porte son propre lien dans `topic`, en conservant les autres Topics. Ce rôle transversal est légitime, pas seulement une compatibilité historique. Ne pas créer une seconde fiche ou ajouter un second type pour le matérialiser.
+
+Le type `Topic` reste indépendant et hors GTD. L’identité thématique systématique des domaines ne transforme pas tous les Topics en objets GTD et n’élargit pas le signalement d’absence de Topic hors `pages/`.
+
+Décision sur le rôle des domaines : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321
+
 Le type canonique est `Topic`, la propriété commune est `topic` et le modèle existant est `type_Topic.md`. Les Topics sont **hors GTD** et transversaux à toutes les notes. La base [[GTD.Topics.base]] garde son chemin historique ; son nom ne définit pas une appartenance GTD.
 
-L’obligation d’au moins un `topic` concerne uniquement les notes de contenu sous `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, `topic` est facultatif ; son absence ne doit pas être signalée. Les notes de contenu de `pages/` sans Topic restent à trier, sans rattachement inventé ni suppression automatique.
+Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas. Une note du périmètre générique reste à trier seulement si `topic` et `parent` sont tous deux absents, sans rattachement inventé ni suppression automatique.
 
-Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif. Les loisirs, la curiosité et le plaisir sont des intérêts légitimes sans objectif productif.
+Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues. L’auto-parent GTD remplit la présence du rattachement minimum générique, mais ne valide jamais un ascendant GTD structurel. Domaine → `gtd_vision` OU `gtd_raison_detre` reste notamment inchangé. Les loisirs, la curiosité et le plaisir sont des intérêts légitimes sans objectif productif.
 
 Le domaine d’un Topic est **facultatif**. Son organisation peut utiliser un `parent` direct ; conserver les parents existants et un éventuel `gtd_domaine`, sans exiger ce dernier. L’auto-topic identifie la fiche mais n’est pas un rattachement à un domaine. L’absence de domaine n’est pas une incohérence GTD sur un Topic. La vue « Sans domaine », si conservée, reste une exploration facultative.
 
@@ -534,15 +540,15 @@ Le domaine d’un Topic est **facultatif**. Son organisation peut utiliser un `p
 
 Références canoniques : [[r_templates/properties/type/Topic|Type Topic]] et [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]]. Restaurer la clé en conservant l’union des liens ; préserver les anciennes cibles vers des domaines sans retyper ou dupliquer ces domaines.
 
-La vue « À trier candidate » reste expérimentale, distincte de la règle normale ; sa définition courante se lit dans [[GTD.Inbox.base]]. Ce n’est pas une alerte d’absence de Topic hors `pages/`. Sortir de cette candidate ne prouve ni un classement thématique suffisant dans `pages/` ni la complétude structurelle d’un objet GTD.
+La vue « À trier candidate » reste expérimentale, distincte de la règle normale ; sa définition courante se lit dans [[GTD.Inbox.base]]. Ce n’est pas une alerte d’absence de Topic hors `pages/`. Sortir de cette candidate ne prouve ni le rattachement minimum `topic` OU `parent` sous `pages/` ni la complétude structurelle d’un objet GTD.
 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
 ### Décisions antérieures remplacées
 
-Précision finale du 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
+Précision de portée initiale du 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
 
-L’obligation Topic auparavant formulée pour toute note de contenu est restreinte à `pages/`, hors archives, hubs et notes techniques. Hors `pages/`, notamment `fleeting/`, `bases/`, `briefings/` et `journals/`, ce champ est facultatif et son absence n’est pas signalée. Les contrôles structurels GTD restent indépendants et couvrent notamment les objets GTD dans `bases/`.
+La dernière décision https://discord.com/channels/1570093649499525302/1575236812933169245/1576615690066989251 remplace l’obligation de Topic, même limitée à `pages/`, par le rattachement minimum `topic` OU `parent` sous `pages/`, hors archives, hubs et notes techniques. `relations` seul ne suffit pas. Hors `pages/`, ce minimum n’est pas imposé ; les contrôles structurels GTD restent indépendants.
 
 Les décisions du 25 novembre 2026 et les décisions antérieures du 29 novembre 2026 qui intégraient les Topics dans la branche documentaire GTD, imposaient un domaine au Topic, utilisaient `GTD-Topic` / `gtd_topic`, ou exigeaient un rattachement métier unique sur les notes ordinaires sont remplacées par la décision ci-dessus. Elles ne sont pas présentées comme ayant toujours exprimé le modèle actuel.
 

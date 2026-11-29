@@ -6,7 +6,7 @@ gtd_vision: null
 gtd_domaine: null
 gtd_statut_objectif: 1.propose
 gtd_echeance: null
-# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
 topic: []
 gtd_objectif:
 - "[[{{title}}]]"

@@ -5,9 +5,11 @@ Tous les signalements de cohérence, par famille. Ce sont des points à examiner
 
 ## Projets
 
-Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Le classement transverse `topic` est requis uniquement pour les notes de contenu sous `pages/`, hors archives, hubs et notes techniques, y compris les fiches GTD de ce périmètre. Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, il est facultatif et son absence n’est pas signalée. Il ne remplace pas le domaine ou l’objectif du projet.
+Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Les liens thématiques existants sont préservés.
 
-Les contrôles structurels GTD sont indépendants de ce périmètre thématique : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues, même si `topic` y est facultatif. Ses cibles historiques sont préservées.
+Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas.
+
+Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/` reste contrôlé pour son ascendant et ses propriétés GTD attendues. L’auto-parent GTD remplit la présence du rattachement minimum générique, mais ne valide jamais un ascendant GTD structurel. Domaine → `gtd_vision` OU `gtd_raison_detre` reste notamment inchangé.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "projets" });
@@ -50,3 +52,5 @@ await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
 Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
+
+Dernière décision de rattachement, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576615690066989251
