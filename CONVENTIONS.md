@@ -496,10 +496,12 @@ Une étape en validation reste ouverte, compte dans la charge et nécessite au m
 
 ## Auto-liens des fiches GTD
 
-Les fiches `GTD-RaisonDetre`, `GTD-Vision`, `GTD-Domaine`, `GTD-Objectif`, `GTD-Projet` et `GTD-ProjetMonolithe` portent désormais leur auto-lien dans la propriété correspondante : `gtd_raison_detre`, `gtd_vision`, `gtd_domaine`, `gtd_objectif`, `gtd_projet` (également pour les monolithes). La valeur est une liste contenant `[[Nom exact de la fiche]]`. Les modèles de type utilisent `- "[[{{title}}]]"` ; conserver les guillemets doubles pour les titres contenant une apostrophe.
+Les fiches `GTD-RaisonDetre`, `GTD-Vision`, `GTD-Domaine`, `GTD-Objectif`, `GTD-Projet`, `GTD-ProjetMonolithe` et `GTD-Routine` portent leur auto-lien dans la propriété correspondante : `gtd_raison_detre`, `gtd_vision`, `gtd_domaine`, `gtd_objectif`, `gtd_projet` (également pour les monolithes), `gtd_routine`. La valeur est une liste contenant `[[Nom exact de la fiche]]`. Les modèles utilisent `- "[[{{title}}]]"` ; conserver les guillemets doubles pour les titres avec apostrophes.
 
-Cette propriété fait partie du modèle et ne doit plus être retirée lors d'un nettoyage de conformité. Elle identifie la fiche et ne remplace pas le rattachement supérieur. Ne pas créer de propriété supplémentaire pour les étapes ou routines. L'exception de type pour un monolithe est bornée à son propre auto-lien `gtd_projet` ; les règles des parents d'étapes et des prédécesseurs restent inchangées.
+Cette propriété fait partie du modèle et ne doit pas être retirée lors d'un nettoyage. Elle identifie la fiche sans remplacer son rattachement supérieur. Aucun auto-lien n'est ajouté aux étapes. L'exception de type pour un monolithe reste bornée à son propre auto-lien `gtd_projet` ; les règles des parents d'étapes et des prédécesseurs restent inchangées.
 
-Conséquence attendue : « À trier candidate », qui cherche l'absence de tout champ GTD, ne liste plus ces fiches auto-référencées ; « GTD à rattacher » vérifie toujours les champs supérieurs propres à leur type. Aucun changement des filtres n'est nécessaire pour cette distinction.
+`gtd_routine` est aussi disponible sur les Logs et autres notes satellites pour les lier à une fiche `GTD-Routine`. Le modèle Log le propose vide ; ne pas l'imposer à tous les Logs. Préserver leur `parent` existant. `Relations.base` reconnaît ce champ pour afficher les satellites depuis la routine, sans afficher la routine elle-même.
 
-Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779
+Les filtres de l'Inbox prennent en compte `gtd_routine`, y compris « À trier candidate ». L'auto-lien routine ne dispense pas de renseigner son domaine. Les liens vers une routine inexistante ou de mauvais type relèvent des contrôles GTD.
+
+Décisions : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576571672130097173

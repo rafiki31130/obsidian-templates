@@ -102,7 +102,7 @@ function buildGtdReview(pages, resolvePath) {
         if (!targets(r,'gtd_domaine').some(d => d.type === 'GTD-Domaine')) add('routine_sans_domaine','horizons','Routines sans domaine valide',r,'Renseigner le domaine dont la routine tient le niveau.');
         if (routineOpen(r) && !array(r.file.tasks).some(t => !t.completed && t.status !== '-' && String(t.text).includes('🔁'))) add('routine_sans_recurrence','horizons','Routines sans tâche récurrente ouverte',r,'Ajouter ou rouvrir la tâche #Todo 🔁 de la fiche, ou revoir le statut.');
     }
-    const fields = {gtd_raison_detre:'GTD-RaisonDetre',gtd_vision:'GTD-Vision',gtd_objectif:'GTD-Objectif',gtd_domaine:'GTD-Domaine',gtd_projet:'GTD-Projet',gtd_etape:['GTD-Etape','GTD-ProjetMonolithe']};
+    const fields = {gtd_raison_detre:'GTD-RaisonDetre',gtd_vision:'GTD-Vision',gtd_objectif:'GTD-Objectif',gtd_domaine:'GTD-Domaine',gtd_projet:'GTD-Projet',gtd_etape:['GTD-Etape','GTD-ProjetMonolithe'],gtd_routine:'GTD-Routine'};
     // Sur une routine, gtd_projet référence le projet ou le monolithe qui l'installe.
     const allowedTypes = (p, field) => isRoutine(p) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
     const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.delegation_agent','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.a_preparer','2.prete','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};

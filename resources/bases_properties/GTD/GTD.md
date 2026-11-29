@@ -20,6 +20,7 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_objectif|gtd_objectif]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_projet|gtd_projet]] | **Liste** |
 | [[r_templates/resources/bases_properties/GTD/gtd_raison_detre|gtd_raison_detre]] | **Texte ou liste de liens** |
+| [[r_templates/resources/bases_properties/GTD/gtd_routine|gtd_routine]] | **Liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_objectif/gtd_statut_objectif|gtd_statut_objectif]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|gtd_statut_projet]] | **Texte** |
@@ -38,9 +39,12 @@ Chaque fiche des types ci-dessous porte un lien vers elle-même, en liste de lie
 - `GTD-Domaine` : `gtd_domaine`.
 - `GTD-Objectif` : `gtd_objectif`.
 - `GTD-Projet` et `GTD-ProjetMonolithe` : `gtd_projet`.
+- `GTD-Routine` : `gtd_routine`.
 
-Les modèles utilisent `- "[[{{title}}]]"`, avec des guillemets doubles pour préserver les apostrophes du titre lors de la substitution. Cet auto-lien est une identité, pas un rattachement supérieur. Les autres liens GTD restent à renseigner selon leur rôle. Aucun champ d'auto-lien n'est ajouté aux étapes ou aux routines.
+Les modèles utilisent `- "[[{{title}}]]"`, avec des guillemets doubles pour préserver les apostrophes du titre lors de la substitution. Cet auto-lien est une identité, pas un rattachement supérieur. Les autres liens GTD restent à renseigner selon leur rôle. Aucun champ d'auto-lien n'est ajouté aux étapes.
 
 L'auto-lien `gtd_projet` d'un monolithe est accepté par les contrôles uniquement lorsqu'il cible cette même fiche ; il n'autorise pas les étapes à choisir un monolithe comme parent. Une dépendance vers soi dans `gtd_predecesseurs` reste invalide.
 
-Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779
+`gtd_routine` référence une routine depuis un Log ou une autre note ; il ne remplace pas le `gtd_domaine` obligatoire de la routine. Préserver un `parent` existant. Le modèle Log propose cette propriété facultative vide.
+
+Décisions : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576571672130097173
