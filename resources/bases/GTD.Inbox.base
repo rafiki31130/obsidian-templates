@@ -10,7 +10,7 @@ filters:
         - file.inFolder("bases")
         - file.inFolder("fleeting")
         - formula.objet_gtd
-# Topic obligatoire uniquement sous pages/. Les rattachements structurels GTD restent indépendants du dossier.
+# Sous pages/, topic OU parent suffit. La structure GTD reste contrôlée indépendamment.
 formulas:
   objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine"
   raison_detre_valide: list(gtd_raison_detre).filter(value && file(value) && file(value).properties.type == "GTD-RaisonDetre").length > 0
@@ -19,7 +19,7 @@ formulas:
   objectif_valide: list(gtd_objectif).filter(value && file(value) && file(value).properties.type == "GTD-Objectif").length > 0
   projet_valide: list(gtd_projet).filter(value && file(value) && file(value).properties.type == "GTD-Projet").length > 0
   rattachement_gtd_manquant: (type == "GTD-Vision" && !formula.raison_detre_valide) || (type == "GTD-Domaine" && !formula.vision_valide && !formula.raison_detre_valide) || (type == "GTD-Objectif" && !formula.vision_valide && !formula.domaine_valide) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && !formula.objectif_valide && !formula.domaine_valide) || (type == "GTD-Etape" && !formula.projet_valide) || (type == "GTD-Routine" && !formula.domaine_valide)
-  note_ordinaire_a_trier: 'file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty()'
+  note_ordinaire_a_trier: 'file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty() && parent.isEmpty()'
   selection_exploratoire: '"Exploratoire : absence des liens GTD historiques, pas conformité"'
 properties:
   file.name:
@@ -51,7 +51,7 @@ views:
     name: À trier
     filters:
       and:
-        - (file.inFolder("pages") && topic.isEmpty()) || formula.rattachement_gtd_manquant
+        - (file.inFolder("pages") && topic.isEmpty() && parent.isEmpty()) || formula.rattachement_gtd_manquant
     order:
       - file.name
       - type
@@ -76,7 +76,7 @@ views:
     name: GTD sans Topic
     filters:
       and:
-        - file.inFolder("pages") && formula.objet_gtd && topic.isEmpty()
+        - file.inFolder("pages") && formula.objet_gtd && topic.isEmpty() && parent.isEmpty()
     order:
       - file.name
       - type
@@ -139,7 +139,7 @@ views:
     name: Informations sans Topic
     filters:
       and:
-        - 'file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty()'
+        - 'file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty() && parent.isEmpty()'
     order:
       - file.name
       - type

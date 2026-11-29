@@ -115,7 +115,7 @@ function buildGtdReview(pages, resolvePath) {
     const allowedTypes = (p, field) => isRoutine(p) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
     const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.delegation_agent','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.a_preparer','2.prete','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};
     for (const p of all.filter(p => !archived(p))) {
-        if (/^pages\//.test(path(p)) && !clean(p.topic).length) add('note_sans_topic','rattachements','Pages sans Topic',p,'Sous pages/ uniquement, choisir au moins un Topic explicite dans topic. Parent, relations et auto-parent ne remplacent pas ce classement ; aucun sujet n’est déduit.');
+        if (/^pages\//.test(path(p)) && !clean(p.topic).length && !clean(p.parent).length) add('note_sans_rattachement_commun','rattachements','Pages sans Topic ni parent',p,'Sous pages/ uniquement, renseigner topic OU parent : l’un ou l’autre suffit. Relations seul ne satisfait pas ce minimum. Ne rien inventer ; les rattachements structurels GTD restent contrôlés séparément.');
         // Les notes ordinaires gardent leurs parents, relations et liens historiques libres.
         if (!gtdTypes.has(p.type)) continue;
         const filled = Object.keys(fields).filter(k => clean(p[k]).length);
