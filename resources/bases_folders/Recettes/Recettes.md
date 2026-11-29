@@ -1,2 +1,5 @@
+---
+type: hub
+---
 
 ![[Recettes.base]]
