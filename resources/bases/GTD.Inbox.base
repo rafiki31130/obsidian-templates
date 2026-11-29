@@ -1,12 +1,12 @@
 filters:
   and:
-    - 'file.ext == "md"'
+    - file.ext == "md"
     - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
 formulas:
-  objet_gtd: 'type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine"'
-  rattachement_gtd_manquant: '(type == "GTD-Vision" && gtd_raison_detre.isEmpty()) || (type == "GTD-Domaine" && gtd_vision.isEmpty()) || (type == "GTD-Objectif" && gtd_vision.isEmpty() && gtd_domaine.isEmpty()) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && gtd_objectif.isEmpty() && gtd_domaine.isEmpty()) || (type == "GTD-Etape" && gtd_projet.isEmpty()) || (type == "GTD-Routine" && gtd_domaine.isEmpty())'
+  objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine"
+  rattachement_gtd_manquant: (type == "GTD-Vision" && gtd_raison_detre.isEmpty()) || (type == "GTD-Domaine" && gtd_vision.isEmpty()) || (type == "GTD-Objectif" && gtd_vision.isEmpty() && gtd_domaine.isEmpty()) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && gtd_objectif.isEmpty() && gtd_domaine.isEmpty()) || (type == "GTD-Etape" && gtd_projet.isEmpty()) || (type == "GTD-Routine" && gtd_domaine.isEmpty())
   note_ordinaire_a_trier: '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty()'
 properties:
   file.name:
@@ -34,7 +34,7 @@ views:
     name: À trier
     filters:
       and:
-        - 'formula.note_ordinaire_a_trier || formula.rattachement_gtd_manquant'
+        - formula.note_ordinaire_a_trier || formula.rattachement_gtd_manquant
     order:
       - file.name
       - type
@@ -56,7 +56,7 @@ views:
     filters:
       and:
         - '!formula.objet_gtd && (file.inFolder("pages") || file.inFolder("fleeting")) && parent.isEmpty() && relations.isEmpty() && topic.isEmpty()'
-        - '!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty()'
+        - "!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty()"
     order:
       - file.name
       - type
@@ -73,7 +73,7 @@ views:
     name: GTD à rattacher
     filters:
       and:
-        - 'formula.rattachement_gtd_manquant'
+        - formula.rattachement_gtd_manquant
     order:
       - file.name
       - type
