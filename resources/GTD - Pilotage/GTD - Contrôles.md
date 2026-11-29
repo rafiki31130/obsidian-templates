@@ -25,9 +25,14 @@ await dv.view("r_templates/scripts/gtd-review", { section: "etapes" });
 
 Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une tâche récurrente 🔁 ouverte.
 
+Les Topics font partie de la branche documentaire du modèle : chacun doit avoir au moins un `gtd_domaine` valide. Leur auto-topic ne suffit pas. Les Topics sans domaine valide sont signalés ici ; un Topic n'ajoute aucune charge et ne constitue pas à lui seul un engagement actif du domaine.
+
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
 ```
+
+![[GTD.Topics.base#Sans domaine]]
+
 
 ## Rattachements et statuts
 

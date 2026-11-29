@@ -1,9 +1,5 @@
 ---
-type: Hub
-parent:
-topic:
-rating:
-tags:
+type: hub
 ---
 
-![[Relations.base]]
+![[{{title}}.base]]

@@ -1,25 +1,21 @@
 ---
-type: Hub
+type: hub
 ---
 
 ## Définition
 
-Page **centrale de navigation** (MOC) qui regroupe les liens vers un ensemble de notes.
+Le type exact `hub` est réservé aux **pages de dossiers de bases** : notes d'accueil d'une collection, affichant la base correspondante. Ce n'est plus un type générique de navigation.
 
-## Caractéristiques
+## Périmètre
 
-Contient surtout des liens et des vues (Dataview, Bases), peu de contenu propre.
+- Notes de dossier : `bases/<Collection>/<Collection>.md`.
+- Modèles de ces notes : `r_templates/resources/bases_folders/<Collection>/<Collection>.md`.
+- Modèle générique conservé sous son nom historique : `r_templates/templates/type_Hub.md` ; il produit `type: hub` et `![[{{title}}.base]]`.
+- Ne pas appliquer ce type à une fiche métier, un projet, un domaine, un Topic, une note de documentation ou une simple page de liens.
+- Les noms et corps des pages de dossier existantes restent conservés, notamment la vue précise intégrée.
 
-## Propriétés
+## Inbox
 
-Template d'application : `templates/type_Hub.md`.
+Les hubs sont exclus globalement de toutes les vues de `GTD.Inbox.base`, y compris la candidate. La valeur historique `Hub` est également exclue par compatibilité, mais les nouvelles notes utilisent `hub`.
 
-- `type: Hub`
-- `parent:` lien facultatif vers le projet dont le hub organise les notes
-- `topic:` lien(s) vers le ou les Topics concernés
-
-Corps : vue `![[Relations.base]]` (notes rattachées au Hub, groupées par type ; vues *Projects*, *Meetings*, *Ops*, *Knowledge* accessibles depuis l'intégration).
-
-## Différence avec les autres types
-
-Un **Topic** est un sujet suivi ; un Hub est un point d'entrée de navigation.
+Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576583577544429661

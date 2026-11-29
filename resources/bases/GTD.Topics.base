@@ -1,0 +1,47 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "Topic"'
+    - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
+    - '!file.inFolder("pages/4. Archives") && !file.hasTag("archived")'
+properties:
+  file.name:
+    displayName: Topic
+  gtd_domaine:
+    displayName: Domaines GTD
+  parent:
+    displayName: Topic parent éventuel
+views:
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - gtd_domaine
+      - parent
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Topics du domaine
+    filters:
+      and:
+        - 'list(gtd_domaine).contains(link(this.file.path))'
+    order:
+      - file.name
+      - gtd_domaine
+      - parent
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Sans domaine
+    filters:
+      and:
+        - 'gtd_domaine.isEmpty()'
+    order:
+      - file.name
+      - parent
+      - gtd_domaine
+    sort:
+      - property: file.name
+        direction: ASC

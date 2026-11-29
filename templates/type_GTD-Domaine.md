@@ -28,3 +28,7 @@ gtd_domaine:
 ![[GTD.Projets.base#Projets du domaine]]
 
 ![[Relations.base]]
+
+## Topics documentaires
+
+![[GTD.Topics.base#Topics du domaine]]

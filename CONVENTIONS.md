@@ -505,3 +505,27 @@ Cette propriété fait partie du modèle et ne doit pas être retirée lors d'un
 Les filtres de l'Inbox prennent en compte `gtd_routine`, y compris « À trier candidate ». L'auto-lien routine ne dispense pas de renseigner son domaine. Les liens vers une routine inexistante ou de mauvais type relèvent des contrôles GTD.
 
 Décisions : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576571672130097173
+
+## Topics : branche documentaire du modèle GTD
+
+Extension décidée par Christian : le modèle comprend aussi `type: Topic`. Ce nom existant est conservé, ainsi que `topic`, sans créer `GTD-Topic` ni `gtd_topic`. Cette exception de compatibilité complète la nomenclature des types codifiés.
+
+**Hiérarchie documentaire : Domaine → Topic → notes et informations.** Chaque Topic porte au moins un `gtd_domaine` vers une fiche `GTD-Domaine`. Son auto-lien `topic` ne remplace pas ce rattachement. Les sous-topics conservent leurs liens `parent` et leur domaine explicite. Les domaines, sujets et fiches métier ne deviennent pas des hubs.
+
+Le Topic sert à catégoriser ce qui n'est pas de l'action et à justifier l'intérêt de l'information dans le système. Si une note n'entre dans aucun Topic, son utilité est à revoir : soit elle est inutile, soit le sujet ou le domaine pertinent reste à identifier. Ce jugement n'autorise aucune suppression automatique. Les activités de plaisir, de curiosité et de loisir sont des intérêts légitimes, sans obligation de rentabilité.
+
+Un Topic ne porte pas de statut d'action, ne compte ni au Sprint ni dans la charge, et n'est pas un engagement actif de domaine à lui seul. La propriété `topic` reste commune aux types de notes ; les projets peuvent la conserver comme contexte documentaire sans devenir des Topics. Les anciens liens `topic` vers des domaines sont conservés pour compatibilité ; choisir un Topic identifié pour les nouvelles notes documentaires.
+
+Références : [[r_templates/properties/type/Topic|Type Topic]], [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]], [[GTD.Topics.base]]. Le modèle `type_Topic` propose `gtd_domaine: []` et un auto-topic. `GTD.Topics.base` fournit Tous, Topics du domaine et Sans domaine. Les contrôles signalent les Topics sans domaine valide ; les données ne sont pas réaffectées automatiquement.
+
+Dans l'Inbox, les Topics sans domaine remontent même avec leur auto-topic. La vue « Informations sans Topic » aide à examiner les notes sans Topic explicite, y compris celles ayant un parent : vérifier le contexte avant de conclure qu'une note est inutile. La vue candidate garde son critère expérimental distinct d'absence de champ `gtd_*`.
+
+Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
+
+## Hubs : pages de dossiers de bases uniquement
+
+Le type exact `hub` est limité aux notes d'accueil de dossiers de bases, habituellement `bases/<Collection>/<Collection>.md`, et à leurs modèles sous `r_templates/resources/bases_folders/`. Il ne désigne plus une simple page de navigation, un projet ni un sujet. Cette règle remplace l'ancien usage générique de `Hub` et ses anciennes propriétés optionnelles.
+
+Le modèle historique `type_Hub.md` produit maintenant `type: hub` et la base correspondant au titre. Les contenus et vues des notes de dossier existantes sont préservés. Tous les hubs sont exclus globalement des vues Inbox, y compris la candidate ; l'exclusion tolère aussi l'ancienne casse `Hub`.
+
+Référence : [[r_templates/properties/type/Hub|Définition du hub]]. Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576583577544429661

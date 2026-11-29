@@ -20,3 +20,8 @@ Utilisée par : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `G
 - [[r_templates/resources/bases_properties/GTD/type/GTD-RaisonDetre|GTD-RaisonDetre]]
 - [[r_templates/resources/bases_properties/GTD/type/GTD-Routine|GTD-Routine]]
 - [[r_templates/resources/bases_properties/GTD/type/GTD-Vision|GTD-Vision]]
+
+## Extension documentaire
+
+- [[r_templates/properties/type/Topic|Topic]] : type existant intégré au modèle GTD, enfant d'un domaine par `gtd_domaine`. La base `GTD.Topics` le sélectionne. Ne pas créer `GTD-Topic` ni une seconde propriété de classement.
+- `hub` reste un type structurel réservé aux pages de dossiers de bases, hors objets métier et hors Inbox ; voir [[r_templates/properties/type/Hub|Hub]].

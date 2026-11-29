@@ -55,3 +55,15 @@ Vue expérimentale indépendante des règles par type ci-dessus : notes Markdown
 Les exclusions communes de la base restent appliquées. Cette vue candidate n'est pas un contrôle de conformité et ne remplace pas les vues existantes.
 
 ![[GTD.Inbox.base#À trier candidate]]
+
+## Topics et informations à classer
+
+Les Topics appartiennent au modèle GTD documentaire. Ils sont enfants de domaines par `gtd_domaine`. Un Topic sans domaine remonte dans « À trier » et « GTD à rattacher », même si son auto-topic est renseigné.
+
+![[GTD.Topics.base#Sans domaine]]
+
+Une information qui n'entre dans aucun Topic appelle une décision : est-elle inutile, ou le Topic / domaine pertinent reste-t-il à identifier ? Aucune suppression n'est automatique. La vue suivante repère seulement l'absence de **Topic explicite** ; lire le contexte, notamment le parent, avant de conclure.
+
+![[GTD.Inbox.base#Informations sans Topic]]
+
+Les hubs (`type: hub`, ancienne casse `Hub`) sont réservés aux pages de dossiers de bases et exclus de toutes les vues de l'Inbox, y compris la candidate. La candidate conserve son critère expérimental distinct, fondé uniquement sur les champs `gtd_*`.

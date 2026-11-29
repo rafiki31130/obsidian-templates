@@ -48,3 +48,11 @@ L'auto-lien `gtd_projet` d'un monolithe est accepté par les contrôles uniqueme
 `gtd_routine` référence une routine depuis un Log ou une autre note ; il ne remplace pas le `gtd_domaine` obligatoire de la routine. Préserver un `parent` existant. Le modèle Log propose cette propriété facultative vide.
 
 Décisions : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576571672130097173
+
+## Extension documentaire : Topics
+
+Le modèle GTD intègre aussi [[r_templates/properties/type/Topic|Topic]], enfant d'un ou plusieurs domaines par `gtd_domaine`. Le nom de type existant `Topic` est conservé : aucune double classification `GTD-Topic`. La propriété [[r_templates/resources/bases_properties/Commun/topic|topic]] classe les notes d'information sous ces sujets ; sa définition reste dans le schéma Commun, sans doublon.
+
+Base dédiée : [[GTD.Topics.base]]. Un auto-topic n'est pas un rattachement supérieur ; chaque Topic doit avoir un domaine valide. Aucun statut, échéance obligatoire ou charge d'action n'est ajouté aux Topics. Une note sans Topic appelle une revue de son intérêt ou l'identification d'un domaine, jamais une suppression automatique.
+
+Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
