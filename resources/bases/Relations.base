@@ -8,6 +8,7 @@ filters:
         - relations.contains(link(this.file.name))
         - topic.contains(link(this.file.name))
         - person.contains(link(this.file.name))
+        - list(gtd_routine).contains(link(this.file.name))
         - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, date.toString().contains(this.file.name))
     - '!type.containsAny("Deadline")'
 views:

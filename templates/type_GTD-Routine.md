@@ -5,6 +5,8 @@ gtd_objectif:
 gtd_projet: []
 gtd_statut_routine: 1.en_essai
 topic:
+gtd_routine:
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : la routine
