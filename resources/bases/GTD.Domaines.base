@@ -9,7 +9,9 @@ properties:
     displayName: Nom
   gtd_vision:
     displayName: Vision
-  gtd_topic:
+  gtd_raison_detre:
+    displayName: Raison d'être
+  topic:
     displayName: Sujets
 views:
   - type: table
@@ -17,13 +19,27 @@ views:
     order:
       - file.name
       - gtd_vision
-      - gtd_topic
+      - gtd_raison_detre
+      - topic
     sort:
       - property: file.name
         direction: ASC
     columnSize:
       file.name: 222
       note.gtd_vision: 465
+  - type: table
+    name: Domaines de la raison d'être
+    filters:
+      and:
+        - list(gtd_raison_detre).contains(link(this.file.path))
+    order:
+      - file.name
+      - gtd_vision
+      - gtd_raison_detre
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
   - type: table
     name: Domaines de la vision
     filters:
@@ -32,7 +48,8 @@ views:
     order:
       - file.name
       - gtd_vision
-      - gtd_topic
+      - gtd_raison_detre
+      - topic
     sort:
       - property: file.name
         direction: ASC

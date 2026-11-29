@@ -15,7 +15,7 @@ properties:
     displayName: Domaine
   gtd_echeance:
     displayName: Échéance
-  gtd_topic:
+  topic:
     displayName: Sujets
 views:
   - type: table
@@ -26,7 +26,7 @@ views:
       - gtd_vision
       - gtd_domaine
       - gtd_echeance
-      - gtd_topic
+      - topic
     sort:
       - property: file.name
         direction: ASC
@@ -41,7 +41,7 @@ views:
       - gtd_vision
       - gtd_domaine
       - gtd_echeance
-      - gtd_topic
+      - topic
     sort:
       - property: file.name
         direction: ASC
@@ -56,7 +56,7 @@ views:
       - gtd_vision
       - gtd_domaine
       - gtd_echeance
-      - gtd_topic
+      - topic
     sort:
       - property: file.name
         direction: ASC
@@ -71,7 +71,7 @@ views:
       - gtd_vision
       - gtd_domaine
       - gtd_echeance
-      - gtd_topic
+      - topic
     sort:
       - property: file.name
         direction: ASC

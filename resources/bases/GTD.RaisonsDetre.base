@@ -7,14 +7,14 @@ filters:
 properties:
   file.name:
     displayName: Nom
-  gtd_topic:
+  topic:
     displayName: Sujets
 views:
 - type: table
   name: Tous
   order:
   - file.name
-  - gtd_topic
+  - topic
   sort:
   - property: file.name
     direction: ASC

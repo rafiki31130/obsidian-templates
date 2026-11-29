@@ -19,7 +19,7 @@
 // Contenu par défaut d'un template généré (point de départ minimal, à
 // personnaliser ensuite : propriétés propres au type, sections du corps) :
 //   type:   <valeur relevée>   [text]
-//   gtd_topic:                     [links → multitext]
+//   topic:                     [links → multitext]
 //
 // Les types de propriétés Obsidian sont déclarés seulement si la propriété
 // n'a pas encore de type (aucun type existant n'est modifié).
@@ -32,7 +32,7 @@
 // (Obsidian n'a pas de type « links » : liste de liens = multitext)
 const DEFAULT_PROPS = [
   { key: "type",   obsidianType: "text" },
-  { key: "gtd_topic",  obsidianType: "multitext" },
+  { key: "topic",  obsidianType: "multitext" },
 ];
 
 // ─── 1. Normalisation d'une valeur de type ───────────────────────────────────
@@ -147,7 +147,8 @@ function yamlScalar(s) {
 }
 
 function templateContent(typeValue) {
-  const lines = DEFAULT_PROPS.map(p => p.key === "type" ? `type: ${yamlScalar(typeValue)}` : `${p.key}:`);
+  const lines = DEFAULT_PROPS.map(p => p.key === "type" ? `type: ${yamlScalar(typeValue)}`
+    : p.key === "topic" && typeValue === "Topic" ? 'topic:\n  - "[[{{title}}]]"' : `${p.key}:`);
   return `---\n${lines.join("\n")}\n---\n`;
 }
 

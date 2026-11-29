@@ -149,6 +149,11 @@ try {
   const expectedType = kind === "projet" ? "GTD-Projet" : "GTD-Etape";
   await app.fileManager.processFrontMatter(created, frontmatter => {
     if (frontmatter.type !== expectedType) throw new Error("Le modèle n’a pas produit le type GTD attendu.");
+    const self = wiki(created, created.path);
+    const identity = value => typeof value === "string" ? value.replace(/{{\s*title\s*}}/g, () => created.basename) : value;
+    frontmatter.parent = [...new Set([self, ...array(frontmatter.parent).map(identity)].filter(value => value != null && value !== ""))];
+    if (kind === "projet") frontmatter.gtd_projet = [...new Set([self, ...array(frontmatter.gtd_projet).map(identity)].filter(value => value != null && value !== ""))];
+    // Ne jamais fabriquer ni modifier une auto-dépendance dans gtd_predecesseurs.
     if (kind === "etape") frontmatter.gtd_projet = parents.map(file => wiki(file,created.path));
     else {
       if (isData(source) && sourceProps.type === "GTD-Domaine" && !archived(source)) frontmatter.gtd_domaine = wiki(source,created.path);
@@ -162,9 +167,9 @@ try {
         if (goals.length) frontmatter.gtd_objectif = goals.length === 1 ? wiki(goals[0],created.path) : goals.map(file => wiki(file,created.path));
       }
     }
-    const topics = array(sourceProps.gtd_topic).filter(value => typeof value === "string" && /^\[\[.+\]\]$/.test(value) && !value.includes(templateOpen) && !value.includes(templateClose));
-    if (isData(source) && ["GTD-Topic","GTD-Domaine"].includes(sourceProps.type) && !archived(source)) topics.push(wiki(source,created.path));
-    if (topics.length) frontmatter.gtd_topic = [...new Set(topics)];
+    const topics = array(sourceProps.topic).filter(value => typeof value === "string" && /^\[\[.+\]\]$/.test(value) && !value.includes(templateOpen) && !value.includes(templateClose));
+    if (isData(source) && sourceProps.type === "Topic" && !archived(source)) topics.push(wiki(source,created.path));
+    if (topics.length) frontmatter.topic = [...new Set(topics)];
   });
   // Pour une tâche sur une seule ligne, les marqueurs et dates restent dans la source.
   // Un bloc multiligne est transféré intégralement dans la nouvelle note.
