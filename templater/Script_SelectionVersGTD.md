@@ -162,9 +162,9 @@ try {
         if (goals.length) frontmatter.gtd_objectif = goals.length === 1 ? wiki(goals[0],created.path) : goals.map(file => wiki(file,created.path));
       }
     }
-    const topics = array(sourceProps.topic).filter(value => typeof value === "string" && /^\[\[.+\]\]$/.test(value) && !value.includes(templateOpen) && !value.includes(templateClose));
-    if (isData(source) && ["Topic","GTD-Domaine"].includes(sourceProps.type) && !archived(source)) topics.push(wiki(source,created.path));
-    if (topics.length) frontmatter.topic = [...new Set(topics)];
+    const topics = array(sourceProps.gtd_topic).filter(value => typeof value === "string" && /^\[\[.+\]\]$/.test(value) && !value.includes(templateOpen) && !value.includes(templateClose));
+    if (isData(source) && ["GTD-Topic","GTD-Domaine"].includes(sourceProps.type) && !archived(source)) topics.push(wiki(source,created.path));
+    if (topics.length) frontmatter.gtd_topic = [...new Set(topics)];
   });
   // Pour une tâche sur une seule ligne, les marqueurs et dates restent dans la source.
   // Un bloc multiligne est transféré intégralement dans la nouvelle note.
