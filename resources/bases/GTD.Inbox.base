@@ -107,8 +107,11 @@ views:
       - gtd_domaine
       - gtd_vision
       - gtd_raison_detre
+      - parent
     sort:
       - property: type
         direction: ASC
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 478
