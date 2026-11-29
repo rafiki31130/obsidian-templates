@@ -1,7 +1,7 @@
 ---
 type: Memento
 parent:
-topic:
+gtd_topic:
 rating:
 tags:
 ---

@@ -2,7 +2,7 @@
 type: GTD-Vision
 gtd_raison_detre: null
 gtd_horizon: null
-topic: null
+gtd_topic: null
 gtd_vision:
 - "[[{{title}}]]"
 ---

@@ -4,7 +4,7 @@ gtd_projet:
 gtd_statut_etape: 1.a_preparer
 gtd_predecesseurs: []
 gtd_echeance:
-topic:
+gtd_topic:
 ---
 
 > [!info]- Rappel GTD : l'étape

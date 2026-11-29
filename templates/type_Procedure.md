@@ -1,7 +1,7 @@
 ---
 type: Procedure
 parent:
-topic:
+gtd_topic:
 rating:
 tags:
 ---

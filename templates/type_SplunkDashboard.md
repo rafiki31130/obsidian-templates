@@ -1,7 +1,7 @@
 ---
 type: SplunkDashboard
 parent:
-topic:
+gtd_topic:
 external reference:
 person:
 tags:

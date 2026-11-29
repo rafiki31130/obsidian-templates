@@ -1,7 +1,7 @@
 ---
 type: SplunkApplication
 parent:
-topic:
+gtd_topic:
 external reference:
 tags:
 ---

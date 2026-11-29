@@ -16,7 +16,7 @@ DB_SRC_statut: 1.a_consulter
 DB_SRC_debut:
 DB_SRC_fin:
 DB_SRC_note:
-topic:
+gtd_topic:
 ---
 
 %%
@@ -38,7 +38,7 @@ DB_SRC_etendue    : pages, durée, nombre de jours
 DB_SRC_statut     : 1.a_consulter · 2.en_cours · 8.termine · 9.abandonne · 3.reference
 DB_SRC_debut/fin  : période de consultation (lecture, visionnage, suivi)
 DB_SRC_note       : 1 à 7 (échelle Kepano : 7 exceptionnel … 1 à fuir)
-topic             : liens vers les Topics
+gtd_topic         : liens vers les GTD-Topics
 Notes dérivées (pensées, concepts, synthèses) : y poser parent: "[[<cette fiche>]]".
 %%
 

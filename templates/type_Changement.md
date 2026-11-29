@@ -2,7 +2,7 @@
 type: Changement
 parent:
 date: "[[{{date:YYYY-MM-DD}}]]"
-topic:
+gtd_topic:
 person:
 rating:
 tags:

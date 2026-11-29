@@ -2,7 +2,7 @@
 type: Log
 parent: null
 date: '[[{{date:YYYY-MM-DD}}]]'
-topic: null
+gtd_topic: null
 person: null
 rating: null
 tags: null

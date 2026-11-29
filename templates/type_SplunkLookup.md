@@ -1,7 +1,7 @@
 ---
 type: SplunkLookup
 parent:
-topic:
+gtd_topic:
 external reference:
 tags:
 ---

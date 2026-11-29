@@ -1,6 +1,6 @@
 ---
 type: Concepts
-topic:
+gtd_topic:
 rating:
 tags:
 ---

@@ -4,7 +4,7 @@ gtd_domaine: null
 gtd_objectif: null
 gtd_statut_projet: 1.en_attente
 gtd_echeance: null
-topic: null
+gtd_topic: null
 gtd_projet:
 - "[[{{title}}]]"
 ---

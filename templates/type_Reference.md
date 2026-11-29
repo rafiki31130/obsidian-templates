@@ -1,7 +1,7 @@
 ---
 type: Reference
 parent:
-topic:
+gtd_topic:
 rating:
 tags:
 ---

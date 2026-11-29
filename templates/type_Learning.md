@@ -1,7 +1,7 @@
 ---
 type: Learning
 parent:
-topic:
+gtd_topic:
 rating:
 tags:
 ---

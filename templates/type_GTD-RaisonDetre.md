@@ -1,6 +1,6 @@
 ---
 type: GTD-RaisonDetre
-topic: null
+gtd_topic: null
 gtd_raison_detre:
 - "[[{{title}}]]"
 ---

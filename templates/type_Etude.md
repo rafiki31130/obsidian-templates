@@ -1,7 +1,7 @@
 ---
 type: Etude
 parent:
-topic:
+gtd_topic:
 rating:
 tags:
 ---

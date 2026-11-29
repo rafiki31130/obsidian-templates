@@ -1,7 +1,7 @@
 ---
 type: GTD-Domaine
 gtd_vision: null
-topic: null
+gtd_topic: null
 gtd_domaine:
 - "[[{{title}}]]"
 ---

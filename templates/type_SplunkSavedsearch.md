@@ -1,7 +1,7 @@
 ---
 type: SplunkSavedsearch
 parent:
-topic:
+gtd_topic:
 external reference:
 person:
 rating:

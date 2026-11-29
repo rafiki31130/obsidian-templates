@@ -1,12 +1,12 @@
 ---
-type: Topic
+type: GTD-Topic
 gtd_domaine: []
-topic:
+gtd_topic:
   - "[[{{title}}]]"
 ---
 
-> [!info]- Topic : branche documentaire du modèle GTD
-> Un sujet qui organise des notes et informations, pas un résultat à accomplir. Renseigner au moins un `gtd_domaine` existant. L'auto-lien `topic` ne remplace pas ce rattachement.
+> [!info]- GTD-Topic : branche documentaire du modèle GTD
+> Un sujet qui organise des notes et informations, pas un résultat à accomplir. Renseigner au moins un `gtd_domaine` existant. L'auto-lien `gtd_topic` ne remplace pas ce rattachement.
 
 ## Intérêt dans le domaine
 

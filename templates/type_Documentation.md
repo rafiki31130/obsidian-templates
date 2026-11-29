@@ -1,7 +1,7 @@
 ---
 type: Documentation
 parent:
-topic:
+gtd_topic:
 person:
 rating:
 tags:

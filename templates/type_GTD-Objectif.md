@@ -4,7 +4,7 @@ gtd_vision: null
 gtd_domaine: null
 gtd_statut_objectif: 1.propose
 gtd_echeance: null
-topic: null
+gtd_topic: null
 gtd_objectif:
 - "[[{{title}}]]"
 ---
