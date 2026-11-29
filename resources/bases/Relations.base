@@ -6,11 +6,17 @@ filters:
         - list(parent).contains(link(this.file.path))
         - list(author).contains(link(this.file.path))
         - list(relations).contains(link(this.file.path))
-        - list(gtd_topic).contains(link(this.file.path))
+        - list(topic).contains(link(this.file.path))
         - list(person).contains(link(this.file.path))
         - list(gtd_routine).contains(link(this.file.path))
         - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, list(date).contains(link(this.file.path)) || date == this.file.name)
         - list(gtd_domaine).contains(link(this.file.path))
+        - list(gtd_projet).contains(link(this.file.path))
+        - list(gtd_etape).contains(link(this.file.path))
+        - list(gtd_objectif).contains(link(this.file.path))
+        - list(gtd_vision).contains(link(this.file.path))
+        - list(gtd_raison_detre).contains(link(this.file.path))
+        - list(gtd_predecesseurs).contains(link(this.file.path))
     - or:
         - '!type.containsAny("Deadline")'
         - type.isEmpty()
@@ -57,7 +63,7 @@ views:
       - file.name
       - date
       - person
-      - gtd_topic
+      - topic
     sort:
       - property: date
         direction: DESC
@@ -75,7 +81,7 @@ views:
     order:
       - file.name
       - date
-      - gtd_topic
+      - topic
     sort:
       - property: date
         direction: DESC
@@ -92,7 +98,7 @@ views:
       direction: ASC
     order:
       - file.name
-      - gtd_topic
+      - topic
       - file.mtime
     sort:
       - property: file.mtime

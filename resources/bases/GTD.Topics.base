@@ -1,16 +1,21 @@
 filters:
   and:
     - 'file.ext == "md"'
-    - 'type == "GTD-Topic"'
+    - 'type == "Topic"'
     - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
     - '!file.inFolder("pages/4. Archives") && !file.hasTag("archived")'
+# Chemin legacy conservé ; Topic est hors GTD. Sans domaine est une information, pas une anomalie.
+formulas:
+  domaine_facultatif: '"Domaine facultatif, aucune anomalie"'
 properties:
+  formula.domaine_facultatif:
+    displayName: Information facultative
   file.name:
     displayName: Topic
   gtd_domaine:
-    displayName: Domaines GTD
+    displayName: Domaine GTD facultatif
   parent:
-    displayName: Topic parent éventuel
+    displayName: Parent éventuel (Topic ou domaine)
 views:
   - type: table
     name: Tous
@@ -25,7 +30,8 @@ views:
     name: Topics du domaine
     filters:
       and:
-        - 'list(gtd_domaine).contains(link(this.file.path))'
+        - file.path != this.file.path
+        - 'list(parent).contains(link(this.file.path)) || list(gtd_domaine).contains(link(this.file.path))'
     order:
       - file.name
       - gtd_domaine
@@ -37,11 +43,12 @@ views:
     name: Sans domaine
     filters:
       and:
-        - 'gtd_domaine.isEmpty()'
+        - 'list(parent).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0 && list(gtd_domaine).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0'
     order:
       - file.name
       - parent
       - gtd_domaine
+      - formula.domaine_facultatif
     sort:
       - property: file.name
         direction: ASC

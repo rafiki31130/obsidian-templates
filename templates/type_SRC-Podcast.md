@@ -16,7 +16,9 @@ DB_SRC_statut: 1.a_consulter
 DB_SRC_debut:
 DB_SRC_fin:
 DB_SRC_note:
-gtd_topic:
+# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+# parent et relations sont facultatifs ; les champs GTD ne sont pas requis ici.
+topic: []
 ---
 
 %%
@@ -38,8 +40,9 @@ DB_SRC_etendue    : pages, durée, nombre de jours
 DB_SRC_statut     : 1.a_consulter · 2.en_cours · 8.termine · 9.abandonne · 3.reference
 DB_SRC_debut/fin  : période de consultation (lecture, visionnage, suivi)
 DB_SRC_note       : 1 à 7 (échelle Kepano : 7 exceptionnel … 1 à fuir)
-gtd_topic         : liens vers les GTD-Topics
-Notes dérivées (pensées, concepts, synthèses) : y poser parent: "[[<cette fiche>]]".
+topic             : liste commune de liens vers les Topics pertinents (au moins un pour une note de contenu), sans sujet artificiel
+Notes dérivées (pensées, concepts, synthèses) : parent facultatif vers "[[<cette fiche>]]" pour exprimer la filiation ; relations facultatives pour les liens transversaux. Aucun rattachement GTD requis.
+Références : [[r_templates/properties/type/Topic|Type Topic]] · [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]].
 %%
 
 ## Résumé

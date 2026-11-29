@@ -28,7 +28,7 @@ const now = window.moment();
 content = content
   .replace(/{{\s*date(?::([^}]+))?\s*}}/g, (_, f) => now.format(f || "YYYY-MM-DD"))
   .replace(/{{\s*time(?::([^}]+))?\s*}}/g, (_, f) => now.format(f || "HH:mm"))
-  .replace(/{{\s*title\s*}}/g, tp.file.title);
+  .replace(/{{\s*title\s*}}/g, () => tp.file.title);
 
 // Séparation frontmatter / corps du template
 const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -42,9 +42,14 @@ const target = tp.config.target_file ?? app.workspace.getActiveFile();
 //  - clé présente et remplie → conservée (listes : union des valeurs)
 if (fmMatch) {
   const tplProps = tp.obsidian.parseYaml(fmMatch[1]) ?? {};
+  const gtd = ["GTD-RaisonDetre","GTD-Vision","GTD-Domaine","GTD-Objectif","GTD-Projet","GTD-ProjetMonolithe","GTD-Etape","GTD-Routine"].includes(tplProps.type);
+  const array = v => v == null || v === "" ? [] : Array.isArray(v) ? v : [v];
   const isEmpty = v => v == null || v === "" || (Array.isArray(v) && v.length === 0);
   await app.fileManager.processFrontMatter(target, fm => {
+    // L'identité GTD coexiste avec les parents historiques ; elle n'est pas un ascendant métier.
+    if (gtd) fm.parent = [...new Set([`[[${tp.file.title}]]`, ...array(fm.parent), ...array(tplProps.parent)])];
     for (const [k, v] of Object.entries(tplProps)) {
+      if (gtd && k === "parent") continue;
       if (!(k in fm) || isEmpty(fm[k])) {
         fm[k] = v;
       } else if (Array.isArray(fm[k]) && Array.isArray(v)) {
