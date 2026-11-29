@@ -17,193 +17,58 @@ dv.view("r_templates/scripts/related-tasks")
 
 # `related-tasks` — README
 
-Documentation commune à deux implémentations qui **ne partagent plus la même logique** :
+La réalisation du 29 novembre 2026 remplace l’ancienne agrégation des enfants par des liens directs. La documentation historique du MCP décrivait une recherche par préfixe de projet, ses enfants et `relations` : ce contrat reste dans `related-tasks.query.json`, inchangé ici, et ne prouve pas le résultat des nouvelles vues. Il ne prescrit aucune remontée ni aucun masquage GTD dans celles-ci. Les sauvegardes de livraison conservent la documentation précédente intégrale.
 
-- **`related-tasks.js`** — script Dataview affiché dans Obsidian. But : donner à l'humain une vue agrégée des tâches qui concernent la page courante (locales `#Todo` + enfantes + externes qui linkent). Cf. section "Logique JS" plus bas.
-- **`related-tasks.query.json`** — descripteur consommé par le moteur `obsidian-mcp` (Python), invoqué via `get_project_tasks(project_name)`. But : retourner au LLM **uniquement ce qu'il ne peut pas dériver lui-même** en lisant la hiérarchie. Cf. section "Logique MCP" plus bas.
+## Logique JS actuelle : tâches directement liées
 
-La divergence est volontaire : un LLM peut lire la page projet et ses enfants directement quand il en a besoin — le tool n'a donc pas à les ré-extraire. En revanche il ne peut pas, sans scan complet du vault, repérer les tâches qui le mentionnent depuis ailleurs ni les pages qui le déclarent en `relations`. C'est ce que retourne le tool.
+`related-tasks.js` conserve le point d’entrée des callouts existants et appelle `task-contexts.js` en mode `related`. Le même petit script Dataview sert l’Inbox (`inbox`) et les contrôles (`controls`). Aucun plugin, automatisme récurrent, type ni champ GTD n’est ajouté.
 
----
+### Règle de rattachement et sélection
 
-## Logique MCP — `get_project_tasks(project_name)`
+- Une action suivie porte exactement `#Todo`. Les checklists et sous-tags `#Todo/...` ne suffisent pas.
+- Dans `journals/`, un lien interne explicite sur la ligne fournit un contexte. Sans lien interne, une tâche ouverte est dans l’Inbox seulement, pas en contrôle pour ce motif.
+- Hors journal, la note hôte suffit, sans exiger de lien sur la ligne ni de `topic`/`parent` pour la tâche. La conformité de la note est indépendante.
+- La page courante affiche ses tâches locales et les tâches pointant directement vers elle. Pas de remontée des étapes, descendants, noms `Parent @ Enfant`, propriétés `parent` ou `gtd_projet`.
+- Déduplication par chemin source et numéro de ligne, pas par description ni premier lien. Tous les liens explicites sont conservés ; les homonymes sont résolus avec le chemin source par Obsidian.
+- Les wikilinks, alias, sections et blocs sont ramenés à leur note cible. Les liens Markdown internes explicites sont aussi reconnus ; URL web et exemples en code sont ignorés. La première ligne de l’item est utilisée, pas ses enfants. Les liens Markdown de référence et syntaxes exotiques non reconnues restent une limite : utiliser un wikilink explicite sur la ligne.
 
-### Ce que le tool retourne
-
-```json
-{
-  "distant_tasks": {
-    "journals/2026-05-25.md": [
-      {"line": "- [ ] #Todo tâche [[MonProjet]] ...", "source": "journals/2026-05-25.md"}
-    ],
-    "pages/AutrePage.md": [
-      {"line": "- [ ] tâche [[MonProjet @ Phase 1]]", "source": "pages/AutrePage.md"}
-    ]
-  },
-  "related_pages": [
-    {"path": "pages/MonProjet @ Phase 1.md", "relation": "child"},
-    {"path": "pages/MonProjet @ Phase 2.md", "relation": "child"},
-    {"path": "pages/Doc Méthode.md", "relation": "relations_frontmatter"}
-  ]
-}
+```dataviewjs
+await dv.view("r_templates/scripts/related-tasks");
 ```
 
-### Ce que le tool **ne** retourne **pas** (et pourquoi)
+Les `taskList` conservent chemin et ligne source. Leurs enfants ne sont pas réinjectés automatiquement, ce qui évite d’afficher des checklists non `#Todo` ou des tâches non liées. Les listes ne déplacent ni ne réécrivent les sources au rendu. Le clic sur une case est une action explicite de l’utilisateur, distincte des calculs en lecture seule.
 
-| Non retourné | Pourquoi |
-|---|---|
-| Les tâches de la page projet elle-même (`pages/{project_name}.md`) | Le LLM peut la lire directement avec `vault_read` — pas besoin de la dupliquer. |
-| Les tâches des pages enfantes (basename `project_name @ ...`) | Idem : leurs chemins sont listés dans `related_pages`, le LLM va les chercher s'il en a besoin. |
-| Les tâches des pages avec `parent: [[project_name]]` en frontmatter | Idem. Note : cette convention n'est **pas** détectée par `related_pages` actuellement — seules les conventions `basename @` et `relations` le sont (cf. limitations). |
-| Le contexte hiérarchique d'une tâche (bullet parent éventuel) | Trop coûteux à reconstruire pour un usage LLM ; le LLM peut lire la ligne dans le fichier source si besoin. |
+### Exclusions et filtre historique
 
-### `distant_tasks` — détail
+Sources métier : `pages/`, `journals/`, `fleeting/`, `bases/`, `briefings/`. Exclusions communes : `pages/4. Archives/`, tag `#archived`, types `hub` et `Hub`. Les modèles, ressources techniques, miroirs `r_templates/`, `r_wiki/`, `r_knowledge_base_pro/`, pièces jointes et corbeille sont donc hors de ces vues. Les auto-parents ne sont jamais parcourus.
 
-**Scan** : `journals/` + `pages/`.
+**Compatibilité historique, pas nouvelle politique GTD :** pour les seules sources externes de la vue liée, le filtre préexistant sur `statut` (`5. En pause`, `8. Terminé`, `9. Abandonné`) est conservé. Il ne s’appliquait pas aux tâches locales de la page courante et ne leur est pas étendu. Ne pas l’étendre aux propriétés `gtd_statut_*` ni au nouvel Inbox/contrôle. Les anciennes recommandations de masquer une tâche parce que son projet est en pause sont remplacées ; aucune nouvelle règle de masquage GTD n’est introduite. Les vues de `✅Tasks` ne sont pas modifiées.
 
-**Filtre fichier** : exclut la page cible, les pages enfantes par nommage (`project_name @ ...`), et celles avec `parent: [[project_name]]`.
+### Statuts Tasks : qualification partielle explicite
 
-**Filtre ligne** : tâche ouverte (`- [ ]`) **et** contenant un wikilink commençant par `project_name`. Cela inclut donc à la fois :
-- `[[project_name]]` (lien direct vers la page projet)
-- `[[project_name @ Phase 1]]` (lien vers un enfant)
+La configuration du plugin Tasks n’a pas été consultée ni modifiée. La vue sait traiter le symbole standard espace `[ ]` comme ouvert et les tâches signalées `completed` ou `[x]`/`[X]` comme terminées. Les autres symboles ne reçoivent aucun sens métier inventé : ils sont listés à part avec leur symbole et leur source, sans case ni constat d’inactivité supposant qu’ils sont ouverts. Les anciens titres `Blocked f`, `Delegated >`, `Ideas I` de `✅Tasks` ne prouvent pas les réglages effectivement actifs.
 
-C'est volontaire : si quelqu'un, dans un journal, écrit une tâche pointant vers un sous-projet, elle remonte aussi.
+La couverture complète des statuts personnalisés reste bloquée tant que leur correspondance réelle n’est pas fournie par un canal autorisé. Cela ne bloque pas les tâches standard. Les listes opérationnelles existantes de Tasks restent inchangées. Pour éditer une tâche à symbole non qualifié ou compléter une tâche récurrente, utiliser Tasks à la source ; aucune prochaine occurrence n’est créée par ce script.
 
-### `related_pages` — détail
+### Contrôles factuels
 
-**Scan** : `pages/` uniquement.
+[[GTD - Contrôles#Tâches Tasks]] affiche les seuls états directs observés et les cibles introuvables. Une absence de lien n’est pas une anomalie. Tous les liens sont considérés, ainsi que l’hôte hors journal ; aucun ascendant n’est consulté. Dates et récurrence sont conservées, sans classement automatique, changement de case, masquage ou analyse LLM.
 
-**Règles** (mutuellement exclusives — première qui matche gagne) :
-1. `relation: "child"` — basename commence par `project_name @` (convention de nommage hiérarchique).
-2. `relation: "relations_frontmatter"` — frontmatter `relations:` contient `[[project_name]]`.
+### Fleeting de support sur demande, sans seconde tâche
 
-### Exclusions globales
+Le parcours réutilise `Inline-FleetingNote` et `Page-FleetingNote`, sans nouveau modèle obligatoire et sans modifier les tâches existantes lors de cette livraison.
 
-```json
-"exclude": {
-  "tags": ["archived"],
-  "statut": ["8. Terminé", "9. Abandonné"]
-}
-```
+1. Ouvrir la ligne Tasks source dans Obsidian. Ne pas sélectionner toute la tâche et ne pas la déplacer. Conserver tous ses liens, tags, dates et sa récurrence.
+2. Si elle possède déjà un identifiant de bloc, le réutiliser. Sinon, sur demande, ajouter un identifiant de bloc unique à cette seule ligne, par exemple `^action-temoin`. L’identifiant est un ancrage Markdown, pas une propriété ni un statut ; il vient après les métadonnées finales Tasks. Vérifier son unicité dans la note. Aucun ancrage réel n’est créé par les tests.
+3. Placer le curseur après la description/les liens existants, **avant** récurrence et dates, puis insérer le modèle Templater `Inline-FleetingNote`. Donner un alias parlant. Échap annule sans création. Le modèle crée une fleeting et insère seulement son lien au curseur ; il ne recopie pas la tâche. Vérifier qu’aucune sélection utile n’a été remplacée.
+4. Ouvrir la fleeting et ajouter un lien simple de retour vers le bloc source, par exemple `Source : [[journals/2000-01-01#^action-temoin|Revenir à l’action]]`. Cette date est fictive ; utiliser le vrai chemin de la source. Ne pas intégrer la tâche par un embed ni recréer de ligne `#Todo` dans le support.
+5. Écrire les détails ou preuves dans le support, sans recopier statut, dates Tasks, récurrence ni lien hiérarchique vers un projet. L’unique ligne Tasks garde l’accomplissement et les dates. Le lien task → support est un lien direct supplémentaire, pas une remontée implicite vers un projet.
+6. Vérifier les deux liens dans Obsidian. Si le canal d’édition ne permet pas une retouche ciblée autorisée d’un journal, faire cette étape dans Obsidian, sans réécrire le journal par MCP ni créer une seconde tâche. `create_fleeting_note` peut préparer le contenu à la demande mais son `page_path` ne remplace pas un lien vers la ligne et n’est pas utilisé pour fabriquer une hiérarchie.
 
-S'applique aux deux sections, sur le frontmatter du fichier scanné. Les journaux (pas de frontmatter) ne sont jamais exclus par ce filtre.
+### Saisie et preuve de recette
 
-### Invocation
+`Bloc-NewTask` insère `- [ ] #Todo` au curseur de la note active. Le bouton Quick Task ne déplace pas cette saisie dans le journal. Les nouvelles tâches vont au journal par défaut ; une insertion locale choisie reste autorisée et sa note fournit le contexte. Le tool métier `create_task` conserve son contrat propre de création dans le journal ; ses anciens sélecteurs de projets ne qualifient pas tous les objets GTD.
 
-```python
-mcp.get_project_tasks(project_name="MonProjet")
-mcp.get_project_tasks(project_name="MonProjet @ Phase 1")  # works recursively
-```
+Les tests Node exécutent les sources exactes avec `dv`, `app` et `tp` simulés et des données fictives : sélection directe, absence de descendants, Inbox, contrôles sans écriture, états inactifs, dates/récurrence, homonymes, déduplication, exclusions, symboles inconnus et parcours fleeting avec annulation. Les gestes manuels du support sont éprouvés en mémoire, pas exécutés sur des données privées. Les tests de caractérisation du modèle existant ne constituent pas une histoire TDD de ce modèle inchangé.
 
-Le moteur charge `scripts/related-tasks.query.json` depuis le vault, substitue `{{project_name}}`, et exécute les deux sections en parallèle conceptuel.
-
-### Structure du descripteur (v3)
-
-```json
-{
-  "version": 3,
-  "parameters": { "project_name": { "type": "string", "required": true } },
-  "exclude": { "tags": [...], "statut": [...] },
-  "sections": {
-    "distant_tasks": {
-      "type": "tasks",
-      "scan": { "folders": [...] },
-      "match_file": { "none_of": [...] },
-      "filter": { "content_link_starts_with": "{{project_name}}" }
-    },
-    "related_pages": {
-      "type": "pages",
-      "scan": { "folders": [...] },
-      "rules": [
-        { "relation": "...", "match_file": { ... } },
-        ...
-      ]
-    }
-  }
-}
-```
-
-Le moteur (`query_engine.py`) dispatche sur la clé `sections` et exécute chaque section selon son `type` (`tasks` ou `pages`). Aucune logique métier dans le moteur — tout vient du descripteur.
-
----
-
-## Logique JS — `related-tasks.js`
-
-> Le script JS n'a pas été touché par la refonte MCP. Il garde la logique historique en 3 cas, pensée pour un affichage humain dans Obsidian.
-
-### Objectif
-
-Afficher dans une page Obsidian les **tâches non terminées** qui la concernent :
-- les tâches **locales à la page courante taguées `#Todo`** (les autres tâches locales restent dans le corps de la note, pas dupliquées ici — `#Todo` est l'opt-in)
-- ses pages enfantes (`parent: [[...]]` ou convention `Parent @ Enfant`) — **toutes** leurs tâches non terminées
-- toute autre page qui contient un lien vers la page courante ou ses enfantes
-
-### Invocation
-
-````markdown
-> [!success]+ Related tasks
-> ```dataviewjs
-> dv.view("r_templates/scripts/related-tasks")
-> ```
-````
-
-Aucun argument à passer — le script se base sur `dv.current()`.
-
-### Configuration (en tête du fichier)
-
-```js
-const STATUTS_EXCLUS  = ["5. En pause", "8. Terminé", "9. Abandonné"];
-const TAGS_EXCLUS     = ["archived"];
-const TAG_TODO_LOCAL  = "Todo";
-```
-
-- **`STATUTS_EXCLUS`** : valeurs de `statut` qui font qu'une page est ignorée. `5. En pause` est inclus côté JS (les projets en pause ne remontent pas dans les vues actives), pas côté descripteur MCP (à ajouter si besoin).
-- **`TAGS_EXCLUS`** : tags qui font qu'une page est ignorée. Sans le `#`.
-- **`TAG_TODO_LOCAL`** : tag requis sur les tâches **de la page courante** pour qu'elles apparaissent dans la vue.
-
-### Sortie
-
-```
-### <nom de la page pertinente>             (h3)
-— <bullet parent éventuel>
-- [ ] tâche locale 1
-- [ ] tâche locale 2
-
-#### <page externe qui référence>           (h4)
-— <bullet parent éventuel dans la page externe>
-- [ ] tâche externe 1
-```
-
-Le bullet parent (préfixé par `—`) donne du contexte quand une tâche est sous-item d'une liste non-tâche.
-
-### Fonctions utilitaires
-
-| Fonction | Rôle |
-|---|---|
-| `normalizeAt(s)` | Supprime les espaces autour des `@` pour comparer les noms hiérarchiques |
-| `getLinkName(val)` | Extrait le nom de fichier d'une valeur (link, string ou objet) |
-| `dvContains(field, name)` | Test inclusion tolérant aux scalaires/listes |
-| `estExclue(p)` | Filtre statut/tag (au niveau page) |
-| `taskHasTag(task, tag)` | True si la tâche porte le tag (compare avec/sans `#`) |
-| `hasTag(p, tag)` | True si la page porte le tag (compare avec/sans `#`) |
-| `getGroups(tasks, lists)` | Regroupe les tâches par bullet parent |
-| `afficherGroups(groups)` | Rend chaque groupe avec son bullet puis la `taskList` |
-
----
-
-## Limitations connues
-
-1. **MCP — `related_pages` ne détecte pas `parent: [[...]]`** : seules les conventions `basename @` et `relations frontmatter` sont matchées. Si une page utilise uniquement la convention `parent`, elle n'apparaîtra pas dans `related_pages`. À ajouter (`frontmatter_equals: { parent: ... }` comme 3e règle) si l'usage le justifie.
-
-2. **MCP — pas de bullet parent** : seules les lignes de tâche brutes sont retournées dans `distant_tasks`. Le contexte hiérarchique est perdu. Le LLM peut le récupérer en lisant le fichier source si nécessaire.
-
-3. **JS — `STATUTS_EXCLUS` maintenu à la main** : la liste des statuts à exclure est codée en dur. Si un nouveau statut "inactif" est ajouté, penser à mettre à jour les deux endroits (JS et descripteur MCP — pas symétriques aujourd'hui).
-
-4. **Pas de cache (JS + MCP)** : à chaque rendu/appel, scan complet de `journals/` + `pages/`. Sur un vault qui grossit, le coût peut devenir sensible.
-
-## Évolutions possibles
-
-- MCP : 3e règle `related_pages` sur `frontmatter parent` pour aligner avec la convention historique.
-- MCP : option de filtrage temporel sur `distant_tasks` (ex: ne remonter que les tâches des 30 derniers journaux).
-- JS : paramétrer `STATUTS_EXCLUS` et `TAGS_EXCLUS` via `dv.view("...", { ... })`.
-- JS : distinguer visuellement tâches locales / héritées / externes (icône, couleur).
+Séparer trois preuves : logique locale testée ; publication MCP relue octet pour octet ; rendu natif, clics, complétion/récurrence Tasks, navigation du lien de bloc et synchronisation mobile à valider par Christian. Aucune exécution locale ne prouve les deux dernières interfaces.

@@ -69,3 +69,19 @@ Définitions : [[r_templates/properties/type/Topic|Topic]] · [[r_templates/reso
 Dernière décision de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576615690066989251
 
 Cette décision remplace l’obligation de Topic, même limitée à `pages/`, par `topic` OU `parent`. Elle ne change ni les ascendants GTD attendus ni l’auto-topic systématique des domaines.
+
+## Tâches du journal à trier
+
+Cette section est indépendante du tri documentaire ci-dessus, dont la sélection reste inchangée. Une tâche ouverte `#Todo` dans `journals/` sans lien interne explicite sur sa ligne est à trier ici seulement, pas en contrôle pour cette absence. Un lien interne, même introuvable, la retire de ce critère Inbox ; une cible introuvable relève des contrôles factuels. Une URL web ou un exemple en code ne vaut pas rattachement interne.
+
+Hors journal, la page hôte suffit : aucun lien supplémentaire n’est requis sur la ligne et aucun test `topic` OU `parent` n’est appliqué à la tâche. Plusieurs liens sont permis ; aucun projet n’est exigé. Ne pas inventer un rattachement pour vider cette liste.
+
+```dataviewjs
+await dv.view("r_templates/scripts/task-contexts", { mode: "inbox" });
+```
+
+La liste réutilise les occurrences sources Dataview, sans copie ni déplacement. Les cases standard restent interactives ; les symboles Tasks personnalisés non qualifiés figurent séparément avec leur symbole et un lien source, sans état inventé. La complétion native Tasks, notamment récurrente, et le rendu mobile restent à valider dans Obsidian. Pour une récurrence, utiliser son édition/sa complétion Tasks à la source ; aucune occurrence suivante n’est fabriquée par cette vue.
+
+Les sources retenues par les vues de tâches sont `pages/`, `journals/`, `fleeting/`, `bases/` et `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Les modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Ici, seul `journals/` fournit la sélection. Ces exclusions ne dépendent pas des statuts GTD.
+
+Mode d’emploi, statuts non qualifiés et support sur demande : [[related-tasks]]. Contrôles en lecture seule : [[GTD - Contrôles#Tâches Tasks]].

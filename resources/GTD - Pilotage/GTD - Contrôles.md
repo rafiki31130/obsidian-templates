@@ -1,7 +1,7 @@
 
 [[GTD - Pilotage]] · [[GTD - Portefeuille]] · [[GTD - Sprint]]
 
-Tous les signalements de cohérence, par famille. Ce sont des points à examiner en revue : les contrôles ne modifient aucune fiche et ne changent aucun statut. Les modèles et journaux sont exclus ; les objets archivés ne sont pas proposés comme travail actif, mais les incohérences d'archivage d'un domaine restent signalées. Les projets et monolithes en attente (`1.en_attente`) ou en pause (`3.en_pause`) ne sont pas signalés : ils seront revus à leur réactivation. Leurs étapes restent contrôlées.
+Tous les signalements de cohérence, par famille. Ce sont des points à examiner en revue : les contrôles ne modifient aucune fiche et ne changent aucun statut. Pour les contrôles structurels GTD ci-dessous, les modèles et journaux sont exclus ; les objets archivés ne sont pas proposés comme travail actif, mais les incohérences d'archivage d'un domaine restent signalées. Les projets et monolithes en attente (`1.en_attente`) ou en pause (`3.en_pause`) ne sont pas signalés : ils seront revus à leur réactivation. Leurs étapes restent contrôlées. Cette règle structurelle historique ne masque pas les tâches : la section « Tâches Tasks » examine séparément les seuls contextes directs, y compris les tâches des journaux.
 
 ## Projets
 
@@ -44,6 +44,20 @@ Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
 ```
+
+## Tâches Tasks
+
+Contrôles factuels en lecture seule : tâche ouverte `#Todo` dans une fiche GTD inactive ou pointant directement vers elle, et lien interne introuvable. Les états affichés sont ceux des propriétés de la cible : projets/monolithes en attente, pause, terminés ou abandonnés ; étapes terminées ou abandonnées ; objectifs en pause, atteints ou abandonnés ; routines en pause ou abandonnées. Aucun statut n’est recopié sur la tâche.
+
+Aucun parcours de `parent`, de `gtd_projet` ou des descendants ; aucune interprétation du texte, aucun choix du premier lien. Les dates existantes restent visibles avec le texte source. Une routine en pause conserve sa récurrence. Les contrôles ne cochent, ne déplacent, ne réattribuent, ne masquent et ne réécrivent rien.
+
+L’absence de lien dans le journal relève uniquement de [[📥Inbox#Tâches du journal à trier]], pas de ces contrôles. Hors journal, la page hôte suffit, indépendamment de sa conformité documentaire. Les symboles personnalisés Tasks non qualifiés sont signalés séparément pour qualification, sans les déclarer ouverts ou clos.
+
+```dataviewjs
+await dv.view("r_templates/scripts/task-contexts", { mode: "controls" });
+```
+
+Les sources sont `pages/`, `journals/`, `fleeting/`, `bases/` et `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Ce périmètre ne change ni les contrôles structurels précédents ni les vues opérationnelles Tasks globales. Voir [[related-tasks]] pour les limites de statut et de rendu natif.
 
 ## Notes de revue
 
