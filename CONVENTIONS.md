@@ -85,7 +85,7 @@ Le lanceur ne rajoute rien au texte de la note parente. `Bloc-ChildPager` (lien 
 
 ### Lieu de création par défaut
 
-**Toujours dans le journal du jour** : `journals/YYYY-MM-DD.md`, sous le titre `## Tasks`, via le bouton `button-quicktask`. Jamais dans la page projet directement.
+**Par défaut dans le journal du jour** : `journals/YYYY-MM-DD.md`, sous le titre `## Tasks`. `Bloc-NewTask`, appelé par `button-quicktask`, insère au curseur de la note active : il ne déplace pas la saisie dans le journal. Une insertion locale explicitement choisie est possible, notamment la tâche récurrente d’une routine dans sa fiche. Préserver tous les emplacements et tâches existants, sans déplacement silencieux.
 
 ### Format minimal obligatoire
 
@@ -111,7 +111,7 @@ Le lanceur ne rajoute rien au texte de la note parente. `Bloc-ChildPager` (lien 
 
 ### Lien projet (si applicable)
 
-Ajouter `[[nom-du-projet]]` si la tâche est liée à une note/projet. Particulièrement important pour les projets.
+Dans `journals/`, un lien interne explicite sur la ligne fournit un contexte, sans exiger de projet : domaine, Topic, support ou autre fiche conviennent. Plusieurs liens sont autorisés, sans choix arbitraire du premier. Sans lien, la tâche ouverte relève seulement de l’Inbox. Hors journal, la page hôte suffit sans lien additionnel sur la ligne ; sa conformité documentaire est indépendante.
 
 ### Exemple complet
 
@@ -123,6 +123,8 @@ Ajouter `[[nom-du-projet]]` si la tâche est liée à une note/projet. Particuli
 
 ### Statuts de tâche
 
+**Repères historiques non qualifiés, pas preuve de configuration active.** Les correspondances personnalisées ci-dessous sont conservées comme historique. La configuration Tasks n’a pas été lue ni modifiée dans la réalisation du 29 novembre 2026 ; ne pas attribuer ces significations automatiquement. Les nouvelles vues traitent les cases standard et montrent les autres symboles séparément comme non qualifiés.
+
 | Symbole | Statut | Signification |
 |---------|--------|---------------|
 | `[ ]` | Open | À faire |
@@ -132,7 +134,26 @@ Ajouter `[[nom-du-projet]]` si la tâche est liée à une note/projet. Particuli
 | `[>]` | Delegated | Déléguée à quelqu'un |
 | `[I]` | Idea | Idée (pas encore une tâche) |
 
+### Vues directes, Inbox et contrôles Tasks
+
+La vue de page `related-tasks` montre les tâches locales et celles qui pointent directement vers la page, une fois par chemin et ligne source. Aucune remontée depuis les étapes/descendants par nommage, `parent` ou `gtd_projet`. Les checklists sans `#Todo` restent locales. Le tag doit être exact, pas `#Todo/...`.
+
+[[📥Inbox#Tâches du journal à trier]] sélectionne les tâches ouvertes `#Todo` des journaux sans lien interne explicite sur la ligne. Une absence de rattachement n’est jamais un contrôle de conformité. Hors journal, l’hôte suffit ; ne pas transposer aux lignes Tasks le minimum documentaire `topic` OU `parent` de `pages/`. La sélection documentaire de `GTD.Inbox.base` reste inchangée.
+
+[[GTD - Contrôles#Tâches Tasks]] signale seulement l’état factuel des contextes directs inactifs et les liens internes introuvables, avec les dates existantes. Ni LLM, ni interprétation de contradictions entre liens, ni hiérarchie indirecte, ni modification des tâches. Une routine en pause conserve sa tâche et sa récurrence. Aucun type GTD-Tâche, propriété `gtd_etape` ou statut de tâche miroir n’est ajouté.
+
+Aucune nouvelle règle de disponibilité ou de masquage selon `gtd_statut_*` n’est créée. Le filtre préexistant de la vue liée sur l’ancien `statut` des seules sources externes (`5. En pause`, `8. Terminé`, `9. Abandonné`) est conservé comme compatibilité, sans extension aux tâches locales, au GTD ou aux vues globales `✅Tasks`. Ce filtre historique n’est pas une prescription nouvelle de masquer les tâches à la pause.
+
+Les sources de tâches sont `pages/`, `journals/`, `fleeting/`, `bases/`, `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Les modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Les auto-parents ne sont pas parcourus. Les symboles personnalisés non qualifiés restent visibles en liste séparée, sans état métier inventé ; leur qualification complète est un blocage partiel, pas une raison de modifier les réglages.
+
+Une fleeting de support est créée seulement sur demande. La tâche source garde seule case, dates et récurrence ; le support porte détails/preuves et un lien simple de retour vers le bloc source, sans seconde tâche ni hiérarchie implicite. Réutiliser `Inline-FleetingNote` au curseur avant les métadonnées et un identifiant de bloc unique si nécessaire, après les métadonnées finales Tasks. Ne pas réécrire un journal par MCP pour créer ce lien si aucune édition ciblée n’est autorisée. Parcours complet et limites : [[related-tasks#Fleeting de support sur demande, sans seconde tâche]].
+
+Les tests locaux sur sources exactes et données fictives, la publication/relecture exacte et la recette native Obsidian sont trois preuves distinctes. Rendu, clics, complétion/récurrence Tasks, lien de bloc et sync mobile restent à valider par Christian. Aucun test ne crée de vraie fleeting ni ne modifie une tâche privée.
+
+Décision de périmètre : https://discord.com/channels/1570093649499525302/1575236812933169245/1576635564755648654 ; réalisation déléguée : https://discord.com/channels/1570093649499525302/1575236812933169245/1576636061776613487
+
 ---
+
 
 ## Distinction tâches vs checklists
 
@@ -326,7 +347,7 @@ Cette section documente les comportements et contraintes spécifiques à l'utili
 
 ### Règle générale
 
-Toute note créée ou modifiée via MCP **doit respecter les conventions de ce fichier** : frontmatter correct, tâches dans le journal, liens projets, dates en fin de ligne.
+Toute note créée ou modifiée via MCP **doit respecter les conventions de ce fichier** : frontmatter correct, nouvelles tâches au journal par défaut ou insertion locale explicite, liens utiles sans projet imposé, dates en fin de ligne (avant un éventuel identifiant de bloc).
 
 ### Sync LiveSync après écriture
 
@@ -448,7 +469,7 @@ Les bases restent centralisées dans `r_templates/resources/bases/`. Les vues de
 
 Charge : un seul nombre, projets et monolithes engagés plus étapes en charge ; un monolithe compte une fois, comme projet. Seuil d’alerte unique, 10 par défaut, réglé par la propriété `seuil_charge_gtd` de `GTD - Pilotage.md` (mode d’emploi : [[GTD - Régler le seuil d'alerte]]). Les dépassements sont signalés ; aucune limite ni transition de statut n’est appliquée automatiquement.
 
-[[GTD - Contrôles]] regroupe sur une seule page les quatre familles de signalements (projets, étapes, objectifs, domaines et routines, rattachements et statuts) et utilise la vue Dataview en lecture seule `r_templates/scripts/gtd-review.js`. Le typage repose sur `type`, les rattachements sur les liens GTD explicites, et les objets archivés sont exclus du travail actif. Le contrôle des liens utilise la résolution de liens d’Obsidian, y compris les étapes partagées. Les modèles et journaux ne sont pas considérés comme des données à contrôler.
+[[GTD - Contrôles]] regroupe sur une seule page les quatre familles de signalements (projets, étapes, objectifs, domaines et routines, rattachements et statuts) et utilise la vue Dataview en lecture seule `r_templates/scripts/gtd-review.js`. Le typage repose sur `type`, les rattachements sur les liens GTD explicites, et les objets archivés sont exclus du travail actif. Le contrôle des liens utilise la résolution de liens d’Obsidian, y compris les étapes partagées. Pour les seuls contrôles structurels GTD, les modèles et journaux ne sont pas considérés comme des données à contrôler. La section distincte « Tâches Tasks » examine aussi les lignes des journaux, seulement par leurs liens directs, sans modifier ces contrôles structurels.
 
 
 ## Fiches de propriétés des bases
