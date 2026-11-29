@@ -175,7 +175,7 @@ Décision du 25/11/2026 — projet [[Nouvelle structure Projets]]. Cette section
 
 Le champ texte `type` contient `<PREFIXE>-<SousType>` : préfixe de **trois lettres majuscules**, tiret, sous-type en PascalCase sans accent. Il identifie à la fois la famille de BDD et l’objet. Exemples : `GTD-Projet`, `GTD-Etape`, `RCT-Recette`, `CPT-PosteBudgetaire`, `SRC-Livre`.
 
-`type: BDD` n’est plus utilisé pour les objets migrés. `gtd_type` et `DB_SRC_type` sont supprimés des fiches, des modèles et des requêtes actives. Le type est une valeur unique ; les cibles historiques de `topic` vers un domaine `GTD-Domaine` sont préservées sous la clé migrée, sans donner un second type au domaine.
+`type: BDD` n’est plus utilisé pour les objets migrés. `gtd_type` et `DB_SRC_type` sont supprimés des fiches, des modèles et des requêtes actives. Le type est une valeur unique. Chaque domaine est aussi systématiquement un Topic : il reste `type: GTD-Domaine` et se référence dans `topic`. Les domaines sont des cibles thématiques légitimes, pas seulement des cibles historiques tolérées ; ne pas leur ajouter un second type.
 
 | Type | Objet |
 |---|---|
@@ -220,6 +220,7 @@ Le champ texte `type` contient `<PREFIXE>-<SousType>` : préfixe de **trois lett
 | `SRC-Autre` | autre |
 
 Les propriétés métier sont conservées : liens `gtd_domaine`, `gtd_objectif`, `gtd_projet`, statuts `gtd_statut_*`, dates, auteurs, etc. Les catégories budgétaires sont désormais intégrées au champ `type` : `CPT-BudgetAnnuel`, `CPT-PosteBudgetaire` et `CPT-FraisMensuels`. L’ancien champ `DB_CTE_BDG_type` est retiré des fiches, modèles et requêtes ; aucune seconde classification de BDD n’est maintenue.
+
 
 ### Modèles et bases
 

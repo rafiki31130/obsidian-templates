@@ -10,6 +10,10 @@ La propriété commune [[r_templates/resources/bases_properties/Commun/topic|top
 
 ## Organisation
 
+Chaque domaine est systématiquement aussi un Topic : sa fiche garde l’unique `type: GTD-Domaine` et porte son propre lien dans `topic`, en conservant les autres Topics. Ce rôle transversal est légitime, pas seulement une compatibilité historique. Ne pas créer une seconde fiche ou ajouter un second type pour le matérialiser.
+
+Le type `Topic` reste indépendant et hors GTD. L’identité thématique systématique des domaines ne transforme pas tous les Topics en objets GTD et n’élargit pas le signalement d’absence de Topic hors `pages/`.
+
 - `parent` est un lien direct facultatif, vers un autre Topic ou une autre note pertinente, sans imposer de chaîne GTD.
 - Le domaine d’un Topic est facultatif. Un `gtd_domaine` existant est conservé mais n’est pas exigé ; son absence n’est pas une anomalie GTD.
 - Le champ `topic` contient l’auto-lien d’identité et peut conserver les Topics parents utiles aux vues. Cet auto-topic n’est pas un rattachement à un domaine.
@@ -33,3 +37,5 @@ Un domaine GTD est une responsabilité durable ; un projet produit un résultat 
 Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
 
 Précision de portée, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576611348895371355
+
+Décision sur le rôle des domaines, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321
