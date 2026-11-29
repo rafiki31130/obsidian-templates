@@ -1,8 +1,10 @@
 ---
 type: GTD-Vision
-gtd_raison_detre:
-gtd_horizon:
-topic:
+gtd_raison_detre: null
+gtd_horizon: null
+topic: null
+gtd_vision:
+- '[[{{title}}]]'
 ---
 
 > [!info]- Rappel GTD : la vision (horizon 4)

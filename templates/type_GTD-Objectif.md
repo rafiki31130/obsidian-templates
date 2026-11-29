@@ -1,10 +1,12 @@
 ---
 type: GTD-Objectif
-gtd_vision:
-gtd_domaine:
+gtd_vision: null
+gtd_domaine: null
 gtd_statut_objectif: 1.propose
-gtd_echeance:
-topic:
+gtd_echeance: null
+topic: null
+gtd_objectif:
+- '[[{{title}}]]'
 ---
 
 > [!info]- Rappel GTD : l'objectif (horizon 3)

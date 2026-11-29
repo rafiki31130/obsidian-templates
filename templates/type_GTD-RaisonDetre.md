@@ -1,6 +1,8 @@
 ---
 type: GTD-RaisonDetre
-topic:
+topic: null
+gtd_raison_detre:
+- '[[{{title}}]]'
 ---
 
 > [!info]- Rappel GTD : la raison d'être (horizon 5)

@@ -112,7 +112,8 @@ function buildGtdReview(pages, resolvePath) {
         if (!gtd && filled.length > 1) add('note_multirattachement','rattachements','Notes ordinaires avec plusieurs rattachements GTD',p,filled.join(' · '));
         for (const field of filled) for (const link of links(p,field)) {
             if (!link.page) add('lien_introuvable','rattachements','Liens GTD introuvables',p,field + ' → ' + link.raw);
-            else if (!allowedTypes(p, field).includes(link.page.type)) add('lien_type_incorrect','rattachements','Liens GTD de type incorrect',p,field + ' → ' + link.page.file.name + ' (' + (link.page.type || 'sans type') + ')');
+            // Auto-lien d'identité du monolithe : exception locale, pas un parent d'étape.
+            else if (!(p.type === 'GTD-ProjetMonolithe' && field === 'gtd_projet' && link.page === p) && !allowedTypes(p, field).includes(link.page.type)) add('lien_type_incorrect','rattachements','Liens GTD de type incorrect',p,field + ' → ' + link.page.file.name + ' (' + (link.page.type || 'sans type') + ')');
         }
         if (!gtd) continue;
         const required = isProject(p) ? ['gtd_statut_projet', ...(p.type === 'GTD-ProjetMonolithe' ? ['gtd_statut_etape'] : [])] : isStep(p) ? ['gtd_statut_etape'] : p.type === 'GTD-Objectif' ? ['gtd_statut_objectif'] : isRoutine(p) ? ['gtd_statut_routine'] : [];

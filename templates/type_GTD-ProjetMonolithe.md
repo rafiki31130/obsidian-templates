@@ -1,12 +1,14 @@
 ---
 type: GTD-ProjetMonolithe
-gtd_domaine:
-gtd_objectif:
+gtd_domaine: null
+gtd_objectif: null
 gtd_statut_projet: 1.en_attente
 gtd_statut_etape: 1.a_preparer
 gtd_predecesseurs: []
-gtd_echeance:
-topic:
+gtd_echeance: null
+topic: null
+gtd_projet:
+- '[[{{title}}]]'
 ---
 
 > [!info]- Rappel GTD : le projet monolithe

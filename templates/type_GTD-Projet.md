@@ -1,10 +1,12 @@
 ---
 type: GTD-Projet
-gtd_domaine:
-gtd_objectif:
+gtd_domaine: null
+gtd_objectif: null
 gtd_statut_projet: 1.en_attente
-gtd_echeance:
-topic:
+gtd_echeance: null
+topic: null
+gtd_projet:
+- '[[{{title}}]]'
 ---
 
 > [!info]- Rappel GTD : le projet (horizon 1)
