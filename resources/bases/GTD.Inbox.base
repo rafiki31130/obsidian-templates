@@ -1,7 +1,9 @@
 filters:
   and:
     - file.ext == "md"
-    - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
+    - |-
+      file.inFolder("pages") ||
+      file.inFolder("bases/")
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
 formulas:
@@ -74,6 +76,24 @@ views:
     filters:
       and:
         - formula.rattachement_gtd_manquant
+    order:
+      - file.name
+      - type
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+      - gtd_vision
+      - gtd_raison_detre
+    sort:
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: À trier candidate
+    filters:
+      and:
+        - gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty()
     order:
       - file.name
       - type

@@ -47,3 +47,11 @@ Vue complémentaire facultative des notes ordinaires ayant un rattachement GTD, 
 - Aucun parent n'est choisi automatiquement ; aucune note n'est classée, déplacée ou modifiée par cette vue.
 
 Retour : [[GTD - Pilotage]] · [[GTD - Contrôles]]
+
+## À trier candidate
+
+Vue expérimentale indépendante des règles par type ci-dessus : toutes les notes Markdown du périmètre commun de la base dont **aucun** des champs `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre` n'est renseigné. `topic`, `parent`, `relations`, le type et le statut ne jouent aucun rôle dans ce filtre. Un seul de ces champs GTD rempli suffit à sortir de cette vue.
+
+Les exclusions communes restent appliquées : archives, modèles, miroirs et corbeille. Les journaux et les raisons d'être peuvent donc apparaître : cette vue candidate n'est pas un contrôle de conformité et ne remplace pas les vues existantes.
+
+![[GTD.Inbox.base#À trier candidate]]
