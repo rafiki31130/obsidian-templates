@@ -1,11 +1,11 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'file.inFolder("pages") || file.inFolder("fleeting")'
+    - file.ext == "md"
+    - file.inFolder("pages") || file.inFolder("fleeting")
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
-    - 'type != "GTD-RaisonDetre" && type != "GTD-Vision" && type != "GTD-Objectif" && type != "GTD-Domaine" && type != "GTD-Projet" && type != "GTD-Etape" && type != "GTD-ProjetMonolithe" && type != "GTD-Routine"'
-    - 'parent.isEmpty() && relations.isEmpty()'
+    - type != "GTD-RaisonDetre" && type != "GTD-Vision" && type != "GTD-Objectif" && type != "GTD-Domaine" && type != "GTD-Projet" && type != "GTD-Etape" && type != "GTD-ProjetMonolithe" && type != "GTD-Routine"
+    - parent.isEmpty() && relations.isEmpty()
 properties:
   file.name:
     displayName: Note
@@ -28,7 +28,7 @@ views:
     name: À trier
     filters:
       and:
-        - 'topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty()'
+        - topic.isEmpty() && gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty()
     order:
       - file.name
       - type
@@ -39,14 +39,16 @@ views:
       - gtd_objectif
       - gtd_domaine
     sort:
+      - property: type
+        direction: ASC
       - property: file.name
         direction: ASC
   - type: table
     name: GTD sans Topic
     filters:
       and:
-        - 'topic.isEmpty()'
-        - '!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty()'
+        - topic.isEmpty()
+        - "!gtd_projet.isEmpty() || !gtd_objectif.isEmpty() || !gtd_domaine.isEmpty() || !gtd_vision.isEmpty() || !gtd_raison_detre.isEmpty()"
     order:
       - file.name
       - type
