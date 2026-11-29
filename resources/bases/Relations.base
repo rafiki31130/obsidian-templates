@@ -11,7 +11,9 @@ filters:
         - list(gtd_routine).contains(link(this.file.path))
         - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, list(date).contains(link(this.file.path)) || date == this.file.name)
         - list(gtd_domaine).contains(link(this.file.path))
-    - '!type.containsAny("Deadline")'
+    - or:
+        - '!type.containsAny("Deadline")'
+        - type.isEmpty()
 views:
   - type: list
     name: All
