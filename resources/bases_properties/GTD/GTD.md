@@ -5,7 +5,7 @@ Définitions communes du schéma **GTD**. Chaque propriété est définie une se
 
 Champs génériques : [[r_templates/resources/bases_properties/Commun/Commun|Schéma commun]].
 
-Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Topics`, `GTD.Visions`.
+Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Visions`.
 
 ## Propriétés
 
@@ -25,7 +25,6 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_objectif/gtd_statut_objectif|gtd_statut_objectif]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|gtd_statut_projet]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_routine/gtd_statut_routine|gtd_statut_routine]] | **Texte** |
-| [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]] | **Liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_vision|gtd_vision]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/type/type|type]] | **Texte** |
 
@@ -41,9 +40,8 @@ Chaque fiche des types ci-dessous porte un lien vers elle-même, en liste de lie
 - `GTD-Objectif` : `gtd_objectif`.
 - `GTD-Projet` et `GTD-ProjetMonolithe` : `gtd_projet`.
 - `GTD-Routine` : `gtd_routine`.
-- `GTD-Topic` : `gtd_topic` (contexte documentaire).
 
-Les modèles utilisent `- "[[{{title}}]]"`, avec des guillemets doubles pour préserver les apostrophes du titre lors de la substitution. Cet auto-lien est une identité, pas un rattachement supérieur. Les autres liens GTD restent à renseigner selon leur rôle. Aucun champ d'auto-lien n'est ajouté aux étapes.
+Les modèles utilisent `- "[[{{title}}]]"`, avec des guillemets doubles pour préserver les apostrophes du titre lors de la substitution. Cet auto-lien est une identité, pas un rattachement supérieur. Les huit types GTD préremplissent aussi `parent` avec le lien littéral vers leur propre titre ; ce parent d’identité n’est pas un ascendant réel. Conserver les autres parents. Les autres liens GTD restent à renseigner selon leur rôle. Aucun champ d'auto-lien n'est ajouté aux étapes.
 
 L'auto-lien `gtd_projet` d'un monolithe est accepté par les contrôles uniquement lorsqu'il cible cette même fiche ; il n'autorise pas les étapes à choisir un monolithe comme parent. Une dépendance vers soi dans `gtd_predecesseurs` reste invalide.
 
@@ -51,12 +49,15 @@ L'auto-lien `gtd_projet` d'un monolithe est accepté par les contrôles uniqueme
 
 Décisions : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576571672130097173
 
-## Extension documentaire : Topics
+## Topics transversaux et périmètre GTD
 
-Le modèle GTD intègre [[r_templates/resources/bases_properties/GTD/type/GTD-Topic|GTD-Topic]], enfant d'un ou plusieurs domaines par `gtd_domaine`. La propriété [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]] classe les notes d'information sous ces sujets ; sa définition unique appartient au schéma GTD, même lorsqu'une note d'une autre famille l'utilise.
+Le classement [[r_templates/resources/bases_properties/Commun/topic|topic]] s’applique à toute note de contenu, y compris les fiches GTD, mais appartient au schéma Commun. Le type [[r_templates/properties/type/Topic|Topic]] est hors GTD. Le chemin historique [[GTD.Topics.base]] ne change pas pour éviter un renommage inutile.
 
-Base dédiée : [[GTD.Topics.base]]. L'auto-lien `gtd_topic` n'est pas un rattachement supérieur ; chaque Topic doit avoir un domaine valide. Ce contexte documentaire est indépendant de `gtd_projet` et `gtd_routine`, sans compter dans le multirattachement métier. Les cibles historiques vers des domaines sont conservées sous la clé migrée.
+Le domaine d’un Topic est facultatif ; conserver son `parent` direct et son éventuel `gtd_domaine`. L’auto-topic n’est pas une preuve de rattachement à un domaine. Les Topics ne comptent ni au Sprint ni dans la charge.
 
-Aucun statut, échéance obligatoire ou charge d'action n'est ajouté aux Topics. Une note sans Topic appelle une revue de son intérêt ou l'identification d'un domaine, jamais une suppression automatique. Les noms humains des Topics et des vues restent inchangés.
+Le formalisme GTD est limité aux huit types du [[r_templates/resources/bases_properties/GTD/type/type|catalogue des types GTD]]. Les notes ordinaires (Log, Meeting, Pensées, fleeting…) utilisent librement `parent` et `relations`, sans obligation de lien ou workflow GTD. Leurs anciens liens GTD restent préservés, sans règle de multirattachement GTD sur ces notes.
 
-Nommage aligné le 29 novembre 2026 sur décision de Christian. Source de l'intégration documentaire antérieure à ce renommage : https://discord.com/channels/1570093649499525302/1575236812933169245/1576584470323138671
+Un `GTD-Domaine` se rattache à au moins une vision (`gtd_vision`) **ou** une raison d’être (`gtd_raison_detre`). Son auto-lien `gtd_domaine` et son auto-parent ne satisfont pas ce rattachement supérieur.
+
+Décision actuelle de Christian, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576601081838829621
+

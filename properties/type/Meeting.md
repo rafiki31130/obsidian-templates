@@ -21,7 +21,7 @@ Template d'application : `templates/type_Meeting.md` (contient du code Templater
 - `type: Meeting`
 - `parent:` lien facultatif vers le projet ou page auxquels la réunion se rattache
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
+- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers les participants
 
 Corps : Ordre du jour · Échanges · Décisions · Actions.

@@ -7,7 +7,7 @@ Lien vers la vision à laquelle contribue cet objectif ou ce domaine.
 - Type attendu : **Texte ou liste de liens**.
 - Schéma : [[r_templates/resources/bases_properties/GTD/GTD|GTD]].
 
-Utilisée par : `GTD.Domaines`, `GTD.Objectifs`.
+Utilisée par : `GTD.Domaines`, `GTD.Objectifs` et auto-lien des visions. Un domaine peut aussi se rattacher directement à une raison d’être par `gtd_raison_detre` ; une vision n’est donc pas son seul rattachement supérieur possible.
 
 ## Saisie
 

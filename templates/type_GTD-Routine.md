@@ -1,15 +1,19 @@
 ---
 type: GTD-Routine
+parent:
+  - "[[{{title}}]]"
 gtd_domaine:
 gtd_objectif:
 gtd_projet: []
 gtd_statut_routine: 1.en_essai
-gtd_topic:
+# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+topic: []
 gtd_routine:
   - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : la routine
+> - **Liens** : `parent` est prérempli vers cette fiche pour faciliter la saisie, pas pour indiquer un supérieur. Il ne remplace aucun rattachement métier : renseigner un domaine dans `gtd_domaine` ; les autres liens GTD restent facultatifs.
 > - **C'est** : un geste répété qui tient le niveau d'un domaine. Elle n'a pas de fin ; on la garde tant qu'elle sert.
 > - **Bonne routine** : rattachée à un domaine, déclencheur clair, geste minimal faisable même un mauvais jour, critère d'efficacité écrit.
 > - **Rattachement** : domaine obligatoire ; objectif facultatif ; projet ou monolithe qui l'installe dans `gtd_projet`. Une seule habitude à installer à la fois.

@@ -17,7 +17,7 @@ Template d'application : `templates/type_EntretienTech.md`.
 - `type: EntretienTech`
 - `parent:` lien facultatif vers le projet ou dossier auquel l’entretien se rattache
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
+- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers le ou les interlocuteurs
 
 Corps : Contexte · Points abordés · Conclusion.

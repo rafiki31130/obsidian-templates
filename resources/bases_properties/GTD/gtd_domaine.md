@@ -7,7 +7,7 @@ Lien vers une responsabilité à entretenir. Domaine et objectif ne forment pas 
 - Type attendu : **Texte ou liste de liens**.
 - Schéma : [[r_templates/resources/bases_properties/GTD/GTD|GTD]].
 
-Utilisée par : `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`.
+Utilisée par : `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.Routines` et auto-lien des domaines. Un Topic hors GTD peut conserver ce lien à titre facultatif ; l’absence de domaine n’est pas une anomalie pour un Topic.
 
 ## Saisie
 

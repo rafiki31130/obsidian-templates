@@ -2,11 +2,12 @@
 type: Log
 parent: null
 date: '[[{{date:YYYY-MM-DD}}]]'
-gtd_topic: null
+# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+# parent et relations sont facultatifs ; les champs GTD ne sont pas requis ici.
+topic: []
 person: null
 rating: null
 tags: null
-gtd_routine: []
 ---
 <%*
 // Nommage des pages Log : « YYYY-MM-DD HHhmm - », sans prompt.

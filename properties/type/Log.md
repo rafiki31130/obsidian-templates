@@ -21,7 +21,7 @@ Template d'application : `templates/type_Log.md` (contient du code Templater : l
 - `type: Log`
 - `parent:` lien facultatif vers le projet ou page dont le Log suit l’activité
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
+- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers les personnes concernées
 - `rating:` note de 1 à 7
 - `tags:`

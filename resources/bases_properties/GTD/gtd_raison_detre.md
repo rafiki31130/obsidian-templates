@@ -1,5 +1,5 @@
 
-Lien vers la raison d’être servie par cette vision.
+Lien vers une raison d’être servie par une vision ou directement par un domaine.
 
 ## Type et rôle
 
@@ -7,7 +7,7 @@ Lien vers la raison d’être servie par cette vision.
 - Type attendu : **Texte ou liste de liens**.
 - Schéma : [[r_templates/resources/bases_properties/GTD/GTD|GTD]].
 
-Utilisée par : `GTD.Visions`.
+Utilisée par : `GTD.Visions`, `GTD.Domaines` et auto-lien des raisons d’être. Sur un domaine, au moins `gtd_vision` ou `gtd_raison_detre` est requis ; les deux sont possibles. L’auto-parent ne satisfait pas ce rattachement.
 
 ## Saisie
 

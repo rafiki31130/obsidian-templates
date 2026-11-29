@@ -16,7 +16,7 @@ Template d'application : `templates/type_Reference.md`.
 
 - `type: Reference`
 - `parent:` lien facultatif vers le projet ou dossier auquel se rattache la référence
-- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
+- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 
 Corps : aucun (page libre, section Notes).
 

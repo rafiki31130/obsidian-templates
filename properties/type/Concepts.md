@@ -15,7 +15,8 @@ Contenu durable, réutilisable et relié aux notes qui appliquent le concept.
 Template d'application : `templates/type_Concepts.md`.
 
 - `type: Concepts`
-- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
+- `parent:` lien direct facultatif vers la note parente ; pas d’auto-parent sur ce type hors GTD
+- `topic:` au moins un Topic pour une note de contenu, classement transverse hors GTD ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 
 Corps : Définition · Exemples · Sources.
 
