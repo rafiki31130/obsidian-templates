@@ -18,7 +18,7 @@ properties:
     displayName: Projet
   gtd_echeance:
     displayName: Échéance
-  gtd_topic:
+  topic:
     displayName: Sujets
   formula.projet_actif:
     displayName: Projet actif
@@ -71,7 +71,7 @@ views:
       - gtd_statut_etape
       - gtd_projet
       - gtd_echeance
-      - gtd_topic
+      - topic
       - gtd_predecesseurs
     sort:
       - property: file.name
@@ -84,7 +84,7 @@ views:
       - gtd_statut_etape
       - gtd_projet
       - gtd_echeance
-      - gtd_topic
+      - topic
       - gtd_predecesseurs
     sort:
       - property: file.name
@@ -100,7 +100,7 @@ views:
       - gtd_statut_etape
       - gtd_projet
       - gtd_echeance
-      - gtd_topic
+      - topic
       - gtd_predecesseurs
     sort:
       - property: file.name
@@ -116,7 +116,7 @@ views:
       - gtd_statut_etape
       - gtd_projet
       - gtd_echeance
-      - gtd_topic
+      - topic
       - gtd_predecesseurs
     sort:
       - property: file.name
@@ -164,7 +164,7 @@ views:
       - file.name
       - gtd_predecesseurs
       - gtd_echeance
-      - gtd_topic
+      - topic
     sort:
       - property: gtd_statut_etape
         direction: ASC

@@ -38,15 +38,14 @@ function normalizeAt(s) {
 
 function getLinkName(val) {
   if (!val) return null;
-  if (typeof val === "object" && val.path)
-    return val.path.split("/").pop().replace(/\.md$/, "");
-  return String(val);
+  const raw = typeof val === "object" && val.path ? val.path : String(val).replace(/^\[\[/, "").replace(/\]\]$/, "").split("|")[0];
+  return raw.split("#")[0].split("/").pop().replace(/\.md$/, "");
 }
 
-function dvContains(fieldVal, name) {
-  if (!fieldVal) return false;
-  const arr = Array.isArray(fieldVal) ? fieldVal : [fieldVal];
-  return arr.some(v => (getLinkName(v) ?? String(v)).includes(name));
+function parentNames(p) {
+  const values = p.parent == null ? [] : Array.isArray(p.parent) ? p.parent : typeof p.parent.array === "function" ? p.parent.array() : [p.parent];
+  // L'auto-parent exprime l'identité, jamais une descendance.
+  return values.map(getLinkName).filter(name => name && normalizeAt(name) !== normalizeAt(p.file.name));
 }
 
 function hasTag(p, tag) {
@@ -97,20 +96,9 @@ function afficherGroups(groups) {
 // ─── Pages enfants ───────────────────────────────────────────────────────────────────────────
 
 const filtered = dv.pages("").where(p => {
-  if (estExclue(p)) return false;
-  if (!dvContains(p.parent, curName) && !p.file.name.includes(curName))
-    return false;
-
-  const parentRaw = p.parent
-    ? getLinkName((Array.isArray(p.parent) ? p.parent : [p.parent])[0])
-    : null;
-  const fileN = normalizeAt(p.file.name);
-  const parentN = parentRaw ? normalizeAt(parentRaw) : null;
-
-  return (
-    (parentN && (parentN === curN || parentN.startsWith(curN + "@"))) ||
-    fileN.startsWith(curN + "@")
-  );
+  if (p.file.path === current.file.path || estExclue(p)) return false;
+  return parentNames(p).some(name => normalizeAt(name) === curN || normalizeAt(name).startsWith(curN + "@"))
+      || normalizeAt(p.file.name).startsWith(curN + "@");
 });
 
 const relevantNames = new Set([curName, ...filtered.map(p => p.file.name)]);

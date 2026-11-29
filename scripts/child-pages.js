@@ -33,9 +33,14 @@ function normalizeAt(s) {
 
 function getLinkName(val) {
   if (!val) return null;
-  if (typeof val === "object" && val.path)
-    return val.path.split("/").pop().replace(/\.md$/, "");
-  return String(val);
+  const raw = typeof val === "object" && val.path ? val.path : String(val).replace(/^\[\[/, "").replace(/\]\]$/, "").split("|")[0];
+  return raw.split("#")[0].split("/").pop().replace(/\.md$/, "");
+}
+
+function parentNames(p) {
+  const values = p.parent == null ? [] : Array.isArray(p.parent) ? p.parent : typeof p.parent.array === "function" ? p.parent.array() : [p.parent];
+  // L'auto-parent exprime l'identité, jamais une descendance.
+  return values.map(getLinkName).filter(name => name && normalizeAt(name) !== normalizeAt(p.file.name));
 }
 
 function hasTag(p, tag) {
@@ -70,49 +75,47 @@ for (const p of dv.pages("")) {
 
 // ─── Collecte des descendants ─────────────────────────────────────────────────
 
+const descendantPaths = new Map();
 const descendants = dv.pages("").where(p => {
   if (p.file.path === current.file.path) return false;
-  const parentName = p.parent ? getLinkName(p.parent) : null;
-  // Pré-filtre grossier (perf)
-  if (!(parentName && parentName.includes(curName)) && !p.file.name.includes(curName)) {
-    return false;
-  }
-  // Test hiérarchique fin
-  const fileN = normalizeAt(p.file.name);
-  const parentN = parentName ? normalizeAt(parentName) : null;
-  return (parentN && (parentN === curN || parentN.startsWith(curN + "@")))
-      || fileN.startsWith(curN + "@");
+  const chain = computePath(p);
+  if (!chain) return false;
+  descendantPaths.set(p.file.path, chain);
+  return true;
 });
 
 // ─── Calcul du chemin d'ancêtres (de current → p, exclu current) ──────────────
 
+function namedPath(name) {
+  if (!normalizeAt(name).startsWith(curN + "@")) return null;
+  const parts = name.split(/\s*@\s*/);
+  const segments = [];
+  // Commencer après tous les segments de la racine courante, pas après le premier @.
+  for (let i = curName.split(/\s*@\s*/).length; i < parts.length; i++) {
+    const normKey = parts.slice(0, i + 1).join("@");
+    segments.push(pageByNormName.get(normKey)?.file.name ?? normKey);
+  }
+  return segments;
+}
+
 function computePath(p) {
-  const fileN = normalizeAt(p.file.name);
-  // Cas 1 : convention de nommage @ — chemin déduit du nom de fichier
-  if (fileN.startsWith(curN + "@")) {
-    const parts = p.file.name.split(/\s*@\s*/);
-    const segments = [];
-    for (let i = 1; i < parts.length; i++) {
-      const normKey = parts.slice(0, i + 1).join("@");
-      const actual = pageByNormName.get(normKey);
-      segments.push(actual ? actual.file.name : normKey);
-    }
-    return segments;
+  const named = namedPath(p.file.name);
+  if (named) return named;
+  const seen = new Set([normalizeAt(p.file.name)]);
+  const queue = parentNames(p).map(name => ({name, chain: [p.file.name]}));
+  // Parcours borné par les pages visitées : les cycles et auto-liens ne sont pas suivis.
+  while (queue.length) {
+    const {name, chain} = queue.shift();
+    const norm = normalizeAt(name);
+    if (norm === curN) return chain;
+    if (seen.has(norm)) continue;
+    seen.add(norm);
+    const ancestor = namedPath(name);
+    if (ancestor) return [...ancestor, ...chain];
+    const parent = pageByName.get(name) ?? pageByNormName.get(norm);
+    if (parent) for (const next of parentNames(parent)) queue.push({name: next, chain: [parent.file.name, ...chain]});
   }
-  // Cas 2 : chaîne via la propriété parent
-  const chain = [p.file.name];
-  let cursor = p;
-  let safety = 50;
-  while (safety-- > 0) {
-    const parentName = cursor.parent ? getLinkName(cursor.parent) : null;
-    if (!parentName) break;
-    if (parentName === curName) return chain;
-    chain.unshift(parentName);
-    cursor = pageByName.get(parentName);
-    if (!cursor) break;
-  }
-  // Fallback : enfant direct
-  return [p.file.name];
+  return null;
 }
 
 // ─── Construction de l'arbre ──────────────────────────────────────────────────
@@ -126,7 +129,7 @@ const root = {
 };
 
 for (const p of descendants) {
-  const path = computePath(p);
+  const path = descendantPaths.get(p.file.path);
   let node = root;
   for (const segName of path) {
     if (!node.children.has(segName)) {

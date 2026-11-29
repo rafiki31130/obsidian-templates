@@ -23,7 +23,7 @@ views:
       - recurrence
       - notice_days
       - formula.days_left
-      - gtd_topic
+      - topic
     columnSize:
       file.name: 177
       note.notice_days: 145
@@ -36,7 +36,7 @@ views:
       - action
       - recurrence
       - notice_days
-      - gtd_topic
+      - topic
     sort:
       - property: next_due
         direction: ASC
@@ -48,7 +48,8 @@ views:
     name: Topic
     filters:
       and:
-        - gtd_topic.contains(link(this.file.name))
+        - file.path != this.file.path
+        - list(topic).contains(link(this.file.path))
     order:
       - file.name
       - next_due

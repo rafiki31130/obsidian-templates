@@ -42,9 +42,14 @@ function normalizeAt(s) {
 
 function getLinkName(val) {
   if (!val) return null;
-  if (typeof val === "object" && val.path)
-    return val.path.split("/").pop().replace(/\.md$/, "");
-  return String(val);
+  const raw = typeof val === "object" && val.path ? val.path : String(val).replace(/^\[\[/, "").replace(/\]\]$/, "").split("|")[0];
+  return raw.split("#")[0].split("/").pop().replace(/\.md$/, "");
+}
+
+function parentNames(p) {
+  const values = p.parent == null ? [] : Array.isArray(p.parent) ? p.parent : typeof p.parent.array === "function" ? p.parent.array() : [p.parent];
+  // L'auto-parent exprime l'identité, jamais une descendance.
+  return values.map(getLinkName).filter(name => name && normalizeAt(name) !== normalizeAt(p.file.name));
 }
 
 function hasTag(p, tag) {
@@ -61,9 +66,7 @@ function isArchived(p) {
 
 function isDescendantOfCurrent(p, curName, curN) {
   const fileN = normalizeAt(p.file.name);
-  const parentName = p.parent ? getLinkName(p.parent) : null;
-  const parentN = parentName ? normalizeAt(parentName) : null;
-  return (parentN && (parentN === curN || parentN.startsWith(curN + "@")))
+  return parentNames(p).some(name => normalizeAt(name) === curN || normalizeAt(name).startsWith(curN + "@"))
       || fileN.startsWith(curN + "@");
 }
 
@@ -77,11 +80,6 @@ const curN = normalizeAt(curName);
 
 const descendants = dv.pages("").where(p => {
   if (p.file.path === current.file.path) return false;
-  // pré-filtre grossier
-  const parentName = p.parent ? getLinkName(p.parent) : null;
-  if (!(parentName && parentName.includes(curName)) && !p.file.name.includes(curName)) {
-    return false;
-  }
   return isDescendantOfCurrent(p, curName, curN);
 });
 
