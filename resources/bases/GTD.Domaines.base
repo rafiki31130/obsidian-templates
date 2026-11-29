@@ -22,7 +22,8 @@ views:
       - property: file.name
         direction: ASC
     columnSize:
-      note.gtd_vision: 132
+      file.name: 222
+      note.gtd_vision: 465
   - type: table
     name: Domaines de la vision
     filters:
