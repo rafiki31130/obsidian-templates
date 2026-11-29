@@ -20,7 +20,7 @@ Template d'application : `templates/type_Deadline.md`.
 - `recurrence:` périodicité en texte libre (`1 an`, `6 mois`…), vide si unique
 - `notice_days:` préavis en jours (30 par défaut) : l'échéance remonte dans `Deadlines.base` quand `next_due` est à moins de `notice_days` jours
 - `action:` ce qu'il faut faire à l'échéance
-- `topic:` lien(s) vers le ou les Topics concernés
+- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
 
 Corps : aucun (page libre, section Notes).
 

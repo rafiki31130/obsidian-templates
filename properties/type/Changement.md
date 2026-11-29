@@ -17,7 +17,7 @@ Template d'application : `templates/type_Changement.md`.
 - `type: Changement`
 - `parent:` lien facultatif vers le projet ou système concerné
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`) — à corriger en date de mise en œuvre
-- `topic:` lien(s) vers le ou les Topics concernés
+- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
 
 Corps : Objectif et périmètre · Plan (checklist) · Retour arrière · Résultat.
 

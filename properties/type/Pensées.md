@@ -16,7 +16,7 @@ Template d'application : `templates/type_Pensées.md`.
 
 - `type: Pensées`
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
-- `topic:` lien(s) vers le ou les Topics concernés
+- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
 
 Corps : aucun (page libre, section Notes).
 

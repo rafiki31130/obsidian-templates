@@ -16,7 +16,7 @@ Template d'application : `templates/type_Learning.md`.
 
 - `type: Learning`
 - `parent:` lien facultatif vers le projet auquel l’apprentissage contribue
-- `topic:` lien(s) vers le ou les Topics concernés
+- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
 - `rating:` note de 1 à 7 (échelle de Kepano : 7 exceptionnel, 6 excellent, 5 bon, 4 passable, 3 mauvais, 2 à éviter, 1 à fuir)
 
 Corps : Objectif · Supports · Notes de cours · À retenir.

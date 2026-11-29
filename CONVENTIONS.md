@@ -34,11 +34,11 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 L'Inbox est une **vue de tri**, [[📥Inbox]], pas un dossier de capture. Les tâches restent dans le journal et les captures dans `pages/` ou `fleeting/`.
 
-Pour une note ordinaire (notamment Log), `parent`, `relations` ou `topic` suffit. Ne pas imposer de champ GTD supplémentaire. Les propriétés conservent leur sens : hiérarchie, lien transversal, sujet.
+Pour une note ordinaire (notamment Log), `parent`, `relations` ou `gtd_topic` suffit. Ne pas imposer de champ GTD supplémentaire. Les propriétés conservent leur sens : hiérarchie, lien transversal, sujet.
 
-Pour les fiches GTD, l'Inbox vérifie le rattachement attendu, sans se laisser masquer par `parent`, `relations` ou `topic` : Vision → `gtd_raison_detre` ; Domaine → `gtd_vision` ; Objectif → `gtd_vision` ou `gtd_domaine` ; Projet/Monolithe → `gtd_objectif` ou `gtd_domaine` ; Étape → `gtd_projet` ; Routine → `gtd_domaine`. La raison d'être est la racine sans parent obligatoire.
+Pour les fiches GTD, l'Inbox vérifie le rattachement attendu, sans se laisser masquer par `parent`, `relations` ou `gtd_topic` : Vision → `gtd_raison_detre` ; Domaine → `gtd_vision` ; Objectif → `gtd_vision` ou `gtd_domaine` ; Projet/Monolithe → `gtd_objectif` ou `gtd_domaine` ; Étape → `gtd_projet` ; Routine et Topic (`GTD-Topic`) → `gtd_domaine`. La raison d'être est la racine sans parent obligatoire.
 
-« À trier » réunit les notes ordinaires sans rattachement et les fiches GTD incomplètes. « GTD à rattacher » isole ces dernières. « GTD sans Topic » reste une vue facultative de notes ordinaires, pas un contrôle obligatoire. Les fiches GTD sont recherchées aussi dans les collections `bases/`, indépendamment du statut ; archives, corbeille, modèles et miroirs sont exclus. Le contrôle porte sur les champs renseignés, pas sur la validité des cibles. Aucun classement automatique ni parent inventé.
+« À trier » réunit les notes ordinaires sans rattachement et les fiches GTD incomplètes. « GTD à rattacher » isole ces dernières. « GTD sans Topic » reste une vue facultative de notes ordinaires, pas un contrôle obligatoire. Le périmètre commun actuel de la base retient les notes Markdown de `pages/` et celles de `bases/` dont le chemin contient `GTD`, indépendamment du statut ; les archives et hubs sont exclus. Les chemins de corbeille, modèles, miroirs et `fleeting/` ne sont pas sélectionnés par ce filtre commun. Le contrôle porte sur les champs renseignés, pas sur la validité des cibles. Aucun classement automatique ni parent inventé.
 
 Décisions de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1576522224247246889 et https://discord.com/channels/1570093649499525302/1575236812933169245/1576525456876773437
 

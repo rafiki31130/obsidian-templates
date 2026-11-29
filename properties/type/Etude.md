@@ -16,7 +16,7 @@ Template d'application : `templates/type_Etude.md`.
 
 - `type: Etude`
 - `parent:` lien facultatif vers le projet ou dossier auquel l’étude contribue
-- `topic:` lien(s) vers le ou les Topics concernés
+- `gtd_topic:` lien(s) vers les Topics concernés (`GTD-Topic`) ; voir [[r_templates/resources/bases_properties/GTD/gtd_topic|gtd_topic]]
 
 Corps : Question · Options (tableau avantages / inconvénients) · Conclusion.
 
