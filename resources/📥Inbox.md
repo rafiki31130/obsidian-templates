@@ -9,31 +9,31 @@ Cette page rassemble les notes à rattacher, sans les déplacer et sans créer u
 
 Prendre quelques notes de la première vue, puis décider pour chacune :
 
-1. **Ressource ou référence** : renseigner `topic` avec le sujet existant, et ses Topics parents si nécessaire. Un Topic suffit ; pas besoin d'inventer un projet.
-2. **Élément d'un travail GTD** : ouvrir la note, choisir le bon type avec « Définir le type », puis renseigner les liens prévus par ce modèle. Ne pas transformer une simple action en projet.
+1. **Note ordinaire, Log ou ressource** : un lien `parent` ou `relations` suffit à la considérer comme rattachée et à la retirer des deux vues de l'Inbox. Un `topic` convient aussi. Choisir la propriété selon son sens : hiérarchie pour `parent`, lien transversal pour `relations`, sujet pour `topic`. Il n'est pas nécessaire d'ajouter un Topic ou un champ GTD à un Log déjà relié.
+2. **Objet GTD** : utiliser en priorité les relations `gtd_*` prévues par son modèle. Un Log lié à un projet reste un Log : ne pas le convertir en objet GTD uniquement pour le ranger. Les objets GTD sont suivis dans [[GTD - Contrôles]], pas dans cette Inbox.
 3. **Action à suivre** : créer une tâche `#Todo` dans le journal avec un lien vers la note utile. Une simple checklist reste dans sa note.
 4. **À conserver sans suivi actif** : utiliser le bouton d'archivage existant, seulement après avoir décidé que la note n'est plus à trier.
 
-Les colonnes de la base permettent d'ouvrir la note et d'éditer les propriétés. Ne renseigner que les champs utiles au type choisi. `parent` est montré pour aider à comprendre le contexte ; il ne remplace pas automatiquement un Topic ou un rattachement GTD.
+Les colonnes de la base permettent d'ouvrir la note et d'éditer les propriétés. Ne renseigner que les champs utiles au type choisi ; aucun lien supplémentaire n'est exigé quand la note ordinaire possède déjà un parent ou une relation.
 
 ## À trier
 
-Notes sans Topic **et** sans rattachement GTD explicite. Ajouter un Topic ou un rattachement GTD les retire de cette première vue. Les liens présents uniquement dans le corps et les liens entrants ne sont pas analysés : ouvrir la note avant de décider.
+Notes ordinaires sans `parent`, sans `relations`, sans `topic` et sans rattachement GTD explicite. Renseigner l'une de ces propriétés les retire de cette première vue. Les liens présents uniquement dans le corps et les liens entrants ne sont pas analysés : ouvrir la note avant de décider.
 
 ![[GTD.Inbox.base#À trier]]
 
 ## Déjà liées au GTD, sans Topic
 
-Vue complémentaire, pas une alerte de non-conformité. Ces notes ordinaires ont déjà un rattachement GTD ; compléter `topic` uniquement si cela facilite leur classement. Les objets `GTD-*` eux-mêmes n'apparaissent pas ici : leurs champs obligatoires sont vérifiés dans [[GTD - Contrôles]].
+Vue complémentaire facultative : notes ordinaires ayant déjà un rattachement GTD mais ni `topic`, ni `parent`, ni `relations`. Compléter le Topic seulement si cela facilite le classement. Un parent ou une relation suffit également à sortir de cette vue. L'absence de Topic n'est pas une non-conformité.
 
 ![[GTD.Inbox.base#GTD sans Topic]]
 
 ## Périmètre et limites
 
 - Notes Markdown de `pages/` et `fleeting/` ; hors `pages/4. Archives/` et tag `archived`.
-- Objets GTD du référentiel exclus : raison d'être, vision, objectif, domaine, projet, étape, monolithe et routine.
+- Objets GTD du référentiel exclus : raison d'être, vision, objectif, domaine, projet, étape, monolithe et routine. Leurs règles de rattachement GTD restent inchangées.
 - Journaux, modèles, miroirs et collections techniques hors périmètre.
-- Rattachements examinés : `topic`, `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`.
+- Rattachements examinés dans les propriétés : `parent`, `relations`, `topic`, `gtd_projet`, `gtd_objectif`, `gtd_domaine`, `gtd_vision`, `gtd_raison_detre`.
 - La présence d'un champ ne garantit pas que son lien existe. Cette vue trie les notes ; elle ne remplace pas les contrôles de cohérence.
 - Aucun classement, archivage, changement de statut ni traitement automatique n'est exécuté par cette page.
 

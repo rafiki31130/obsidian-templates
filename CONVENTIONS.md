@@ -32,9 +32,15 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 ### Concept "inbox note"
 
-L'Inbox est désormais une **vue de tri**, [[📥Inbox]], et non un dossier de capture. Les tâches rapides restent dans le journal du jour ; les notes restent dans `pages/` et les captures dans `fleeting/`.
+L'Inbox est une **vue de tri**, [[📥Inbox]], et non un dossier de capture. Les tâches rapides restent dans le journal du jour ; les notes restent dans `pages/` et les captures dans `fleeting/`.
 
-La base `GTD.Inbox.base` propose « À trier » (notes ordinaires sans Topic ni rattachement GTD explicite) et « GTD sans Topic » (notes ordinaires déjà rattachées, dont le Topic est à apprécier). Elle exclut les archives et les objets GTD du référentiel, suivis dans [[GTD - Contrôles]]. `parent` reste un contexte visible, sans être assimilé automatiquement à un lien GTD. Les liens du corps et les liens entrants ne sont pas évalués. Aucun classement ni archivage n'est automatique. Mode d'emploi et périmètre détaillés dans [[📥Inbox]].
+Pour les **objets GTD**, privilégier les relations `gtd_*` prévues par leur modèle. Ils restent suivis dans [[GTD - Contrôles]], hors de l'Inbox.
+
+Pour les **autres types de notes**, notamment les Logs, un lien dans `parent` ou `relations` suffit à les considérer comme rattachées et à les retirer des deux vues de l'Inbox. Ne pas imposer un Topic ou une propriété GTD supplémentaire. Les propriétés gardent leur sens : hiérarchie pour `parent`, lien transversal pour `relations`, sujet pour `topic`.
+
+La base `GTD.Inbox.base` propose « À trier » (notes ordinaires sans parent, relations, Topic ni rattachement GTD explicite) et « GTD sans Topic » (vue facultative des notes ordinaires déjà rattachées au GTD, mais sans parent, relations ni Topic). Les archives sont exclues. Les liens du corps et les liens entrants ne sont pas évalués. Aucun classement ni archivage n'est automatique.
+
+Décision de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1576522224247246889
 
 ---
 

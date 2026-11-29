@@ -5,6 +5,7 @@ filters:
     - '!file.inFolder("pages/4. Archives")'
     - '!file.hasTag("archived")'
     - 'type != "GTD-RaisonDetre" && type != "GTD-Vision" && type != "GTD-Objectif" && type != "GTD-Domaine" && type != "GTD-Projet" && type != "GTD-Etape" && type != "GTD-ProjetMonolithe" && type != "GTD-Routine"'
+    - 'parent.isEmpty() && relations.isEmpty()'
 properties:
   file.name:
     displayName: Note
@@ -13,7 +14,9 @@ properties:
   topic:
     displayName: Topic
   parent:
-    displayName: Parent existant
+    displayName: Parent
+  relations:
+    displayName: Relations
   gtd_projet:
     displayName: Projet GTD
   gtd_objectif:
@@ -31,6 +34,7 @@ views:
       - type
       - topic
       - parent
+      - relations
       - gtd_projet
       - gtd_objectif
       - gtd_domaine
@@ -48,6 +52,7 @@ views:
       - type
       - topic
       - parent
+      - relations
       - gtd_projet
       - gtd_objectif
       - gtd_domaine
