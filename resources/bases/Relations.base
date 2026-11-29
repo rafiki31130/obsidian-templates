@@ -3,13 +3,13 @@ filters:
     - '!file.tags.contains("archived")'
     - file.path != this.file.path
     - or:
-        - parent.contains(link(this.file.name))
-        - author.contains(link(this.file.name))
-        - relations.contains(link(this.file.name))
-        - topic.contains(link(this.file.name))
-        - person.contains(link(this.file.name))
-        - list(gtd_routine).contains(link(this.file.name))
-        - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, date.toString().contains(this.file.name))
+        - list(parent).contains(link(this.file.path))
+        - list(author).contains(link(this.file.path))
+        - list(relations).contains(link(this.file.path))
+        - list(topic).contains(link(this.file.path))
+        - list(person).contains(link(this.file.path))
+        - list(gtd_routine).contains(link(this.file.path))
+        - if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, list(date).contains(link(this.file.path)) || date == this.file.name)
     - '!type.containsAny("Deadline")'
 views:
   - type: list
