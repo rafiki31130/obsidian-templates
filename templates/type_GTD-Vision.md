@@ -4,7 +4,7 @@ parent:
   - "[[{{title}}]]"
 gtd_raison_detre: null
 gtd_horizon: null
-# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
 topic: []
 gtd_vision:
 - "[[{{title}}]]"

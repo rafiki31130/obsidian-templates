@@ -6,7 +6,7 @@ gtd_domaine:
 gtd_objectif:
 gtd_projet: []
 gtd_statut_routine: 1.en_essai
-# Contenu : au moins un Topic pertinent ; laisser à trier si aucun sujet réel ne se dégage, sans en inventer.
+# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
 topic: []
 gtd_routine:
   - "[[{{title}}]]"
