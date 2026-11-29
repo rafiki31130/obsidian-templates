@@ -1,4 +1,52 @@
 // Vues Tasks directes. Calcul sans écriture ; seules les taskList sont interactives.
+function taskLineLinks(text) {
+    const links = [];
+    // Un délimiteur entier de même longueur ferme le code ; les antislashs y sont littéraux.
+    const afterCode = at => at + /^(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|^`+/.exec(text.slice(at))[0].length;
+    for (let at = 0; at < text.length;) {
+        if (text[at] === '\\') { at += 2; continue; }
+        if (text[at] === '`') { at = afterCode(at); continue; }
+        const wiki = /^\[\[([^\]\n]+)\]\]/.exec(text.slice(at));
+        if (wiki) { links.push(wiki[1].split('|')[0]); at += wiki[0].length; continue; }
+        if (text[at] !== '[') { at++; continue; }
+        let end = at + 1, depth = 1;
+        while (end < text.length && depth) {
+            if (text[end] === '\\') { end += 2; continue; }
+            if (text[end] === '`') { end = afterCode(end); continue; }
+            if (text[end] === '[') depth++;
+            if (text[end] === ']') depth--;
+            end++;
+        }
+        if (depth || text[end] !== '(') { at++; continue; }
+        let start = end + 1;
+        while (/\s/.test(text[start] || '') && start < text.length) start++;
+        let finish = start, raw;
+        if (text[start] === '<') {
+            const target = /^<((?:\\.|[^>\\\n])+)>/.exec(text.slice(start));
+            if (!target) { at++; continue; }
+            raw = target[1];
+            finish += target[0].length;
+        } else {
+            let nested = 0;
+            while (finish < text.length && !/\s/.test(text[finish])) {
+                if (text[finish] === '\\') { finish += 2; continue; }
+                if (text[finish] === '(') nested++;
+                if (text[finish] === ')') { if (!nested) break; nested--; }
+                finish++;
+            }
+            if (nested || finish === start) { at++; continue; }
+            raw = text.slice(start, finish);
+        }
+        const tail = /^(?:\s+"(?:\\.|[^"\\])*")?\s*\)/.exec(text.slice(finish));
+        if (!tail) { at++; continue; }
+        // Le libellé reste inline ; la destination n'est jamais reparcourue comme du texte.
+        links.push(...taskLineLinks(text.slice(at + 1, end - 1)));
+        try { raw = decodeURIComponent(raw); } catch (_) { /* cible brute conservée */ }
+        links.push(raw);
+        at = finish + tail[0].length;
+    }
+    return links;
+}
 function buildTaskContexts(pages, resolve) {
     const byPath = new Map(pages.map(p => [p.file.path, p]));
     const allowed = p => /^(pages|journals|fleeting|bases|briefings)\//.test(p.file.path)
@@ -12,13 +60,7 @@ function buildTaskContexts(pages, resolve) {
         if (seen.has(id)) continue;
         seen.add(id);
         // La première ligne seulement : ni les enfants ni les exemples en code.
-        const text = String(task.text).split(/\r?\n/)[0].replace(/(`+)[\s\S]*?\1/g, '');
-        const rawLinks = [...text.matchAll(/(?<!\\)\[\[([^\]\n]+)\]\]/g)].map(m => m[1].split('|')[0]);
-        for (const m of text.matchAll(/(?<![\\\]])\[[^\]\n]*\]\(\s*(<[^>\n]+>|[^\s)]+)(?:\s+"[^"]*")?\s*\)/g)) {
-            let raw = m[1].replace(/^<|>$/g, '');
-            try { raw = decodeURIComponent(raw); } catch (_) { /* cible brute conservée */ }
-            rawLinks.push(raw);
-        }
+        const rawLinks = taskLineLinks(String(task.text).split(/\r?\n/)[0]);
         const links = [...new Set(rawLinks.filter(raw => !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)).map(raw => raw.split('#')[0]))].map(raw => ({raw, path: raw ? resolve(raw, page.file.path) : page.file.path}));
         const source = {task, page, links, id, qualified: task.status === ' '};
         sources.push(source);
