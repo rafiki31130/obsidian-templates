@@ -3,7 +3,7 @@ type: GTD-Domaine
 gtd_vision: null
 topic: null
 gtd_domaine:
-- '[[{{title}}]]'
+- "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : le domaine (horizon 2)

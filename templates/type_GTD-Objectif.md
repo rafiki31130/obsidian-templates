@@ -6,7 +6,7 @@ gtd_statut_objectif: 1.propose
 gtd_echeance: null
 topic: null
 gtd_objectif:
-- '[[{{title}}]]'
+- "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : l'objectif (horizon 3)

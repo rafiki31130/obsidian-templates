@@ -8,7 +8,7 @@ gtd_predecesseurs: []
 gtd_echeance: null
 topic: null
 gtd_projet:
-- '[[{{title}}]]'
+- "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : le projet monolithe

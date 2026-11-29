@@ -493,3 +493,13 @@ La sélection est traitée comme du texte, jamais comme un modèle exécutable. 
 `7.validation` signifie résultat produit, en attente de validation avant `8.terminee`. Cette valeur appartient au schéma partagé `gtd_statut_etape`, y compris pour le volet étape des monolithes ; aucun statut projet n’est ajouté. Elle est placée entre `6.delegue` et `8.terminee` dans le Sprint et le kanban des étapes du projet.
 
 Une étape en validation reste ouverte, compte dans la charge et nécessite au moins un projet parent actif ou délégué. Seule une étape `8.terminee` lève les dépendances. Les modèles gardent leurs statuts initiaux et aucune fiche existante ne change automatiquement de statut.
+
+## Auto-liens des fiches GTD
+
+Les fiches `GTD-RaisonDetre`, `GTD-Vision`, `GTD-Domaine`, `GTD-Objectif`, `GTD-Projet` et `GTD-ProjetMonolithe` portent désormais leur auto-lien dans la propriété correspondante : `gtd_raison_detre`, `gtd_vision`, `gtd_domaine`, `gtd_objectif`, `gtd_projet` (également pour les monolithes). La valeur est une liste contenant `[[Nom exact de la fiche]]`. Les modèles de type utilisent `- "[[{{title}}]]"` ; conserver les guillemets doubles pour les titres contenant une apostrophe.
+
+Cette propriété fait partie du modèle et ne doit plus être retirée lors d'un nettoyage de conformité. Elle identifie la fiche et ne remplace pas le rattachement supérieur. Ne pas créer de propriété supplémentaire pour les étapes ou routines. L'exception de type pour un monolithe est bornée à son propre auto-lien `gtd_projet` ; les règles des parents d'étapes et des prédécesseurs restent inchangées.
+
+Conséquence attendue : « À trier candidate », qui cherche l'absence de tout champ GTD, ne liste plus ces fiches auto-référencées ; « GTD à rattacher » vérifie toujours les champs supérieurs propres à leur type. Aucun changement des filtres n'est nécessaire pour cette distinction.
+
+Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779

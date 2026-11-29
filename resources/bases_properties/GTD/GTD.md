@@ -28,3 +28,19 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/type/type|type]] | **Texte** |
 
 Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée. La fréquence d'une routine n'est pas une propriété : elle est portée par sa tâche récurrente 🔁.
+
+## Auto-liens d'identité
+
+Chaque fiche des types ci-dessous porte un lien vers elle-même, en liste de liens, pour préremplir la propriété correspondante :
+
+- `GTD-RaisonDetre` : `gtd_raison_detre`.
+- `GTD-Vision` : `gtd_vision`.
+- `GTD-Domaine` : `gtd_domaine`.
+- `GTD-Objectif` : `gtd_objectif`.
+- `GTD-Projet` et `GTD-ProjetMonolithe` : `gtd_projet`.
+
+Les modèles utilisent `- "[[{{title}}]]"`, avec des guillemets doubles pour préserver les apostrophes du titre lors de la substitution. Cet auto-lien est une identité, pas un rattachement supérieur. Les autres liens GTD restent à renseigner selon leur rôle. Aucun champ d'auto-lien n'est ajouté aux étapes ou aux routines.
+
+L'auto-lien `gtd_projet` d'un monolithe est accepté par les contrôles uniquement lorsqu'il cible cette même fiche ; il n'autorise pas les étapes à choisir un monolithe comme parent. Une dépendance vers soi dans `gtd_predecesseurs` reste invalide.
+
+Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576559882058866779

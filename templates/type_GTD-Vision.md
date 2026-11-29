@@ -4,7 +4,7 @@ gtd_raison_detre: null
 gtd_horizon: null
 topic: null
 gtd_vision:
-- '[[{{title}}]]'
+- "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : la vision (horizon 4)

@@ -6,7 +6,7 @@ gtd_statut_projet: 1.en_attente
 gtd_echeance: null
 topic: null
 gtd_projet:
-- '[[{{title}}]]'
+- "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : le projet (horizon 1)
