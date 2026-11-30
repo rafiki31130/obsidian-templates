@@ -58,7 +58,7 @@ function buildTaskContexts(pages, resolve) {
         && !Array.from(p.file.tags || []).includes('#archived');
     const seen = new Set(), sources = [], issues = [];
     for (const page of pages.filter(allowed)) for (const task of page.file.tasks || []) {
-        if (['x','X'].includes(task.status) || task.completed || !Array.from(task.tags || []).includes('#Todo')) continue;
+        if (['x','X','-'].includes(task.status) || task.completed || !Array.from(task.tags || []).includes('#Todo')) continue;
         const id = page.file.path + ':' + task.line;
         if (seen.has(id)) continue;
         seen.add(id);

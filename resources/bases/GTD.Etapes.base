@@ -131,8 +131,8 @@ views:
       direction: ASC
     groupOrder:
       - 0.cadrage_agent
-      - 1.a_preparer
-      - 2.prete
+      - 1.en_attente
+      - 2.a_demarrer
       - 3.en_cours
       - 4.bloquee
       - 5.delegation_agent
