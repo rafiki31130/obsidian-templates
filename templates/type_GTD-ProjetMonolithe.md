@@ -1,7 +1,6 @@
 ---
 type: GTD-ProjetMonolithe
-parent:
-  - "[[{{title}}]]"
+parent: "[[{{title}}]]"
 gtd_domaine:
 gtd_objectif:
 gtd_statut_projet: 1.en_attente

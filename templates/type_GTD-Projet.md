@@ -1,15 +1,13 @@
 ---
 type: GTD-Projet
-parent:
-  - "[[{{title}}]]"
-gtd_domaine: null
-gtd_objectif: null
+parent: "[[{{title}}]]"
+gtd_domaine:
+gtd_objectif:
 gtd_statut_projet: 1.en_attente
-gtd_echeance: null
-# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
+gtd_echeance:
 topic: []
 gtd_projet:
-- "[[{{title}}]]"
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : le projet (horizon 1)

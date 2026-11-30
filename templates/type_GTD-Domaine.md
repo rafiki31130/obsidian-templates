@@ -1,14 +1,12 @@
 ---
 type: GTD-Domaine
-parent:
-  - "[[{{title}}]]"
+parent: "[[{{title}}]]"
 gtd_vision: []
 gtd_raison_detre: []
-# Chaque domaine sert aussi de Topic, sans changer de type.
 topic:
   - "[[{{title}}]]"
 gtd_domaine:
-- "[[{{title}}]]"
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : le domaine (horizon 2)

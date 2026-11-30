@@ -1,7 +1,6 @@
 ---
 type: GTD-Etape
-parent:
-  - "[[{{title}}]]"
+parent: "[[{{title}}]]"
 gtd_projet:
 gtd_statut_etape: 1.en_attente
 gtd_predecesseurs: []

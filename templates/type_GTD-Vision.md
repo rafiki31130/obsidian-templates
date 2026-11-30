@@ -1,13 +1,11 @@
 ---
 type: GTD-Vision
-parent:
-  - "[[{{title}}]]"
-gtd_raison_detre: null
-gtd_horizon: null
-# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
+parent: "[[{{title}}]]"
+gtd_raison_detre:
+gtd_horizon:
 topic: []
 gtd_vision:
-- "[[{{title}}]]"
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : la vision (horizon 4)

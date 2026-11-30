@@ -1,11 +1,9 @@
 ---
 type: GTD-RaisonDetre
-parent:
-  - "[[{{title}}]]"
-# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
+parent: "[[{{title}}]]"
 topic: []
 gtd_raison_detre:
-- "[[{{title}}]]"
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : la raison d'être (horizon 5)

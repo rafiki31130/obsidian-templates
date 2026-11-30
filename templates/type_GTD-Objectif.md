@@ -1,15 +1,13 @@
 ---
 type: GTD-Objectif
-parent:
-  - "[[{{title}}]]"
-gtd_vision: null
-gtd_domaine: null
+parent: "[[{{title}}]]"
+gtd_vision:
+gtd_domaine:
 gtd_statut_objectif: 1.propose
-gtd_echeance: null
-# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
+gtd_echeance:
 topic: []
 gtd_objectif:
-- "[[{{title}}]]"
+  - "[[{{title}}]]"
 ---
 
 > [!info]- Rappel GTD : l'objectif (horizon 3)
