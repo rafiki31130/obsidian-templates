@@ -155,6 +155,9 @@ Décision de périmètre : https://discord.com/channels/1570093649499525302/1575
 ---
 
 
+
+**Images dans les tâches : cas exclu par décision.** Une ligne `#Todo` ne doit pas contenir de lien vers une image (décision de Christian du 30/11/2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1577061062879219945). Le comportement des vues dans ce cas n'est pas spécifié et n'est pas à corriger : les tests R23/R24 (image comme rattachement, image absente signalée) sont classés hors périmètre, pas en défaut.
+
 ## Distinction tâches vs checklists
 
 ### Tâche (`- [ ] #Todo`)
