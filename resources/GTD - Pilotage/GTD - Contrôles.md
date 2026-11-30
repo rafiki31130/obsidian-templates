@@ -17,7 +17,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "projets" });
 
 ## Étapes
 
-Une étape a un projet parent ; une étape partagée peut être en cours dès qu'un de ses projets est actif ; les monolithes utilisent leur propre statut projet. Les liens de prédécesseurs invalides, les auto-dépendances et les cycles sont signalés ; un prédécesseur simplement non fait ne l'est pas, sauf si l'étape est déjà prête, en cours, déléguée ou en validation.
+Une étape a un projet parent ; une étape partagée peut être en cours dès qu'un de ses projets est actif ; les monolithes utilisent leur propre statut projet. Les liens de prédécesseurs invalides, les auto-dépendances et les cycles sont signalés ; un prédécesseur simplement non fait ne l'est pas, sauf si l'étape est déjà « À démarrer », en cours, déléguée ou en validation.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "etapes" });

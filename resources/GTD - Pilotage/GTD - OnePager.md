@@ -40,12 +40,12 @@ const bloquants = p => {
 };
 const enCours = travail.where(p => CHARGE_E.includes(p.gtd_statut_etape)).sort(p => p.gtd_statut_etape + p.file.name);
 const bloquees = travail.where(p => p.gtd_statut_etape === "4.bloquee").sort(p => p.file.name);
-const pretes = travail.where(p => p.gtd_statut_etape === "2.prete").sort(p => p.file.name);
+const aDemarrer = travail.where(p => p.gtd_statut_etape === "2.a_demarrer").sort(p => p.file.name);
 
 // Charge : projets et monolithes engagés + étapes en charge (un monolithe compte une fois, comme projet).
 const etapesEnCharge = enCours.where(p => p.type === "GTD-Etape").length;
 const charge = projets.length + etapesEnCharge;
-dv.paragraph(`${charge > SEUIL ? "⚠️ " : ""}**Charge : ${charge} / ${SEUIL}** (${projets.length} projet(s) engagé(s) + ${etapesEnCharge} étape(s) en charge) · Bloquées : ${bloquees.length} · Prêtes : ${pretes.length}`);
+dv.paragraph(`${charge > SEUIL ? "⚠️ " : ""}**Charge : ${charge} / ${SEUIL}** (${projets.length} projet(s) engagé(s) + ${etapesEnCharge} étape(s) en charge) · Bloquées : ${bloquees.length} · À démarrer : ${aDemarrer.length}`);
 
 dv.header(2, "Objectifs actifs");
 const objectifs = byType("GTD-Objectif").where(o => o.gtd_statut_objectif === "2.actif").sort(o => o.file.name);
@@ -78,10 +78,10 @@ if (bloquees.length) await dv.table(["Étape", "Projet", "Prédécesseurs non fa
   bloquees.map(p => [p.file.link, parent(p), bloquants(p)]));
 else dv.paragraph("Aucun blocage déclaré.");
 
-dv.header(2, "Prêt à démarrer");
-if (pretes.length) await dv.table(["Étape", "Projet", "Prédécesseurs non faits"],
-  pretes.map(p => [p.file.link, parent(p), bloquants(p)]));
-else dv.paragraph("Aucune étape prête.");
+dv.header(2, "À démarrer");
+if (aDemarrer.length) await dv.table(["Étape", "Projet", "Prédécesseurs non faits"],
+  aDemarrer.map(p => [p.file.link, parent(p), bloquants(p)]));
+else dv.paragraph("Aucune étape à démarrer.");
 
 dv.header(2, "Actions ouvertes du travail en cours");
 const actions = enCours.file.tasks.where(t => !t.completed && t.status !== "-" && String(t.text).trim() && String(t.text).trim() !== "#");

@@ -5,9 +5,11 @@ const { test } = require("node:test");
 
 // Exécute buildGtdReview (partie calcul de gtd-review.js) sur des pages Dataview simulées.
 const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "gtd-review.js"), "utf8");
-const buildGtdReview = Function(`${script.slice(0, script.indexOf("const review ="))}; return buildGtdReview;`)();
+const calculationEnd = script.indexOf("\n// Seuil d'alerte :");
+assert.ok(calculationEnd > 0, "fin de la fonction de calcul introuvable");
+const buildGtdReview = Function(`${script.slice(0, calculationEnd)}; return buildGtdReview;`)();
 
-const page = (name, props) => ({ file: { path: `pages/${name}.md`, name, tags: [] }, ...props });
+const page = (name, props) => ({ file: { path: `pages/${name}.md`, name, tags: [] }, parent: `[[${name}]]`, ...props });
 const resolve = target => `pages/${target}.md`;
 const vault = (stepStatus, predecessorStatus) => [
   page("Projet", { type: "GTD-Projet", gtd_statut_projet: "2.actif", gtd_domaine: "[[Domaine]]" }),
@@ -18,12 +20,12 @@ const vault = (stepStatus, predecessorStatus) => [
 const ids = (pages, name) => buildGtdReview(pages, resolve).issues.filter(i => i.page.file.name === name).map(i => i.id);
 
 test("un prédécesseur non fait n'est pas signalé en lui-même", () => {
-  assert.deepEqual(ids(vault("1.a_preparer", "1.a_preparer"), "Prise en charge"), []);
+  assert.deepEqual(ids(vault("1.en_attente", "1.en_attente"), "Prise en charge"), []);
 });
 
-test("une étape prête ou engagée avant ses prédécesseurs reste signalée", () => {
-  for (const status of ["2.prete", "3.en_cours", "7.validation"]) {
-    assert.deepEqual(ids(vault(status, "1.a_preparer"), "Prise en charge"), ["etape_prete_avant_predecesseurs"], status);
+test("une étape à démarrer ou engagée avant ses prédécesseurs reste signalée", () => {
+  for (const status of ["2.a_demarrer", "3.en_cours", "7.validation"]) {
+    assert.deepEqual(ids(vault(status, "1.en_attente"), "Prise en charge"), ["etape_prete_avant_predecesseurs"], status);
   }
 });
 
@@ -32,7 +34,20 @@ test("un prédécesseur fait lève la dépendance", () => {
 });
 
 test("un prédécesseur introuvable reste signalé", () => {
-  const pages = vault("1.a_preparer", "1.a_preparer");
+  const pages = vault("1.en_attente", "1.en_attente");
   pages[3].gtd_predecesseurs = ["[[Inexistante]]"];
   assert.deepEqual(ids(pages, "Prise en charge"), ["predecesseur_introuvable"]);
+});
+
+for (const status of ["1.en_attente", "2.a_demarrer"]) {
+  test(`le statut d’étape ${status} est reconnu`, () => {
+    assert.equal(ids(vault(status, "8.terminee"), "Prise en charge").includes("statut_invalide"), false);
+  });
+}
+
+test("le statut projet En attente conserve sa portée", () => {
+  const pages = vault("2.a_demarrer", "1.en_attente");
+  pages[0].gtd_statut_projet = "1.en_attente";
+  assert.deepEqual(ids(pages, "Projet"), []);
+  assert.deepEqual(ids(pages, "Prise en charge"), ["etape_prete_avant_predecesseurs"]);
 });
