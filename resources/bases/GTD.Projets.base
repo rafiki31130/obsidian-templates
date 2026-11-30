@@ -66,6 +66,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 354
   - type: table
     name: Tous
     order:

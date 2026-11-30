@@ -9,7 +9,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "contexte_objectifs" 
 
 ## Projets
 
-![[GTD.Projets.base#Portefeuille - liste]]
+![[GTD.Projets.base#Portefeuille - tableau]]
 
 ## Charge et points à revoir
 
