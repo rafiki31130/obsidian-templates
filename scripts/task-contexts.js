@@ -1,4 +1,7 @@
 // Vues Tasks directes. Calcul sans écriture ; seules les taskList sont interactives.
+const TASK_OPEN_STATUSES = new Set([' ', '/', '>', '!', '?', '*']);
+const TASK_IGNORED_STATUSES = new Set(['x', 'X', '-']);
+const TASK_NOTE_STATUSES = new Set(['I', '"']);
 function taskLineLinks(text) {
     const links = [];
     // Un délimiteur entier de même longueur ferme le code ; les antislashs y sont littéraux.
@@ -58,14 +61,14 @@ function buildTaskContexts(pages, resolve) {
         && !Array.from(p.file.tags || []).includes('#archived');
     const seen = new Set(), sources = [], issues = [];
     for (const page of pages.filter(allowed)) for (const task of page.file.tasks || []) {
-        if (['x','X','-'].includes(task.status) || task.completed || !Array.from(task.tags || []).includes('#Todo')) continue;
+        if (TASK_IGNORED_STATUSES.has(task.status) || TASK_NOTE_STATUSES.has(task.status) || task.completed || !Array.from(task.tags || []).includes('#Todo')) continue;
         const id = page.file.path + ':' + task.line;
         if (seen.has(id)) continue;
         seen.add(id);
         // La première ligne seulement : ni les enfants ni les exemples en code.
         const rawLinks = taskLineLinks(String(task.text).split(/\r?\n/)[0]);
         const links = [...new Set(rawLinks.filter(raw => !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)).map(raw => raw.split('#')[0]))].map(raw => ({raw, path: raw ? resolve(raw, page.file.path) : page.file.path}));
-        const source = {task, page, links, id, qualified: task.status === ' '};
+        const source = {task, page, links, id, qualified: TASK_OPEN_STATUSES.has(task.status)};
         sources.push(source);
         if (!source.qualified) continue;
         const contexts = new Set(page.file.path.startsWith('journals/') ? [] : [page.file.path]);

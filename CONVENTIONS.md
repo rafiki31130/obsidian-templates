@@ -123,16 +123,22 @@ Dans `journals/`, un lien interne explicite sur la ligne fournit un contexte, sa
 
 ### Statuts de tâche
 
-**Repères historiques non qualifiés, pas preuve de configuration active.** Les correspondances personnalisées ci-dessous sont conservées comme historique. La configuration Tasks n’a pas été lue ni modifiée dans la réalisation du 29 novembre 2026 ; ne pas attribuer ces significations automatiquement. Les nouvelles vues traitent les cases standard et montrent les autres symboles séparément comme non qualifiés.
+**Correspondances décidées pour les vues et contrôles, pas réglages du plugin Tasks.** Décision de Christian du 30 novembre 2026, option B : https://discord.com/channels/1570093649499525302/1575236812933169245/1577062533809045585. La configuration Tasks n’a été ni lue ni modifiée. Les vues lisent le caractère `task.status` ; toute tâche dont `task.completed` est vrai reste exclue, quel que soit son symbole.
 
-| Symbole | Statut | Signification |
-|---------|--------|---------------|
-| `[ ]` | Open | À faire |
-| `[x]` | Done | Terminée |
-| `[-]` | Cancelled | Annulée |
-| `[f]` | Blocked | Bloquée par dépendance |
-| `[>]` | Delegated | Déléguée à quelqu'un |
-| `[I]` | Idea | Idée (pas encore une tâche) |
+| Symbole | Statut | Signification | Traitement par les vues |
+|---------|--------|---------------|------------------------|
+| `[ ]` | Open | À faire | Ouverte : vue liée via `dv.taskList`, Inbox du journal sans lien, contrôles de contexte inactif et de lien introuvable. |
+| `[/]` | En cours | Action en cours | Ouverte, exactement comme `[ ]`. |
+| `[>]` | Delegated | Transférée / déléguée active | Ouverte, exactement comme `[ ]`. |
+| `[!]` | Importante | Action importante | Ouverte, exactement comme `[ ]`. |
+| `[?]` | Question | Question | Ouverte, exactement comme `[ ]`. |
+| `[*]` | Étoile | Étoile | Ouverte, exactement comme `[ ]`. |
+| `[x]`, `[X]` | Done | Terminée | Ignorée partout, y compris dans le tableau des statuts non qualifiés. |
+| `[-]` | Cancelled | Annulée | Ignorée partout, y compris dans le tableau des statuts non qualifiés. |
+| `[I]` | Idea | Idée, note hors tâches, pas une action | Exclue partout, y compris du tableau non qualifié, comme les ignorées. |
+| `["]` | Citation | Citation, note hors tâches, pas une action | Exclue partout, y compris du tableau non qualifié, comme les ignorées. |
+| `[f]` | Blocked, repère historique NON qualifié | Ancien repère « bloquée par dépendance », sens non attribué par les vues | Tableau « Statuts Tasks non qualifiés » seulement ; ni case interactive ni contrôle supposant une tâche ouverte. |
+| Tout autre symbole, par exemple `[<]`, `[b]` | Non qualifié | Aucun autre sens attribué | Tableau « Statuts Tasks non qualifiés » seulement ; ni case interactive ni contrôle supposant une tâche ouverte. |
 
 ### Vues directes, Inbox et contrôles Tasks
 
