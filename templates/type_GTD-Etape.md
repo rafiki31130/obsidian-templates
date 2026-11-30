@@ -3,10 +3,9 @@ type: GTD-Etape
 parent:
   - "[[{{title}}]]"
 gtd_projet:
-gtd_statut_etape: 1.a_preparer
+gtd_statut_etape: 1.en_attente
 gtd_predecesseurs: []
 gtd_echeance:
-# Sous pages/ : renseigner topic OU parent ; ni l’un ni l’autre => à trier. Hors pages/, aucun des deux n’est requis.
 topic: []
 ---
 
