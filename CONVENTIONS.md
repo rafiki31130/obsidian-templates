@@ -495,6 +495,8 @@ Le numéro 0 sert au cadrage agent en GTD ; les états ouverts peuvent utiliser 
 
 Les définitions et noms des fiches de valeurs suivent le même format, au niveau de leur schéma partagé. Aucun catalogue de valeurs privées n’est créé.
 
+Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Les statuts de projet restent inchangés.
+
 
 ## Cadrage et délégation aux agents
 
@@ -509,7 +511,7 @@ Le dossier de pilotage est `r_templates/resources/GTD - Pilotage/`. Une seule li
 
 `gtd_predecesseurs` est une liste de liens, configurée comme Liste dans Obsidian et ajoutée aux modèles d’étape et de monolithe. Les fiches existantes reçoivent une liste vide si le champ est absent ; aucun lien n’est inventé. Les cibles autorisées sont des `GTD-Etape` ou `GTD-ProjetMonolithe`, y compris dans d’autres projets. Ce sont des dépendances, pas des parents hiérarchiques.
 
-Une dépendance est satisfaite quand le prédécesseur est `8.terminee`. Les abandons, liens invalides, auto-dépendances et cycles sont à revoir. Les contrôles ne signalent pas une dépendance ouverte en elle-même, seulement les étapes déclarées prêtes ou engagées trop tôt. Ils ne modifient jamais automatiquement les statuts. La propriété est définie une seule fois dans le schéma GTD, sans pages de valeurs privées.
+Une dépendance est satisfaite quand le prédécesseur est `8.terminee`. Les abandons, liens invalides, auto-dépendances et cycles sont à revoir. Les contrôles ne signalent pas une dépendance ouverte en elle-même, seulement les étapes déclarées « À démarrer » ou engagées trop tôt. Ils ne modifient jamais automatiquement les statuts. La propriété est définie une seule fois dans le schéma GTD, sans pages de valeurs privées.
 
 Le statut d’étape `6.delegue` signifie délégué à une autre personne, de manière implicite. `5.delegation_agent` reste réservé aux agents. Les deux délégations comptent dans la charge en cours et nécessitent un projet parent actif ou délégué. Aucun statut de délégation humaine n’est ajouté aux projets ; les statuts historiques sont conservés.
 
