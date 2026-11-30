@@ -1,5 +1,5 @@
 
-[[GTD - Pilotage]] · [[GTD - Portefeuille]] · [[GTD - Sprint]]
+[[GTD - Pilotage]] · [[GTD - Inbox]] · [[GTD - Portefeuille]] · [[GTD - Sprint]]
 
 Tous les signalements de cohérence, par famille. Ce sont des points à examiner en revue : les contrôles ne modifient aucune fiche et ne changent aucun statut. Pour les contrôles structurels GTD ci-dessous, les modèles et journaux sont exclus ; les objets archivés ne sont pas proposés comme travail actif, mais les incohérences d'archivage d'un domaine restent signalées. Les projets et monolithes en attente (`1.en_attente`) ou en pause (`3.en_pause`) ne sont pas signalés : ils seront revus à leur réactivation. Leurs étapes restent contrôlées. Cette règle structurelle historique ne masque pas les tâches : la section « Tâches Tasks » examine séparément les seuls contextes directs, y compris les tâches des journaux.
 
@@ -39,7 +39,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
 
 ## Rattachements et statuts
 
-Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce formalisme vise uniquement les huit types GTD. Un projet peut avoir à la fois un domaine et un objectif. Les notes ordinaires gardent librement `parent`, `relations` et leurs anciens liens GTD ; aucun contrôle de multirattachement GTD ne leur est imposé. `topic` relève du classement transverse de [[📥Inbox]], pas d’un workflow GTD.
+Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce formalisme vise uniquement les huit types GTD. Un projet peut avoir à la fois un domaine et un objectif. Les notes ordinaires gardent librement `parent`, `relations` et leurs anciens liens GTD ; aucun contrôle de multirattachement GTD ne leur est imposé. `topic` relève du classement transverse de [[GTD - Inbox]], pas d’un workflow GTD.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
@@ -51,7 +51,7 @@ Contrôles factuels en lecture seule : tâche ouverte `#Todo` dans une fiche GTD
 
 Aucun parcours de `parent`, de `gtd_projet` ou des descendants ; aucune interprétation du texte, aucun choix du premier lien. Les dates existantes restent visibles avec le texte source. Une routine en pause conserve sa récurrence. Les contrôles ne cochent, ne déplacent, ne réattribuent, ne masquent et ne réécrivent rien.
 
-L’absence de lien dans le journal relève uniquement de [[📥Inbox#Tâches du journal à trier]], pas de ces contrôles. Hors journal, la page hôte suffit, indépendamment de sa conformité documentaire. Les symboles personnalisés Tasks non qualifiés sont signalés séparément pour qualification, sans les déclarer ouverts ou clos.
+L’absence de lien dans le journal relève uniquement de [[GTD - Inbox#Tâches du journal à trier]], pas de ces contrôles. Hors journal, la page hôte suffit, indépendamment de sa conformité documentaire. Les symboles personnalisés Tasks non qualifiés sont signalés séparément pour qualification, sans les déclarer ouverts ou clos.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/task-contexts", { mode: "controls" });

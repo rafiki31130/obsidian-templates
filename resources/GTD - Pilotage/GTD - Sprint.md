@@ -1,7 +1,7 @@
 
 Revue hebdomadaire du travail concret. Ce tableau contient les étapes liées à au moins un projet actif ou délégué et les monolithes actifs ou délégués.
 
-[[GTD - Pilotage]] · [[GTD - Portefeuille]] · [[GTD - Contrôles#Étapes]] · [[GTD - Contrôles#Rattachements et statuts]]
+[[GTD - Pilotage]] · [[GTD - Inbox]] · [[GTD - Portefeuille]] · [[GTD - Contrôles#Étapes]] · [[GTD - Contrôles#Rattachements et statuts]]
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "contexte_projets" });

@@ -1,7 +1,7 @@
 
 Revue mensuelle des engagements. Choisir ce qui mérite d’être actif avant d’entrer dans le détail des étapes.
 
-[[GTD - Pilotage]] · [[GTD - Sprint]] · [[GTD - Contrôles#Projets]] · [[GTD - Contrôles#Objectifs, domaines et routines]]
+[[GTD - Pilotage]] · [[GTD - Inbox]] · [[GTD - Sprint]] · [[GTD - Contrôles#Projets]] · [[GTD - Contrôles#Objectifs, domaines et routines]]
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "contexte_objectifs" });

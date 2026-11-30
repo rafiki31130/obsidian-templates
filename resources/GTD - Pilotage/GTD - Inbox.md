@@ -2,6 +2,8 @@
 `button-quicktask`
 
 # Inbox : trier les notes
+[[GTD - Pilotage]] · [[GTD - Sprint]] · [[GTD - Portefeuille]] · [[GTD - Contrôles]]
+
 
 L’Inbox est une vue de tri, pas un dossier de capture. Les tâches rapides restent dans le journal ; les captures restent dans `pages/` ou `fleeting/`. Aucune vue ne classe, déplace ou supprime automatiquement une note.
 

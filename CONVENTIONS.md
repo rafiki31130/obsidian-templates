@@ -32,7 +32,7 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 ### Concept "inbox note"
 
-L’Inbox est une **vue de tri**, [[📥Inbox]], pas un dossier de capture. Les tâches restent dans le journal et les captures dans `pages/` ou `fleeting/`.
+L’Inbox est une **vue de tri**, [[GTD - Inbox]], pas un dossier de capture. Les tâches restent dans le journal et les captures dans `pages/` ou `fleeting/`.
 
 Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas.
 
@@ -138,7 +138,7 @@ Dans `journals/`, un lien interne explicite sur la ligne fournit un contexte, sa
 
 La vue de page `related-tasks` montre les tâches locales et celles qui pointent directement vers la page, une fois par chemin et ligne source. Aucune remontée depuis les étapes/descendants par nommage, `parent` ou `gtd_projet`. Les checklists sans `#Todo` restent locales. Le tag doit être exact, pas `#Todo/...`.
 
-[[📥Inbox#Tâches du journal à trier]] sélectionne les tâches ouvertes `#Todo` des journaux sans lien interne explicite sur la ligne. Une absence de rattachement n’est jamais un contrôle de conformité. Hors journal, l’hôte suffit ; ne pas transposer aux lignes Tasks le minimum documentaire `topic` OU `parent` de `pages/`. La sélection documentaire de `GTD.Inbox.base` reste inchangée.
+[[GTD - Inbox#Tâches du journal à trier]] sélectionne les tâches ouvertes `#Todo` des journaux sans lien interne explicite sur la ligne. Une absence de rattachement n’est jamais un contrôle de conformité. Hors journal, l’hôte suffit ; ne pas transposer aux lignes Tasks le minimum documentaire `topic` OU `parent` de `pages/`. La sélection documentaire de `GTD.Inbox.base` reste inchangée.
 
 [[GTD - Contrôles#Tâches Tasks]] signale seulement l’état factuel des contextes directs inactifs et les liens internes introuvables, avec les dates existantes. Ni LLM, ni interprétation de contradictions entre liens, ni hiérarchie indirecte, ni modification des tâches. Une routine en pause conserve sa tâche et sa récurrence. Aucun type GTD-Tâche, propriété `gtd_etape` ou statut de tâche miroir n’est ajouté.
 
