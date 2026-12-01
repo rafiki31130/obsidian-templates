@@ -1,9 +1,9 @@
 
-Report des variables repris du décompte précédent.
+Budget mensuel conservé sur le compte des dépenses personnelles lors de l'écrêtage ; pré-rempli par le modèle, valeur par défaut définie par la formule.
 
 ## Type et rôle
 
-- Propriété : `DB_CTE_DCT_report_variables`.
+- Propriété : `DB_CTE_DCT_bdg_perso`.
 - Type attendu : **Nombre**.
 - Schéma : [[r_templates/resources/bases_properties/CPT/CPT|CPT]].
 

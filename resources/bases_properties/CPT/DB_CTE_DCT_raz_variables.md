@@ -1,5 +1,5 @@
 
-Case à cocher : true si les comptes variables sont vidés vers le compte courant à la clôture, false s’ils continuent.
+Case à cocher : true si les comptes budgétés sont écrêtés à leur budget avant l'équilibrage (surplus viré sur le compte courant, déficit comblé depuis celui-ci) ; false si l'écrêtage n'est pas fait.
 
 ## Type et rôle
 

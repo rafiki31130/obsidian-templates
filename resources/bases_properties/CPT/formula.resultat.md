@@ -1,5 +1,5 @@
 
-Valeur « Résultat du mois » calculée par la base. Ne pas la saisir dans le frontmatter.
+Valeur « Résultat du mois (à affecter) » calculée par la base. Ne pas la saisir dans le frontmatter.
 
 ## Type et rôle
 
@@ -9,11 +9,12 @@ Valeur « Résultat du mois » calculée par la base. Ne pas la saisir dans le f
 
 Utilisée par : `Comptes.Decomptes`.
 
+Montant à virer vers l'épargne (positif) ou à y prendre (négatif) ; égal au dispo CC du mois.
+
 ## Formule actuelle
 
 ### Comptes.Decomptes
 
 ```text
-if(DB_CTE_DCT_av_budget.isEmpty(), null, (formula.dispo_cc + formula.variables).round(2))
+if(DB_CTE_DCT_av_budget.isEmpty(), null, formula.dispo_cc)
 ```
-
