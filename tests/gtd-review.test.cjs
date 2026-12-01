@@ -30,7 +30,7 @@ test("une échéance passée est signalée une fois sur les projets, monolithes 
     const issues = dueIssues([p]);
     assert.equal(issues.length, 1, type);
     assert.equal(issues[0].page, p);
-    assert.equal(issues[0].category, type === "GTD-Etape" ? "etapes" : "projets");
+    assert.equal(issues[0].category, "echeances");
     assert.equal(issues[0].title, "Échéances dépassées");
     assert.equal(issues[0].detail, "2026-11-28 · 3 jour(s) de retard.");
   }

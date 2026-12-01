@@ -3,8 +3,6 @@
 
 Tous les signalements de cohérence, par famille. Ce sont des points à examiner en revue : les contrôles ne modifient aucune fiche et ne changent aucun statut. Pour les contrôles structurels GTD ci-dessous, les modèles et journaux sont exclus ; les objets archivés ne sont pas proposés comme travail actif, mais les incohérences d'archivage d'un domaine restent signalées. Les projets et monolithes en attente (`1.en_attente`) ou en pause (`3.en_pause`) ne sont pas signalés par les contrôles structurels : ils seront revus à leur réactivation. Leurs échéances dépassées restent signalées, et leurs étapes restent contrôlées. Cette règle structurelle historique ne masque pas les tâches : la section « Tâches Tasks » examine séparément les seuls contextes directs, y compris les tâches des journaux.
 
-Une `gtd_echeance` strictement antérieure à aujourd'hui (date locale) est signalée dans « Projets » ou « Étapes », avec la fiche, l'échéance et les jours de retard, hors objets terminés, abandonnés ou archivés ; le monolithe utilise son statut projet.
-
 ## Projets
 
 Un projet possède un domaine ou un objectif ; un projet non monolithe a une étape ; les clôtures sont cohérentes. Les liens thématiques existants sont préservés.
@@ -26,6 +24,14 @@ await dv.view("r_templates/scripts/gtd-review", { section: "etapes" });
 ```
 
 ![[GTD.Etapes.base#Dépendances]]
+
+## Échéances
+
+Une `gtd_echeance` strictement antérieure à aujourd'hui (date locale) sur un projet, un monolithe ou une étape est une anomalie, avec la fiche, l'échéance et les jours de retard. Les objets terminés, abandonnés ou archivés sont exclus ; le monolithe utilise son statut projet. Les projets en attente ou en pause restent contrôlés. Pas de préavis : seule l'échéance dépassée est signalée.
+
+```dataviewjs
+await dv.view("r_templates/scripts/gtd-review", { section: "echeances" });
+```
 
 ## Objectifs, domaines et routines
 

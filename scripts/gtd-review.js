@@ -41,7 +41,7 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
         const dueTime = Date.parse(due + 'T00:00:00Z');
         if (!Number.isFinite(dueTime) || new Date(dueTime).toISOString().slice(0,10) !== due) continue;
         const daysLate = todayDay - dueTime / 86400000;
-        if (daysLate > 0) add('echeance_depassee',isProject(p) ? 'projets' : 'etapes','Échéances dépassées',p,due + ' · ' + daysLate + ' jour(s) de retard.');
+        if (daysLate > 0) add('echeance_depassee','echeances','Échéances dépassées',p,due + ' · ' + daysLate + ' jour(s) de retard.');
     }
     for (const p of liveProjects) {
         if (!targets(p,'gtd_domaine').some(t => t.type === 'GTD-Domaine') && !targets(p,'gtd_objectif').some(t => t.type === 'GTD-Objectif')) add('projet_sans_rattachement','projets','Projets sans domaine ni objectif',p,'Renseigner au moins un domaine ou un objectif. Les deux sont possibles.');
@@ -156,7 +156,7 @@ const settings = dv.page('GTD - Pilotage');
 const chargeLimit = Number(settings?.seuil_charge_gtd) > 0 ? Number(settings.seuil_charge_gtd) : 10;
 const review = buildGtdReview(dv.pages().array(), (target, source) => app.metadataCache.getFirstLinkpathDest(target, source)?.path || null);
 const section = input?.section || 'summary';
-const categories = {projets:'Projets',etapes:'Étapes',horizons:'Objectifs, domaines et routines',rattachements:'Rattachements et statuts'};
+const categories = {projets:'Projets',etapes:'Étapes',echeances:'Échéances',horizons:'Objectifs, domaines et routines',rattachements:'Rattachements et statuts'};
 const chargeLine = () => (review.charge > chargeLimit ? '⚠️ ' : '') + '**Charge : ' + review.charge + ' / ' + chargeLimit + '**, soit ' + review.activeProjects.length + ' projet(s) ou monolithe(s) engagé(s) et ' + review.runningSteps.length + ' étape(s) en cours, déléguée(s) ou en validation.';
 if (section === 'contexte_projets' || section === 'contexte_objectifs') {
     const projects = section === 'contexte_projets';
@@ -169,7 +169,9 @@ if (section === 'contexte_projets' || section === 'contexte_objectifs') {
     const portfolio = section === 'portefeuille';
     dv.paragraph(chargeLine());
     if (!portfolio) dv.paragraph(review.sprint.length + ' étape(s) ou monolithe(s) liés à un projet actif. Une étape partagée compte une seule fois.');
-    const relevant = review.issues.filter(i => portfolio ? (i.category === 'projets' || i.id.startsWith('routine_')) : i.category === 'etapes');
+    // Une échéance dépassée reste visible au Portefeuille (projets) et au Sprint (étapes).
+    const overdue = i => i.id === 'echeance_depassee';
+    const relevant = review.issues.filter(i => portfolio ? (i.category === 'projets' || i.id.startsWith('routine_') || (overdue(i) && i.page.type !== 'GTD-Etape')) : (i.category === 'etapes' || (overdue(i) && i.page.type === 'GTD-Etape')));
     if (relevant.length) dv.table(['À revoir','Fiche'], relevant.map(i => [i.title,i.page.file.link]));
     else dv.paragraph('Aucune anomalie détectée pour ce tableau.');
 } else if (section === 'summary') {
