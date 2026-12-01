@@ -281,6 +281,8 @@ La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien 
 
 
 `Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans champ `gtd_*`. Elle est intégrée d'abord aux workflows. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
+
+
 ## Frontmatter
 
 **Principe** : tout type de page est créé à partir d'un template (via le bouton de sélection de type disponible dans toute page classique, ou directement via Templater). Les templates sont la source de vérité pour le frontmatter — ne pas créer de frontmatter manuellement.
@@ -481,6 +483,8 @@ Charge : un seul nombre, projets et monolithes engagés plus étapes en charge ;
 
 [[GTD - Contrôles]] regroupe sur une seule page les quatre familles de signalements (projets, étapes, objectifs, domaines et routines, rattachements et statuts) et utilise la vue Dataview en lecture seule `r_templates/scripts/gtd-review.js`. Le typage repose sur `type`, les rattachements sur les liens GTD explicites, et les objets archivés sont exclus du travail actif. Le contrôle des liens utilise la résolution de liens d’Obsidian, y compris les étapes partagées. Pour les seuls contrôles structurels GTD, les modèles et journaux ne sont pas considérés comme des données à contrôler. La section distincte « Tâches Tasks » examine aussi les lignes des journaux, seulement par leurs liens directs, sans modifier ces contrôles structurels.
 
+
+Une `gtd_echeance` strictement antérieure à aujourd'hui (date locale) est signalée dans [[GTD - Contrôles]] pour un projet, monolithe ou étape non terminé ni abandonné et non archivé, avec la fiche, l'échéance et les jours de retard. Le monolithe utilise son statut projet ; les projets en attente ou en pause restent concernés par ce seul contrôle de date. Les objectifs, les préavis et les fiches `Deadline` sont hors de ce signalement.
 
 ## Fiches de propriétés des bases
 

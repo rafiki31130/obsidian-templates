@@ -1,5 +1,5 @@
 // Vue Dataview partagée : calculs en lecture seule, aucun frontmatter n'est modifié.
-function buildGtdReview(pages, resolvePath) {
+function buildGtdReview(pages, resolvePath, today = new Date()) {
     const array = v => v == null ? [] : Array.isArray(v) ? v : typeof v.array === 'function' ? v.array() : [v];
     const clean = v => array(v).filter(x => x != null && String(x).trim() !== '');
     const path = p => p.file.path;
@@ -32,6 +32,17 @@ function buildGtdReview(pages, resolvePath) {
     const activeParents = s => s.type === 'GTD-ProjetMonolithe' ? (isActiveProject(s) ? [s] : []) : targets(s, 'gtd_projet').filter(p => p.type === 'GTD-Projet' && isActiveProject(p));
     const issues = [];
     const add = (id, category, title, page, detail) => issues.push({id, category, title, page, detail});
+    // Comparer des jours calendaires : aujourd'hui local, sans décalage d'heure ni effet DST.
+    const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000;
+    for (const p of [...liveProjects.filter(isOpen), ...liveSteps.filter(stepOpen)]) {
+        const value = p.gtd_echeance;
+        const due = typeof value?.toISODate === 'function' ? value.toISODate() : value;
+        if (typeof due !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(due)) continue;
+        const dueTime = Date.parse(due + 'T00:00:00Z');
+        if (!Number.isFinite(dueTime) || new Date(dueTime).toISOString().slice(0,10) !== due) continue;
+        const daysLate = todayDay - dueTime / 86400000;
+        if (daysLate > 0) add('echeance_depassee',isProject(p) ? 'projets' : 'etapes','Échéances dépassées',p,due + ' · ' + daysLate + ' jour(s) de retard.');
+    }
     for (const p of liveProjects) {
         if (!targets(p,'gtd_domaine').some(t => t.type === 'GTD-Domaine') && !targets(p,'gtd_objectif').some(t => t.type === 'GTD-Objectif')) add('projet_sans_rattachement','projets','Projets sans domaine ni objectif',p,'Renseigner au moins un domaine ou un objectif. Les deux sont possibles.');
         if (p.type === 'GTD-Projet' && isOpen(p) && !children.get(path(p)).length) add('projet_sans_etape','projets','Projets sans étape',p,'Créer une étape ou utiliser le type GTD-ProjetMonolithe.');
@@ -135,9 +146,9 @@ function buildGtdReview(pages, resolvePath) {
     // Charge unique : projets et monolithes engagés + étapes en charge. Un monolithe compte une seule fois, comme projet.
     const runningSteps = runningAll.filter(isStep);
     const charge = activeProjects.length + runningSteps.length;
-    // Pas d'alerte sur un projet ou monolithe en attente ou en pause : il sera revu à sa réactivation.
+    // En attente ou en pause : masquer les contrôles structurels, jamais une échéance dépassée.
     const dormant = p => isProject(p) && ['1.en_attente','3.en_pause'].includes(p.gtd_statut_projet);
-    return {issues: issues.filter(i => !dormant(i.page)),activeObjectives,activeProjects,sprint,running,runningAll,runningSteps,charge};
+    return {issues: issues.filter(i => i.id === 'echeance_depassee' || !dormant(i.page)),activeObjectives,activeProjects,sprint,running,runningAll,runningSteps,charge};
 }
 
 // Seuil d'alerte : propriété `seuil_charge_gtd` de la note GTD - Pilotage (10 par défaut). Voir GTD - Régler le seuil d'alerte.
