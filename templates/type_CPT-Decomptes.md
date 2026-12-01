@@ -1,5 +1,6 @@
 ---
 type: CPT-Decomptes
+tags:
 topic: []
 DB_CTE_SLD_bpoc_cc:
 DB_CTE_SLD_bpoc_cj:
