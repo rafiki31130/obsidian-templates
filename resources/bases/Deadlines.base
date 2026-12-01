@@ -12,7 +12,7 @@ formulas:
   days_left: (next_due-today()).days
 views:
   - type: table
-    name: Upcomming
+    name: À venir
     filters:
       and:
         - formula.days_left <= notice_days
