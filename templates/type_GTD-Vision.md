@@ -28,8 +28,8 @@ gtd_vision:
 > [!abstract]+ Domaines de la vision
 > ![[GTD.Domaines.base#Domaines de la vision]]
 
-> [!note]- Réflexions
+> [!note]+ Réflexions
 > ![[Relations.base#Réflexions]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]

@@ -26,8 +26,8 @@ gtd_raison_detre:
 > [!abstract]+ Domaines directement liés
 > ![[GTD.Domaines.base#Domaines de la raison d'être]]
 
-> [!note]- Réflexions
+> [!note]+ Réflexions
 > ![[Relations.base#Réflexions]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]

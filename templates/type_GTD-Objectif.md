@@ -28,5 +28,5 @@ gtd_objectif:
 > [!info]+ Deadlines rattachées
 > ![[Deadlines.base#Rattachées à la page]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]

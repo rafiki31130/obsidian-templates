@@ -56,13 +56,13 @@ gtd_projet:
 
 ## Journal
 
-> [!note]- Réunions et entretiens
+> [!note]+ Réunions et entretiens
 > ![[Relations.base#Meetings]]
 
-> [!note]- Logs
+> [!note]+ Logs
 > ![[Relations.base#Logs]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]
 
 

@@ -43,21 +43,21 @@ gtd_domaine:
 
 ## Supports liés
 
-> [!note]- Réunions et entretiens
+> [!note]+ Réunions et entretiens
 > ![[Relations.base#Meetings]]
 
-> [!note]- Connaissances
+> [!note]+ Connaissances
 > ![[Relations.base#Knowledge]]
 
-> [!note]- Réflexions
+> [!note]+ Réflexions
 > ![[Relations.base#Réflexions]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]
 
 ## Topics liés (facultatif)
 
 Collection transversale de Topics ; les domaines y participent aussi sans perdre leur type GTD. Les autres Topics n'ont pas de domaine obligatoire. Le nom de fichier historique `GTD.Topics.base` est conservé.
 
-> [!note]- Topics liés
+> [!note]+ Topics liés
 > ![[GTD.Topics.base#Topics du domaine]]

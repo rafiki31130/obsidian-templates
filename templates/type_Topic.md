@@ -18,16 +18,16 @@ gtd_domaine: []
 
 ## Notes et informations
 
-> [!note]- Réunions et entretiens
+> [!note]+ Réunions et entretiens
 > ![[Relations.base#Meetings]]
 
-> [!note]- Connaissances
+> [!note]+ Connaissances
 > ![[Relations.base#Knowledge]]
 
-> [!note]- Ops
+> [!note]+ Ops
 > ![[Relations.base#Ops]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]
 
 ## Échéances

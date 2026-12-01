@@ -54,10 +54,10 @@ dv.paragraph(expected
 > [!info]+ Deadlines rattachées
 > ![[Deadlines.base#Rattachées à la page]]
 
-> [!note]- Logs
+> [!note]+ Logs
 > ![[Relations.base#Logs]]
 
-> [!note]- Notes liées
+> [!note]+ Notes liées
 > ![[Relations.base#Notes liées]]
 
 ## Journal des revues
