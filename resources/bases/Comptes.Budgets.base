@@ -4,6 +4,7 @@ filters:
   - '!file.inFolder("r_templates")'
   - '!file.inFolder(".trash")'
   - (type == "CPT-BudgetAnnuel" || type == "CPT-PosteBudgetaire" || type == "CPT-FraisMensuels")
+  - file.inFolder("bases/Comptes.Budgets")
 formulas:
   nom: file.name.replace("Comptes @ Budget @ ", "").replace("Comptes @ BA @ ", "").replace("Comptes
     @ Frais M @ ", "")
