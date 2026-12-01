@@ -283,6 +283,7 @@ La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien 
 `Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans statut, workflow ni contrôle structurel GTD. Elle peut porter un `gtd_domaine` facultatif pour la relier à un domaine, comme un `Topic`. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
 
 
+
 ## Frontmatter
 
 **Principe** : tout type de page est créé à partir d'un template (via le bouton de sélection de type disponible dans toute page classique, ou directement via Templater). Les templates sont la source de vérité pour le frontmatter — ne pas créer de frontmatter manuellement.
@@ -360,7 +361,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Splunk.base` | *Related* | fiches Splunk liées à la page dans un sens ou dans l'autre | SplunkDashboard, SplunkLookup, SplunkSavedsearch |
 | `Splunk.base` | *All* | toutes les fiches Splunk, par type | accès conservé |
 
-**Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Meetings, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]-`. `+` ouvre la vue de travail/contexte ; `-` replie la référence. Chaque intégration a son titre. Ce choix ne refond pas les sections d'édition ; la mise en page fine et les vues vides relèvent de l'étape « Pages GTD structurées pour leur usage ».
+**Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Meetings, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]+`. Toutes les vues sont en callouts dépliés par défaut (`+`), y compris les références. Les callouts de rappel, qui ne contiennent pas de vue, restent repliés (`-`). Chaque intégration a son titre. Ce choix ne refond pas les sections d'édition ; la mise en page fine et les vues vides relèvent de l'étape « Pages GTD structurées pour leur usage ». Décision de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1577457818347511860.
 
 **Une seule liste dynamique de tâches.** Projet, ProjetMonolithe et Étape embarquent `related-tasks` dans `[!success]+ Tâches liées (js)`. Chaque ligne du bloc `dataviewjs`, y compris ses clôtures, est préfixée `> `. Le bloc Tasks brut du modèle Étape est retiré. La routine garde sa tâche récurrente 🔁 à la source et son bloc Réalisation inchangé, sans seconde liste. Les horizons, domaines, objectifs et Topics n'ont pas de liste de tâches par défaut ; une vue directe déjà utilisée reste un choix local à examiner lors de la migration.
 
