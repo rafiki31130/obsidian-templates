@@ -4,6 +4,7 @@ filters:
   - '!file.inFolder("r_templates")'
   - '!file.inFolder(".trash")'
   - type == "CPT-Charges"
+  - file.inFolder("bases/Comptes.Charges")
 formulas:
   nom: file.name.replace("Comptes @ Charge @ ", "")
   lisse: (DB_CTE_CHG_tarif / DB_CTE_CHG_recurrence).round(3)
