@@ -330,18 +330,18 @@ Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour c
 
 
 ### Vues intégrées (Bases)
+
 Comme dans le système de Kepano, les pages affichent les notes connexes par des vues Bases intégrées. Une vue précise s'intègre avec `![[Fichier.base#Nom de la vue]]` ; sans `#`, c'est la première vue. Dans ces vues, `this` désigne la page qui intègre la base. Les intégrations ci-dessous décrivent les modèles ; les fiches existantes ne sont migrées que sur liste validée.
 
 | Base | Vue | Contenu | Intégrée dans |
 |------|-----|---------|---------------|
 | `Relations.base` | *All* (défaut) | notes pointant vers la page par les propriétés relationnelles, dont `parent`, `topic`, `relations`, `person`, `date` et les liens `gtd_*` ; fiche courante exclue | hub (dossiers de bases), Person (Liens), journal du jour ; accès historique conservé |
-| `Relations.base` | *Meetings* | Meeting et EntretienTech, tri date décroissante | Person (Rencontres), inchangée |
-| `Relations.base` | *Réunions* | Meeting seul, sans EntretienTech, tri date décroissante | Topic, Domaine, Projet, ProjetMonolithe, Étape |
+| `Relations.base` | *Meetings* | Meeting et EntretienTech, tri date décroissante ; vue réutilisée telle quelle | Person (Rencontres), Topic, Domaine, Projet, ProjetMonolithe, Étape |
 | `Relations.base` | *Logs* | Log seul, tri date décroissante | Projet, ProjetMonolithe, Étape, Routine |
 | `Relations.base` | *Réflexions* | Pensées | RaisonDetre, Vision, Domaine |
 | `Relations.base` | *Knowledge* | Concepts, Documentation, Procedure, Reference, Memento, Etude, Learning | Topic et Domaine, sous le titre Connaissances |
 | `Relations.base` | *Ops* | Incident, Changement et Log ; vue historique conservée | Topic uniquement ; pas de seconde vue Logs sur Topic |
-| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les huit types GTD, Topic et les types des vues dédiées Réunions, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
+| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les huit types GTD, Topic et les types des vues dédiées Meetings, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
 | `Relations.base` | *Projects* | projets historiques Projet et Project | accès conservé via le sélecteur, pas le socle GTD |
 | `Deadlines.base` | *Rattachées à la page* | Deadline dont `parent` OU `topic` contient le lien exact de la page, tri `next_due` | Topic, Objectif, Projet, ProjetMonolithe, Étape, Routine ; rattachement direct seulement |
 | `Deadlines.base` | *Rattachées au domaine* | même sélection OU `gtd_domaine` facultatif de la Deadline, tri `next_due` | Domaine |
@@ -360,7 +360,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Splunk.base` | *Related* | fiches Splunk liées à la page dans un sens ou dans l'autre | SplunkDashboard, SplunkLookup, SplunkSavedsearch |
 | `Splunk.base` | *All* | toutes les fiches Splunk, par type | accès conservé |
 
-**Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Réunions, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]-`. `+` ouvre la vue de travail/contexte ; `-` replie la référence. Chaque intégration a son titre. Ce choix ne refond pas les sections d'édition ; la mise en page fine et les vues vides relèvent de l'étape « Pages GTD structurées pour leur usage ».
+**Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Meetings, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]-`. `+` ouvre la vue de travail/contexte ; `-` replie la référence. Chaque intégration a son titre. Ce choix ne refond pas les sections d'édition ; la mise en page fine et les vues vides relèvent de l'étape « Pages GTD structurées pour leur usage ».
 
 **Une seule liste dynamique de tâches.** Projet, ProjetMonolithe et Étape embarquent `related-tasks` dans `[!success]+ Tâches liées (js)`. Chaque ligne du bloc `dataviewjs`, y compris ses clôtures, est préfixée `> `. Le bloc Tasks brut du modèle Étape est retiré. La routine garde sa tâche récurrente 🔁 à la source et son bloc Réalisation inchangé, sans seconde liste. Les horizons, domaines, objectifs et Topics n'ont pas de liste de tâches par défaut ; une vue directe déjà utilisée reste un choix local à examiner lors de la migration.
 
@@ -369,6 +369,8 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 Les nouvelles vues sont directes, sans `this.<propriété>` ni lecture transitive : seul le chemin du contexte sert à construire son lien exact. Elles ne fusionnent jamais Deadline, `gtd_echeance` et dates Tasks. Les vues historiques conservent leurs filtres antérieurs, qui ne signifient pas toutes « actif » et ne garantissent pas toutes l'exclusion des archives. Les notes existantes, leurs tâches et leurs rattachements ne changent pas avec cette livraison.
 
 Décisions de Christian, 1er décembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1577433839981301973
+
+Précision ultérieure de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1577441762589286442. Meetings est réutilisée telle quelle, EntretienTech inclus, sur Person et sur Topic, Domaine, Projet, ProjetMonolithe et Étape. Aucune vue Réunions séparée n'est conservée. Notes liées exclut aussi EntretienTech, déjà couvert par Meetings.
 
 ### Pages Topic (`Script_CreateTopicPages`)
 

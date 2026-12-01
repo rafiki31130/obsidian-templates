@@ -18,8 +18,8 @@ gtd_domaine: []
 
 ## Notes et informations
 
-> [!note]- Réunions
-> ![[Relations.base#Réunions]]
+> [!note]- Réunions et entretiens
+> ![[Relations.base#Meetings]]
 
 > [!note]- Connaissances
 > ![[Relations.base#Knowledge]]

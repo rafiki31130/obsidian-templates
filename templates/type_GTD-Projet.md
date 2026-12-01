@@ -56,8 +56,8 @@ gtd_projet:
 
 ## Journal
 
-> [!note]- Réunions
-> ![[Relations.base#Réunions]]
+> [!note]- Réunions et entretiens
+> ![[Relations.base#Meetings]]
 
 > [!note]- Logs
 > ![[Relations.base#Logs]]

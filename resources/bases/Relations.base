@@ -126,26 +126,6 @@ views:
       - property: date
         direction: DESC
   - type: table
-    name: Réunions
-    filters:
-      and:
-        - file.ext == "md"
-        - '!file.inFolder("pages/4. Archives")'
-        - '!file.inFolder("r_templates")'
-        - '!file.inFolder("r_wiki")'
-        - '!file.inFolder("r_knowledge_base_pro")'
-        - '!file.inFolder(".trash")'
-        - type == "Meeting"
-    order:
-      - file.name
-      - date
-      - person
-      - topic
-      - file.mtime
-    sort:
-      - property: date
-        direction: DESC
-  - type: table
     name: Réflexions
     filters:
       and:
@@ -174,7 +154,7 @@ views:
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
         - '!file.inFolder(".trash")'
-        - type.isEmpty() || !list(type).containsAny("GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "Topic", "Meeting", "Log", "Incident", "Changement", "Pensées", "Concepts", "Documentation", "Procedure", "Reference", "Memento", "Etude", "Learning")
+        - type.isEmpty() || !list(type).containsAny("GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "Topic", "Meeting", "EntretienTech", "Log", "Incident", "Changement", "Pensées", "Concepts", "Documentation", "Procedure", "Reference", "Memento", "Etude", "Learning")
     order:
       - file.name
       - type
