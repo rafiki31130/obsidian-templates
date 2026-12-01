@@ -33,13 +33,14 @@ Bases : `Comptes.Budgets`, `Comptes.Charges`, `Comptes.Decomptes`.
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_av_budget|DB_CTE_DCT_av_budget]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_av_cartes|DB_CTE_DCT_av_cartes]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_av_virements|DB_CTE_DCT_av_virements]] | **Nombre** |
+| [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_bdg_bunq|DB_CTE_DCT_bdg_bunq]] | **Nombre** |
+| [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_bdg_perso|DB_CTE_DCT_bdg_perso]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_lst_a_verifier|DB_CTE_DCT_lst_a_verifier]] | **Liste** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_lst_imprevus|DB_CTE_DCT_lst_imprevus]] | **Liste** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_lst_percus|DB_CTE_DCT_lst_percus]] | **Liste** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_note|DB_CTE_DCT_note]] | **Texte** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_raz_variables|DB_CTE_DCT_raz_variables]] | **Case à cocher** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_report_cc|DB_CTE_DCT_report_cc]] | **Nombre** |
-| [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_report_variables|DB_CTE_DCT_report_variables]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_reserve|DB_CTE_DCT_reserve]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_DCT_tricount_solde|DB_CTE_DCT_tricount_solde]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_HST_cc_reequilibrage|DB_CTE_HST_cc_reequilibrage]] | **Nombre** |
@@ -75,7 +76,6 @@ Bases : `Comptes.Budgets`, `Comptes.Charges`, `Comptes.Decomptes`.
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_SLD_sum_epargne|DB_CTE_SLD_sum_epargne]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/DB_CTE_SLD_sum_frs_ann|DB_CTE_SLD_sum_frs_ann]] | **Nombre** |
 | [[r_templates/resources/bases_properties/CPT/formula.a_reporter_cc|formula.a_reporter_cc]] | **Calculée (lecture seule)** |
-| [[r_templates/resources/bases_properties/CPT/formula.a_reporter_variables|formula.a_reporter_variables]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/formula.a_venir|formula.a_venir]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/formula.attendu|formula.attendu]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/formula.bloque|formula.bloque]] | **Calculée (lecture seule)** |
@@ -92,8 +92,7 @@ Bases : `Comptes.Budgets`, `Comptes.Charges`, `Comptes.Decomptes`.
 | [[r_templates/resources/bases_properties/CPT/formula.patrimoine|formula.patrimoine]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/formula.percus|formula.percus]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/formula.resultat|formula.resultat]] | **Calculée (lecture seule)** |
-| [[r_templates/resources/bases_properties/CPT/formula.soldes_variables|formula.soldes_variables]] | **Calculée (lecture seule)** |
-| [[r_templates/resources/bases_properties/CPT/formula.variables|formula.variables]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/CPT/formula.surplus|formula.surplus]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/CPT/type/type|type]] | **Texte** |
 
 Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée.
