@@ -75,3 +75,24 @@ views:
     sort:
       - property: file.name
         direction: ASC
+  - type: table
+    name: Objectifs actifs du domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_objectif == "2.actif"
+        - list(gtd_domaine).contains(link(this.file.path))
+    order:
+      - file.name
+      - gtd_statut_objectif
+      - gtd_domaine
+      - gtd_vision
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC

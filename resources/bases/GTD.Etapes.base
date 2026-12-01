@@ -191,3 +191,25 @@ views:
         direction: ASC
     columnSize:
       file.name: 474
+  - type: table
+    name: Successeurs directs
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - list(gtd_predecesseurs).contains(link(this.file.path))
+        - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
+        - type != "GTD-ProjetMonolithe" || (gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne")
+    order:
+      - file.name
+      - type
+      - gtd_statut_etape
+      - gtd_projet
+      - gtd_predecesseurs
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC

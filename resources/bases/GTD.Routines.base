@@ -62,3 +62,23 @@ views:
     sort:
       - property: file.name
         direction: ASC
+  - type: table
+    name: Routines entretenues du domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_routine == "1.en_essai" || gtd_statut_routine == "2.active"
+        - list(gtd_domaine).contains(link(this.file.path))
+    order:
+      - file.name
+      - gtd_statut_routine
+      - gtd_domaine
+      - gtd_objectif
+      - gtd_projet
+    sort:
+      - property: file.name
+        direction: ASC

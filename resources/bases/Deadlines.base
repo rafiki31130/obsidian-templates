@@ -62,3 +62,41 @@ views:
     columnSize:
       file.name: 220
       note.action: 306
+  - type: table
+    name: Rattachées à la page
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - list(parent).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
+    order:
+      - file.name
+      - next_due
+      - formula.days_left
+      - action
+      - recurrence
+      - parent
+      - topic
+      - gtd_domaine
+    sort:
+      - property: next_due
+        direction: ASC
+  - type: table
+    name: Rattachées au domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - list(parent).contains(link(this.file.path)) || list(topic).contains(link(this.file.path)) || list(gtd_domaine).contains(link(this.file.path))
+    order:
+      - file.name
+      - next_due
+      - formula.days_left
+      - action
+      - recurrence
+      - parent
+      - topic
+      - gtd_domaine
+    sort:
+      - property: next_due
+        direction: ASC
