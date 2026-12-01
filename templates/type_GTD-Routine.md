@@ -51,6 +51,15 @@ dv.paragraph(expected
   : `**${done}** réalisation(s) sur ${days} jours. Aucune récurrence 🔁 lisible dans la fiche.`);
 ```
 
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
+
+> [!note]- Logs
+> ![[Relations.base#Logs]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]
+
 ## Journal des revues
 
 | Mois | Taux | Décision (garder, ajuster, abandonner) | Ajustement |

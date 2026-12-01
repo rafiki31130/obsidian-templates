@@ -22,15 +22,29 @@ topic: []
 ## To-dos
 - [ ] 
 
+> [!success]+ Tâches liées (js)
+> ```dataviewjs
+> await dv.view("r_templates/scripts/related-tasks");
+> ```
+
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
+
+> [!info]+ Successeurs directs
+> ![[GTD.Etapes.base#Successeurs directs]]
+
 ## Journal
 
-![[Relations.base]]
+> [!note]- Réunions
+> ![[Relations.base#Réunions]]
+
+> [!note]- Logs
+> ![[Relations.base#Logs]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]
 
 ## Scratch
 - 
 
 
-```tasks
-not done
-(path includes {{query.file.path}}) OR (description includes {{query.file.filenameWithoutExtension}})
-```

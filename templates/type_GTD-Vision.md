@@ -20,4 +20,16 @@ gtd_vision:
 
 ## Objectifs
 
-![[GTD.Objectifs.base#Objectifs de la vision]]
+> [!abstract]+ Objectifs de la vision
+> ![[GTD.Objectifs.base#Objectifs de la vision]]
+
+## Domaines
+
+> [!abstract]+ Domaines de la vision
+> ![[GTD.Domaines.base#Domaines de la vision]]
+
+> [!note]- Réflexions
+> ![[Relations.base#Réflexions]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]

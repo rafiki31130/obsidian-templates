@@ -34,6 +34,11 @@ content = content
 const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 const body = fmMatch ? content.slice(fmMatch[0].length) : content;
 const target = tp.config.target_file ?? app.workspace.getActiveFile();
+const before = await app.vault.read(target);
+const beforeFm = before.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+const beforeProps = beforeFm ? (tp.obsidian.parseYaml(beforeFm[1]) ?? {}) : {};
+const beforeBody = beforeFm ? before.slice(beforeFm[0].length) : before;
+let preserveTypedBody = false;
 
 // Fusion des propriétés dans le frontmatter de la page courante.
 // Un `---` inséré au curseur ne serait pas un frontmatter : on passe par processFrontMatter.
@@ -45,11 +50,23 @@ if (fmMatch) {
   const gtd = ["GTD-RaisonDetre","GTD-Vision","GTD-Domaine","GTD-Objectif","GTD-Projet","GTD-ProjetMonolithe","GTD-Etape","GTD-Routine"].includes(tplProps.type);
   const array = v => v == null || v === "" ? [] : Array.isArray(v) ? v : [v];
   const isEmpty = v => v == null || v === "" || (Array.isArray(v) && v.length === 0);
+  const parents = array(beforeProps.parent).filter(value => value != null && value !== "");
+  const templateParents = array(tplProps.parent).filter(value => value != null && value !== "");
+  if (parents.length > 1 || templateParents.length > 1) {
+    new Notice("Plusieurs parents existent : choisir un parent texte avant d'appliquer le type. Aucun changement effectué.");
+    return;
+  }
+  // Réappliquer un type n'est pas une migration des vues d'une fiche existante.
+  preserveTypedBody = (gtd || tplProps.type === "Topic") && beforeProps.type === tplProps.type && beforeBody.trim() !== "";
   await app.fileManager.processFrontMatter(target, fm => {
-    // L'identité GTD coexiste avec les parents historiques ; elle n'est pas un ascendant métier.
-    if (gtd) fm.parent = [...new Set([`[[${tp.file.title}]]`, ...array(fm.parent), ...array(tplProps.parent)])];
+    // Un parent réel reste prioritaire. Normaliser seulement une ancienne liste singleton.
+    if (gtd || "parent" in fm || "parent" in tplProps) {
+      const currentParents = array(fm.parent).filter(value => value != null && value !== "");
+      if (currentParents.length > 1) throw new Error("Plusieurs parents : application interrompue sans choix arbitraire.");
+      fm.parent = currentParents[0] ?? templateParents[0] ?? (gtd ? `[[${tp.file.title}]]` : null);
+    }
     for (const [k, v] of Object.entries(tplProps)) {
-      if (gtd && k === "parent") continue;
+      if (k === "parent") continue;
       if (!(k in fm) || isEmpty(fm[k])) {
         fm[k] = v;
       } else if (Array.isArray(fm[k]) && Array.isArray(v)) {
@@ -64,7 +81,10 @@ if (fmMatch) {
 // et le corps se retrouvait AVANT le frontmatter que processFrontMatter vient d'écrire.
 // Rien n'est ajouté si le corps est déjà présent dans la page.
 const bodyText = body.replace(/^(?:[ \t]*\r?\n)+/, "").replace(/\s+$/, "");
-if (bodyText !== "") {
+if (preserveTypedBody && bodyText !== "" && !before.includes(bodyText)) {
+  new Notice("Propriétés mises à jour ; corps existant conservé. Migrer ses vues séparément, sans réappliquer le modèle complet.");
+}
+if (bodyText !== "" && !preserveTypedBody) {
   await app.vault.process(target, data => {
     if (data.includes(bodyText)) return data;
     const sep = data.trim() === "" ? "" : (data.endsWith("\n\n") ? "" : data.endsWith("\n") ? "\n" : "\n\n");

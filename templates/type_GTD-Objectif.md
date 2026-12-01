@@ -22,4 +22,11 @@ gtd_objectif:
 
 ## Projets
 
-![[GTD.Projets.base#Projets de l'objectif]]
+> [!abstract]+ Projets contributifs
+> ![[GTD.Projets.base#Projets de l'objectif]]
+
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]

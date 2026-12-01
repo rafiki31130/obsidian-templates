@@ -6,7 +6,9 @@ const parentTitle = !child && title.includes("@") ? title.slice(0, title.lastInd
 const parent = child?.parent ?? (parentTitle ? `[[${parentTitle}]]` : null);
 
 // Le lanceur a déjà demandé le type ; le parcours standard conserve le même sélecteur.
-let identityParents = null; // auto-parent GTD, distinct du parent de création
+let identityParent = null; // texte scalaire ; un parent réel de création reste prioritaire
+let typeName = "";
+const typedViews = ["GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "Topic"];
 let typeProps = [];   // lignes de frontmatter issues du template type_*
 let typeBody = "";    // éventuel contenu hors frontmatter du template type_*
 let typePath = child?.typePath ?? "";
@@ -28,10 +30,15 @@ if (chosen) {
   if (fm) {
     const parentBlock = /^parent:[^\r\n]*(?:\r?\n(?:[ \t]+[^\r\n]*|-[ \t]+[^\r\n]*))*/m;
     let properties = fm[1];
+    const parsedProperties = tp.obsidian.parseYaml(properties) ?? {};
+    typeName = parsedProperties.type ?? "";
     if (/^type:\s*["']?GTD-(RaisonDetre|Vision|Domaine|Objectif|Projet|ProjetMonolithe|Etape|Routine)["']?\s*$/m.test(properties)) {
-      const array = value => value == null || value === "" ? [] : Array.isArray(value) ? value : [value];
-      const templateParents = tp.obsidian.parseYaml(properties)?.parent;
-      identityParents = [...new Set([`[[${title}]]`, ...array(templateParents), ...array(parent)])];
+      const templateParent = parsedProperties.parent;
+      if (Array.isArray(templateParent) && templateParent.length > 1) {
+        new Notice("Le modèle contient plusieurs parents : choisir un parent texte avant création.");
+        return;
+      }
+      identityParent = parent ?? (Array.isArray(templateParent) ? templateParent[0] : templateParent) ?? `[[${title}]]`;
       properties = properties.replace(parentBlock, "");
     } else if (parent) properties = properties.replace(parentBlock, "");
     typeProps = properties.split(/\r?\n/).filter(l => l.trim() !== "");
@@ -44,7 +51,7 @@ if (chosen) {
 // --- Frontmatter unique : parent + propriétés du type ---
 const hdFence = "---";
 const props = [];
-if (identityParents) props.push("parent:", ...identityParents.map(value => `  - ${JSON.stringify(value)}`));
+if (identityParent) props.push(`parent: ${JSON.stringify(identityParent)}`);
 else if (parent) props.push(`parent: ${JSON.stringify(parent)}`);
 props.push(...typeProps);
 
@@ -73,6 +80,12 @@ if (bodyOut) {
   }
   bodyOut = lines.join("\n") + "\n\n";
 }
+// Les neuf modèles GTD/Topic portent leur propre socle. Le repli historique
+// reste réservé aux autres types et n'ajoute jamais une seconde liste existante.
+const hasTaskView = /dv\.view\(\s*["']r_templates\/scripts\/related-tasks["']/.test(typeBody);
+const taskFallback = !typedViews.includes(typeName) && !hasTaskView
+  ? '> [!success]+ Tâches liées (js)\n> ```dataviewjs\n> await dv.view("r_templates/scripts/related-tasks");\n> ```\n\n'
+  : "";
 const hasNotes = /^## Notes\s*$/m.test(bodyOut);
 const pageTail = bodyOut + (hasNotes ? "" : "## Notes\n\n") + (cursorPlaced ? "" : cursor);
 
@@ -91,9 +104,4 @@ dv.view("r_templates/scripts/related-projects")
 dv.view("r_templates/scripts/child-pages")
 >```
 */ -%>
-> [!success]+ Tâches liées (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/related-tasks")
->```
-
-<%* tR += pageTail; if (!child) app.workspace.activeLeaf.view.editor.focus(); %>
+<%* tR += taskFallback + pageTail; if (!child) app.workspace.activeLeaf.view.editor.focus(); -%>

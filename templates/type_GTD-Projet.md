@@ -32,7 +32,16 @@ gtd_projet:
 
 ## Étapes
 
-![[GTD.Etapes.base#Étapes du projet]]
+> [!abstract]+ Étapes du projet
+> ![[GTD.Etapes.base#Étapes du projet]]
+
+> [!success]+ Tâches liées (js)
+> ```dataviewjs
+> await dv.view("r_templates/scripts/related-tasks");
+> ```
+
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
 
 ## Notes
 
@@ -47,7 +56,14 @@ gtd_projet:
 
 ## Journal
 
-![[Relations.base]]
+> [!note]- Réunions
+> ![[Relations.base#Réunions]]
+
+> [!note]- Logs
+> ![[Relations.base#Logs]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]
 
 
 ## Décisions

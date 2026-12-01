@@ -25,18 +25,39 @@ gtd_domaine:
 
 ## Routines
 
-![[GTD.Routines.base#Routines du domaine]]
+> [!abstract]+ Routines entretenues
+> ![[GTD.Routines.base#Routines entretenues du domaine]]
 
 ## Objectifs
-![[GTD.Objectifs.base#Objectifs du domaine]]
+> [!abstract]+ Objectifs actifs
+> ![[GTD.Objectifs.base#Objectifs actifs du domaine]]
 
 ## Projets
-![[GTD.Projets.base#Projets du domaine]]
+> [!abstract]+ Projets engagés
+> ![[GTD.Projets.base#Projets engagés du domaine]]
 
-![[Relations.base]]
+## Échéances
+
+> [!info]+ Deadlines du domaine
+> ![[Deadlines.base#Rattachées au domaine]]
+
+## Supports liés
+
+> [!note]- Réunions
+> ![[Relations.base#Réunions]]
+
+> [!note]- Connaissances
+> ![[Relations.base#Knowledge]]
+
+> [!note]- Réflexions
+> ![[Relations.base#Réflexions]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]
 
 ## Topics liés (facultatif)
 
 Collection transversale de Topics ; les domaines y participent aussi sans perdre leur type GTD. Les autres Topics n'ont pas de domaine obligatoire. Le nom de fichier historique `GTD.Topics.base` est conservé.
 
-![[GTD.Topics.base#Topics du domaine]]
+> [!note]- Topics liés
+> ![[GTD.Topics.base#Topics du domaine]]

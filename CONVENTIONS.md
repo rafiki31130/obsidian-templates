@@ -330,18 +330,45 @@ Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour c
 
 
 ### Vues intégrées (Bases)
-
-Comme dans le système de Kepano, les pages affichent les notes connexes par des vues Bases intégrées. Une vue précise s'intègre avec `![[Fichier.base#Nom de la vue]]` ; sans `#`, c'est la première vue. Dans ces vues, `this` désigne la page qui intègre la base.
+Comme dans le système de Kepano, les pages affichent les notes connexes par des vues Bases intégrées. Une vue précise s'intègre avec `![[Fichier.base#Nom de la vue]]` ; sans `#`, c'est la première vue. Dans ces vues, `this` désigne la page qui intègre la base. Les intégrations ci-dessous décrivent les modèles ; les fiches existantes ne sont migrées que sur liste validée.
 
 | Base | Vue | Contenu | Intégrée dans |
 |------|-----|---------|---------------|
-| `Relations.base` | *All* (défaut) | notes qui pointent vers la page par `parent`, `author`, `relations`, `topic`, `person`, `gtd_routine` ou `date`, groupées par type | Topic, hub (dossiers de bases), Person (Liens), journal du jour (`Page-Journal`) |
-| `Relations.base` | *Meetings* | Meetings et EntretienTech liés, par date | Person (Rencontres) |
-| `Relations.base` | *Projects*, *Ops*, *Knowledge* | projets ; incidents, changements, logs ; notes de connaissance | au choix, via le sélecteur de vue de l'intégration |
-| `Deadlines.base` | *Topic* | échéances dont `topic:` contient la page, avec jours restants | Topic (Échéances) |
-| `Splunk.base` | *Application* | fiches Splunk dont `parent:` est la page | SplunkApplication |
+| `Relations.base` | *All* (défaut) | notes pointant vers la page par les propriétés relationnelles, dont `parent`, `topic`, `relations`, `person`, `date` et les liens `gtd_*` ; fiche courante exclue | hub (dossiers de bases), Person (Liens), journal du jour ; accès historique conservé |
+| `Relations.base` | *Meetings* | Meeting et EntretienTech, tri date décroissante | Person (Rencontres), inchangée |
+| `Relations.base` | *Réunions* | Meeting seul, sans EntretienTech, tri date décroissante | Topic, Domaine, Projet, ProjetMonolithe, Étape |
+| `Relations.base` | *Logs* | Log seul, tri date décroissante | Projet, ProjetMonolithe, Étape, Routine |
+| `Relations.base` | *Réflexions* | Pensées | RaisonDetre, Vision, Domaine |
+| `Relations.base` | *Knowledge* | Concepts, Documentation, Procedure, Reference, Memento, Etude, Learning | Topic et Domaine, sous le titre Connaissances |
+| `Relations.base` | *Ops* | Incident, Changement et Log ; vue historique conservée | Topic uniquement ; pas de seconde vue Logs sur Topic |
+| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les huit types GTD, Topic et les types des vues dédiées Réunions, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
+| `Relations.base` | *Projects* | projets historiques Projet et Project | accès conservé via le sélecteur, pas le socle GTD |
+| `Deadlines.base` | *Rattachées à la page* | Deadline dont `parent` OU `topic` contient le lien exact de la page, tri `next_due` | Topic, Objectif, Projet, ProjetMonolithe, Étape, Routine ; rattachement direct seulement |
+| `Deadlines.base` | *Rattachées au domaine* | même sélection OU `gtd_domaine` facultatif de la Deadline, tri `next_due` | Domaine |
+| `Deadlines.base` | *Topic*, *All*, *À venir* | vues historiques conservées ; Topic reste limité à `topic`, À venir applique le préavis | accès existants et sélecteur ; pas le nouveau défaut des Topics |
+| `GTD.Visions.base` | *Visions de la raison d'être* | lien direct `gtd_raison_detre` | RaisonDetre |
+| `GTD.Domaines.base` | *Domaines de la raison d'être*, *Domaines de la vision* | domaines directement liés, sans remontée indirecte | RaisonDetre, Vision |
+| `GTD.Objectifs.base` | *Objectifs de la vision* | objectifs directement liés à la vision, tous états selon le filtre historique | Vision |
+| `GTD.Objectifs.base` | *Objectifs actifs du domaine* | objectif `2.actif`, lien direct `gtd_domaine`, hors archives | Domaine ; Objectifs du domaine reste accessible pour les autres états |
+| `GTD.Projets.base` | *Projets de l'objectif* | projets et monolithes contributifs par `gtd_objectif`, états historiques conservés | Objectif |
+| `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif` ou `4.delegation_agent`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
+| `GTD.Etapes.base` | *Étapes du projet* | étapes rattachées au projet, kanban par statut ; avancement et validation restent distincts | Projet seulement, jamais ProjetMonolithe |
+| `GTD.Etapes.base` | *Successeurs directs* | Étape ou ProjetMonolithe non clos, non archivé, dont `gtd_predecesseurs` cite la page ; hors soi | Étape et ProjetMonolithe ; information de contexte, pas une alerte |
+| `GTD.Routines.base` | *Routines entretenues du domaine* | routine `1.en_essai` ou `2.active`, lien direct `gtd_domaine`, hors archives | Domaine ; Routines du domaine reste accessible pour les pauses et Revue mensuelle reste inchangée |
+| `GTD.Topics.base` | *Topics du domaine* | parent direct OU domaine facultatif, hors soi | Domaine, en référence |
+| `Splunk.base` | *Application* | fiches Splunk dont `parent` est la page | SplunkApplication |
 | `Splunk.base` | *Related* | fiches Splunk liées à la page dans un sens ou dans l'autre | SplunkDashboard, SplunkLookup, SplunkSavedsearch |
-| `Splunk.base` | *All* | toutes les fiches Splunk, par type | — |
+| `Splunk.base` | *All* | toutes les fiches Splunk, par type | accès conservé |
+
+**Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Réunions, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]-`. `+` ouvre la vue de travail/contexte ; `-` replie la référence. Chaque intégration a son titre. Ce choix ne refond pas les sections d'édition ; la mise en page fine et les vues vides relèvent de l'étape « Pages GTD structurées pour leur usage ».
+
+**Une seule liste dynamique de tâches.** Projet, ProjetMonolithe et Étape embarquent `related-tasks` dans `[!success]+ Tâches liées (js)`. Chaque ligne du bloc `dataviewjs`, y compris ses clôtures, est préfixée `> `. Le bloc Tasks brut du modèle Étape est retiré. La routine garde sa tâche récurrente 🔁 à la source et son bloc Réalisation inchangé, sans seconde liste. Les horizons, domaines, objectifs et Topics n'ont pas de liste de tâches par défaut ; une vue directe déjà utilisée reste un choix local à examiner lors de la migration.
+
+`Page-DynHierarchy` n'ajoute pas de deuxième liste aux neuf modèles GTD/Topic. Le repli historique des autres types subsiste seulement si leur corps n'a pas déjà `related-tasks`. `Script_ApplyType` ajoute le corps sur une page neuve ; lorsqu'un même type GTD/Topic a déjà un corps, il le conserve plutôt que d'effectuer une migration implicite ou de recopier ses vues. `parent` reste un texte scalaire ; un parent réel est préservé, une ancienne liste singleton est normalisée, plusieurs parents interrompent l'application sans choix arbitraire.
+
+Les nouvelles vues sont directes, sans `this.<propriété>` ni lecture transitive : seul le chemin du contexte sert à construire son lien exact. Elles ne fusionnent jamais Deadline, `gtd_echeance` et dates Tasks. Les vues historiques conservent leurs filtres antérieurs, qui ne signifient pas toutes « actif » et ne garantissent pas toutes l'exclusion des archives. Les notes existantes, leurs tâches et leurs rattachements ne changent pas avec cette livraison.
+
+Décisions de Christian, 1er décembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1577433839981301973
 
 ### Pages Topic (`Script_CreateTopicPages`)
 

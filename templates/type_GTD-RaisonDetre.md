@@ -18,4 +18,16 @@ gtd_raison_detre:
 
 ## Visions
 
-![[GTD.Visions.base#Visions de la raison d'être]]
+> [!abstract]+ Visions directement liées
+> ![[GTD.Visions.base#Visions de la raison d'être]]
+
+## Domaines
+
+> [!abstract]+ Domaines directement liés
+> ![[GTD.Domaines.base#Domaines de la raison d'être]]
+
+> [!note]- Réflexions
+> ![[Relations.base#Réflexions]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]

@@ -18,7 +18,18 @@ gtd_domaine: []
 
 ## Notes et informations
 
-![[Relations.base]]
+> [!note]- Réunions
+> ![[Relations.base#Réunions]]
+
+> [!note]- Connaissances
+> ![[Relations.base#Knowledge]]
+
+> [!note]- Ops
+> ![[Relations.base#Ops]]
+
+> [!note]- Notes liées
+> ![[Relations.base#Notes liées]]
 
 ## Échéances
-![[Deadlines.base#Topic]]
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
