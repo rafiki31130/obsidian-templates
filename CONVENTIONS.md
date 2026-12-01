@@ -280,7 +280,7 @@ Chaque dossier de données possède une note Markdown du même nom, qui intègre
 La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien contrat ne doit pas recréer les champs de classification supprimés.
 
 
-`Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans champ `gtd_*`. Elle est intégrée d'abord aux workflows. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
+`Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans statut, workflow ni contrôle structurel GTD. Elle peut porter un `gtd_domaine` facultatif pour la relier à un domaine, comme un `Topic`. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
 
 
 ## Frontmatter

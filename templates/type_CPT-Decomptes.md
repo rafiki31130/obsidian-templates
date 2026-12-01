@@ -32,23 +32,20 @@ DB_CTE_DCT_affectation:
 DB_CTE_DCT_note:
 ---
 
-> [!info] Saisie — [[Comptes#How to]] · [[Comptes @ Dispositif]]
-> - `report_cc` : recopier la colonne « → report_cc suivant » de la note précédente (vue *Mois*) ; 0 si tout le dispo a été affecté.
-> - `tricount_solde` : solde à l'équilibre, **+ on me doit / − je dois**. Compté uniquement dans le patrimoine.
-> - `lst_percus` / `lst_imprevus` : une entrée par ligne, « montant libellé » (`173.5 Urssaf`). La base additionne le premier nombre de chaque entrée.
-> - `lst_a_verifier` : liste de travail pour ce que tu n'as pas encore identifié (`-59.99 PayPal BPOC 25/08`). Montant **signé comme sur le relevé** (− débit, + crédit). Une fois identifié : déplacer vers `lst_imprevus` (montant positif) ou `lst_percus`, ou supprimer si c'est une charge du catalogue. À clore vide.
-> - Règlement Tricount reçu ou versé ce mois-ci : une ligne dans `lst_percus` (`+120 Tricount` / `-80 Tricount`).
-> - `raz_variables` : `true` si Bunq et Perso sont écrêtés à leur budget (`bdg_bunq`, `bdg_perso`) avant l'équilibrage, le surplus étant viré sur BPOC (ou le déficit comblé depuis BPOC) ; `false` si tu ne fais pas l'écrêtage, notamment quand le relevé précède l'arrivée des provisions.
-> - `affectation` : montant viré de BPOC vers l'épargne (+) ou pris sur l'épargne (−). Affecter tout le « Résultat du mois » laisse un report nul.
+> [!info] À remplir dans l'ordre — détail pas à pas : [[Comptes#How to]]
+> 1. **Relevé** : soldes `DB_CTE_SLD_*` ; `tricount_solde` (+ Julie te doit, − tu lui dois) ; ce qui n'est pas encore passé (`av_budget`, `av_cartes`, `av_virements`) ; `report_cc` (0 en temps normal).
+> 2. **Pointage** : `lst_percus` et `lst_imprevus` en « montant libellé » (`83.34 Carburant`) ; ce qui reste à identifier dans `lst_a_verifier`, signé comme sur le relevé (`-59.99 PayPal 25/08`).
+> 3. **Contrôle** : vue *Mois*, `Non expliqué` proche de 0 et `lst_a_verifier` vide.
+> 4. **Équilibrage** : écrête Bunq et Perso à `bdg_bunq` / `bdg_perso` et coche `raz_variables` ; vire le *Résultat du mois* vers l'épargne et note-le dans `affectation`.
 
-> [!abstract]- Références pré-remplies (valeurs au 2026-11-21 — à corriger ici et dans le template si le budget change)
+> [!abstract]- Valeurs pré-remplies (au 2026-11-21) — à mettre à jour ici si le budget change
 > | Propriété | Valeur | Source |
 > | --- | --: | --- |
-> | `av_budget` | 1 355 | Poste *Charges Mensuelles* = total « Ma part » de la vue *Mensuelles* |
-> | `av_virements` | 0 | Provisions déjà parties au relevé de fin de mois ; total des provisions si elles ne sont pas encore passées : 2 110,14 |
-> | `reserve` | 1 000 | Matelas du CC |
-> | `bdg_bunq` | 800 | Poste *Frais mensuels communs* (budget gardé sur Bunq à l'écrêtage) |
-> | `bdg_perso` | 450 | Poste *Dépenses (Perso)* (budget gardé sur Perso à l'écrêtage) |
+> | `av_budget` | 1 355 | Poste *Charges mensuelles* (total « Ma part » de la vue *Mensuelles*) |
+> | `av_virements` | 0 | Provisions déjà parties au relevé (sinon : 2 110,14) |
+> | `bdg_bunq` | 800 | Poste *Frais mensuels communs* |
+> | `bdg_perso` | 450 | Poste *Dépenses (Perso)* |
+> | `reserve` | 1 000 | Matelas du compte courant |
 >
 > | Budget | Montant |
 > | --- | --: |
