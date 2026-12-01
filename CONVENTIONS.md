@@ -283,7 +283,6 @@ La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien 
 `Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans statut, workflow ni contrôle structurel GTD. Elle peut porter un `gtd_domaine` facultatif pour la relier à un domaine, comme un `Topic`. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
 
 
-
 ## Frontmatter
 
 **Principe** : tout type de page est créé à partir d'un template (via le bouton de sélection de type disponible dans toute page classique, ou directement via Templater). Les templates sont la source de vérité pour le frontmatter — ne pas créer de frontmatter manuellement.
