@@ -4,7 +4,7 @@ filters:
     - '!file.inFolder("r_templates")'
     - '!file.inFolder(".trash")'
     - type == "CPT-Decomptes"
-    - file.path.startsWith("bases/Comptes.Decomptes/")
+    - file.inFolder("bases/Comptes.Decomptes")
 formulas:
   percus: if(DB_CTE_DCT_lst_percus.isEmpty(), 0, DB_CTE_DCT_lst_percus.map(number(value.toString().trim().replace(",", ".").split(" ").slice(0, 1).join(""))).reduce(acc + value, 0)).round(2)
   imprevus: if(DB_CTE_DCT_lst_imprevus.isEmpty(), 0, DB_CTE_DCT_lst_imprevus.map(number(value.toString().trim().replace(",", ".").split(" ").slice(0, 1).join(""))).reduce(acc + value, 0)).round(2)
