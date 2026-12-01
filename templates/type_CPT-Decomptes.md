@@ -1,7 +1,5 @@
 ---
 type: CPT-Decomptes
-tags:
-  - confidentiel
 topic: []
 DB_CTE_SLD_bpoc_cc:
 DB_CTE_SLD_bpoc_cj:
