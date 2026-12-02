@@ -5,7 +5,7 @@ filters:
     - '!file.inFolder(".trash")'
     - (type == "GTD-Etape" || type == "GTD-ProjetMonolithe")
 formulas:
-  projet_actif: if(type == "GTD-ProjetMonolithe", (gtd_statut_projet == "2.actif" || gtd_statut_projet == "4.delegation_agent"), list(gtd_projet).filter(file(value) && file(value).properties.type == "GTD-Projet" && (file(value).properties.gtd_statut_projet == "2.actif" || file(value).properties.gtd_statut_projet == "4.delegation_agent") && !file(value).inFolder("pages/4. Archives") && !file(value).hasTag("archived")).length > 0)
+  projet_actif: if(type == "GTD-ProjetMonolithe", (gtd_statut_projet == "2.actif" || gtd_statut_projet == "5.delegation_agent"), list(gtd_projet).filter(file(value) && file(value).properties.type == "GTD-Projet" && (file(value).properties.gtd_statut_projet == "2.actif" || file(value).properties.gtd_statut_projet == "5.delegation_agent") && !file(value).inFolder("pages/4. Archives") && !file(value).hasTag("archived")).length > 0)
   nombre_predecesseurs_bloquants: list(gtd_predecesseurs).filter(value && (!file(value) || (file(value).properties.type != "GTD-Etape" && file(value).properties.type != "GTD-ProjetMonolithe") || file(value).properties.gtd_statut_etape != "8.terminee")).length
 properties:
   file.name:

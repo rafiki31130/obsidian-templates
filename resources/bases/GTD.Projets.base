@@ -34,7 +34,8 @@ views:
       - 1.en_attente
       - 2.actif
       - 3.en_pause
-      - 4.delegation_agent
+      - 4.bloque
+      - 5.delegation_agent
       - 8.termine
       - 9.abandonne
       - 
@@ -157,7 +158,7 @@ views:
         - '!file.hasTag("archived")'
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
-        - gtd_statut_projet == "2.actif" || gtd_statut_projet == "4.delegation_agent"
+        - gtd_statut_projet == "2.actif" || gtd_statut_projet == "5.delegation_agent"
         - list(gtd_domaine).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
     order:
       - file.name

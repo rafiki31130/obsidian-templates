@@ -351,7 +351,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `GTD.Objectifs.base` | *Objectifs de la vision* | objectifs directement liés à la vision, tous états selon le filtre historique | Vision |
 | `GTD.Objectifs.base` | *Objectifs actifs du domaine* | objectif `2.actif`, lien direct `gtd_domaine`, hors archives | Domaine ; Objectifs du domaine reste accessible pour les autres états |
 | `GTD.Projets.base` | *Projets de l'objectif* | projets et monolithes contributifs par `gtd_objectif`, états historiques conservés | Objectif |
-| `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif` ou `4.delegation_agent`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
+| `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif` ou `5.delegation_agent`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
 | `GTD.Etapes.base` | *Étapes du projet* | étapes rattachées au projet, kanban par statut ; avancement et validation restent distincts | Projet seulement, jamais ProjetMonolithe |
 | `GTD.Etapes.base` | *Successeurs directs* | Étape ou ProjetMonolithe non clos, non archivé, dont `gtd_predecesseurs` cite la page ; hors soi | Étape et ProjetMonolithe ; information de contexte, pas une alerte |
 | `GTD.Routines.base` | *Routines entretenues du domaine* | routine `1.en_essai` ou `2.active`, lien direct `gtd_domaine`, hors archives | Domaine ; Routines du domaine reste accessible pour les pauses et Revue mensuelle reste inchangée |
@@ -373,6 +373,7 @@ Décisions de Christian, 1er décembre 2026 : https://discord.com/channels/15700
 Précision ultérieure de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1577441762589286442. Meetings est réutilisée telle quelle, EntretienTech inclus, sur Person et sur Topic, Domaine, Projet, ProjetMonolithe et Étape. Aucune vue Réunions séparée n'est conservée. Notes liées exclut aussi EntretienTech, déjà couvert par Meetings.
 
 **Ordre des vues Domaine et Topic.** Le callout Deadlines est la première vue de la page, après le rappel et le contenu manuel initial nécessaire, avant toute autre vue. Le bloc est déplacé à l'identique, sans réordonner les sections manuelles. Décision de Christian du 2 décembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1577640987889504288.
+
 
 ### Pages Topic (`Script_CreateTopicPages`)
 
@@ -547,7 +548,7 @@ Le numéro 0 sert au cadrage agent en GTD ; les états ouverts peuvent utiliser 
 
 Les définitions et noms des fiches de valeurs suivent le même format, au niveau de leur schéma partagé. Aucun catalogue de valeurs privées n’est créé.
 
-Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Les statuts de projet restent inchangés.
+Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Pour `gtd_statut_projet`, les valeurs sont `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `5.delegation_agent`, `8.termine` et `9.abandonne`. Le [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|catalogue projet]] fait foi ; ne pas confondre `4.bloque` (projet) avec `4.bloquee` (étape).
 
 
 ## Cadrage et délégation aux agents

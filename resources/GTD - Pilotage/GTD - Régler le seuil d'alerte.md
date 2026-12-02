@@ -7,10 +7,10 @@ Comment changer le seuil d'alerte de la charge GTD.
 
 Un seul nombre, affiché dans [[GTD - Pilotage]], [[GTD - Portefeuille]], [[GTD - Sprint]] et [[GTD - OnePager]] :
 
-- projets et monolithes engagés (`gtd_statut_projet` en `2.actif` ou `4.delegation_agent`) ;
+- projets et monolithes engagés (`gtd_statut_projet` en `2.actif` ou `5.delegation_agent`) ;
 - plus les étapes en charge (`gtd_statut_etape` en `3.en_cours`, `5.delegation_agent`, `6.delegue` ou `7.validation`).
 
-Un monolithe compte une seule fois, comme projet. Les routines, les états de cadrage `0` et les objets archivés ne comptent pas. Au-delà du seuil, la ligne de charge est précédée de ⚠️ ; aucun statut n'est changé.
+Un monolithe compte une seule fois, comme projet. Les projets en `4.bloque` restent ouverts, mais ne sont pas engagés et ne comptent pas dans la charge projet. Les routines, les états de cadrage `0` et les objets archivés ne comptent pas. Au-delà du seuil, la ligne de charge est précédée de ⚠️ ; aucun statut n'est changé.
 
 ## Changer le seuil
 

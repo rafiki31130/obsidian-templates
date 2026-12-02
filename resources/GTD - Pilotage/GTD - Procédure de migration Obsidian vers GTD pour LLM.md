@@ -116,7 +116,7 @@ parent: "[[Nom exact du parent]]"
 | `gtd_statut_objectif` | `1.propose`, `2.actif`, `3.en_pause`, `8.atteint`, `9.abandonne` |
 | `gtd_statut_routine` | `1.en_essai`, `2.active`, `3.en_pause`, `9.abandonnee` |
 
-**Un écart documentaire a été constaté dans l'index projet.** À cette lecture, son lien vers la fiche `5.delegation_agent` affichait encore l'alias `4.delegation_agent` et sa liste omettait `4.bloque`. Les fiches de valeurs portent bien les valeurs reproduites ci-dessus. L'index n'a pas été modifié. Confirmer l'accord des consommateurs avant toute conversion concernée ; ne pas propager l'ancien alias. Les anciens statuts d'étape `1.a_preparer` et `2.prete` ne figurent pas dans le catalogue effectif.
+**Distinguer délégation projet et blocage.** `5.delegation_agent` sur `gtd_statut_projet` désigne un projet engagé, actif, présent dans le contexte du Sprint et compté dans la charge projet. `4.bloque` reste un statut projet ouvert et connu, affiché au Portefeuille, sans engagement ni charge projet. Le volet étape conserve `4.bloquee` et `5.delegation_agent`, sans renumérotation. Comparer les consommateurs au catalogue avant toute conversion et ne pas propager un ancien alias de statut. Les anciens statuts d’étape `1.a_preparer` et `2.prete` ne figurent pas dans le catalogue effectif.
 
 | Ancien `statut` | Proposition pour projet | Proposition pour étape ou volet étape d'un monolithe |
 |---|---|---|
@@ -131,6 +131,7 @@ parent: "[[Nom exact du parent]]"
 | `8. Terminé` ou `9. Abandonné` | Conserver l'historique par défaut | Pas de conversion ni de réouverture implicite |
 
 **Les deux statuts d'un monolithe sont indépendants.** Ne pas copier un statut projet dans `gtd_statut_etape` ni créer un statut manquant par symétrie. `6.delegue` qualifie une délégation humaine d'étape ; `5.delegation_agent` une délégation agent. Un statut ou un tag de délégation ne donne aucune autorisation d'agir.
+
 
 ## 6. Préserver Tasks comme source unique
 
