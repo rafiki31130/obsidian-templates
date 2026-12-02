@@ -315,7 +315,10 @@ parent: "[[Nom exact du parent]]"
 
 **La simulation locale a réussi 20 contrôles, sans erreur ni écriture de données du vault.** Le jeu comporte cinq notes et six tâches sources. La seule conversion simulée est N1 ; la reprise n'ajoute aucune mutation. Le test couvre la porte de validation, les statuts, le parent réel scalaire, le corps UTF-8, les objets hors décision, l'archive, le parent multiple bloqué, la routine en pause, les symboles ouverts/exclus/non qualifiés, les contextes directs, l'unicité des sources, les dates et la récurrence, l'identité, l'ascendant structurel, la reprise et le conflit concurrent.
 
-**Ce résultat vérifie le parcours simulé, pas une migration réelle.** Le contrôle documentaire est également prévu sur le jeu extrait du fichier MCP relu afin de détecter un écart de publication. Les écritures réelles de données, l'application complète des modèles, l'exécution native Bases, le rendu Obsidian, les gestes Tasks et la synchronisation ne sont pas exercés par cet exemple. Leurs validations restent distinctes et ouvertes.
+**Le jeu extrait de la relecture MCP a également passé les 20 contrôles.** Il est identique au jeu testé avant publication. Les valeurs de statut utilisées par le contrôle ont été comparées aux 27 fiches de valeurs effectives ; les huit modèles GTD ont été relus. La vérification documentaire couvre aussi les rubriques requises, la fermeture des blocs de code, le confinement des exemples de tâches et l'absence de données personnelles ou de chemins de poste dans ce document.
+
+**Ce résultat vérifie le parcours simulé et la relecture documentaire, pas une migration réelle.** Les écritures réelles de données, l'application complète des modèles, l'exécution native Bases, le rendu Obsidian, les gestes Tasks et la synchronisation ne sont pas exercés par cet exemple. Leurs validations restent distinctes et ouvertes.
+
 
 ## Sources techniques de cette édition
 
