@@ -16,6 +16,8 @@ gtd_domaine: []
 ## Intérêt du sujet
 
 
+> [!info]+ Deadlines rattachées
+> ![[Deadlines.base#Rattachées à la page]]
 ## Notes et informations
 
 > [!note]+ Réunions et entretiens
@@ -31,5 +33,3 @@ gtd_domaine: []
 > ![[Relations.base#Notes liées]]
 
 ## Échéances
-> [!info]+ Deadlines rattachées
-> ![[Deadlines.base#Rattachées à la page]]

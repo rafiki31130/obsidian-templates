@@ -23,6 +23,9 @@ gtd_domaine:
 ## Ce que j'entretiens
 
 
+> [!info]+ Deadlines du domaine
+> ![[Deadlines.base#Rattachées au domaine]]
+
 ## Routines
 
 > [!abstract]+ Routines entretenues
@@ -37,9 +40,6 @@ gtd_domaine:
 > ![[GTD.Projets.base#Projets engagés du domaine]]
 
 ## Échéances
-
-> [!info]+ Deadlines du domaine
-> ![[Deadlines.base#Rattachées au domaine]]
 
 ## Supports liés
 

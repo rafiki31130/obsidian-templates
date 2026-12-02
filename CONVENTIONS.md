@@ -372,6 +372,8 @@ Décisions de Christian, 1er décembre 2026 : https://discord.com/channels/15700
 
 Précision ultérieure de Christian : https://discord.com/channels/1570093649499525302/1575236812933169245/1577441762589286442. Meetings est réutilisée telle quelle, EntretienTech inclus, sur Person et sur Topic, Domaine, Projet, ProjetMonolithe et Étape. Aucune vue Réunions séparée n'est conservée. Notes liées exclut aussi EntretienTech, déjà couvert par Meetings.
 
+**Ordre des vues Domaine et Topic.** Le callout Deadlines est la première vue de la page, après le rappel et le contenu manuel initial nécessaire, avant toute autre vue. Le bloc est déplacé à l'identique, sans réordonner les sections manuelles. Décision de Christian du 2 décembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1577640987889504288.
+
 ### Pages Topic (`Script_CreateTopicPages`)
 
 Le script Templater `Script_CreateTopicPages` relève toutes les valeurs de la propriété `topic:` du vault, puis :
