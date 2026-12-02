@@ -553,9 +553,9 @@ Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarr
 
 ## Cadrage et délégation aux agents
 
-Projets : ajout de `0.cadrage_agent` et `4.delegation_agent`. Étapes : ajout de `0.cadrage_agent` et `5.delegation_agent`. Les valeurs sont définies une seule fois dans les propriétés du schéma GTD.
+Projets : ajout de `0.cadrage_agent` et `5.delegation_agent`. Étapes : ajout de `0.cadrage_agent` et `5.delegation_agent`. Les valeurs sont définies une seule fois dans les propriétés du schéma GTD.
 
-Les projets `2.actif` et `4.delegation_agent` comptent dans la charge et dans les liens parents actifs du Sprint. Les étapes `3.en_cours`, `5.delegation_agent`, `6.delegue` et `7.validation` comptent dans la charge. Un seul parent engagé suffit pour une étape partagée. Les états de cadrage 0 ne comptent pas dans la charge. Aucun statut de fiche existante n’est changé automatiquement.
+Les projets `2.actif` et `5.delegation_agent` comptent dans la charge et dans les liens parents actifs du Sprint. Le projet `4.bloque` reste ouvert et apparaît au Portefeuille ; il ne compte ni comme projet actif/engagé ni dans la charge projet et ne rend pas ses étapes éligibles au Sprint à lui seul. Aucun contrôle nouveau n’est attaché à ce statut. Les étapes `3.en_cours`, `5.delegation_agent`, `6.delegue` et `7.validation` comptent dans la charge. Un seul parent engagé suffit pour une étape partagée. Les états de cadrage 0 ne comptent pas dans la charge. Aucun statut de fiche existante n’est changé automatiquement.
 
 Le dossier de pilotage est `r_templates/resources/GTD - Pilotage/`. Une seule ligne de liens dynamiques rappelle les projets engagés au-dessus du kanban Sprint et les objectifs actifs au-dessus du kanban Portefeuille. Ces rappels excluent les objets archivés et ne recopient aucune valeur utilisateur dans des fiches de propriétés.
 

@@ -184,3 +184,45 @@ test("le statut projet En attente conserve sa portée", () => {
   assert.deepEqual(ids(pages, "Projet"), []);
   assert.deepEqual(ids(pages, "Prise en charge"), ["etape_prete_avant_predecesseurs"]);
 });
+
+test("l'ancienne délégation projet 4.delegation_agent est un statut inconnu", () => {
+  for (const type of ["GTD-Projet", "GTD-ProjetMonolithe"]) {
+    const p = page("Ancienne délégation", {
+      type, gtd_statut_projet: "4.delegation_agent", gtd_statut_etape: "5.delegation_agent",
+    });
+    const invalid = buildGtdReview([p], resolve).issues.filter(i => i.id === "statut_invalide");
+    assert.deepEqual(invalid.map(i => i.detail), ["gtd_statut_projet : 4.delegation_agent"], type);
+  }
+});
+
+test("la délégation projet 5.delegation_agent engage le projet, le Sprint et la charge", () => {
+  for (const type of ["GTD-Projet", "GTD-ProjetMonolithe"]) {
+    const p = page("Délégué", {
+      type, gtd_statut_projet: "5.delegation_agent", gtd_statut_etape: "5.delegation_agent",
+    });
+    const e = page("Étape partagée", {
+      type: "GTD-Etape", gtd_projet: ["[[Délégué]]"], gtd_statut_etape: "5.delegation_agent",
+    });
+    const pages = type === "GTD-Projet" ? [p, e] : [p];
+    const review = buildGtdReview(pages, resolve);
+    assert.deepEqual(review.activeProjects, [p], type);
+    assert.deepEqual(review.sprint, [type === "GTD-Projet" ? e : p], type);
+    assert.equal(review.charge, type === "GTD-Projet" ? 2 : 1, type);
+    assert.equal(review.issues.some(i => i.id === "statut_invalide" || i.id === "etape_sans_parent_actif"), false, type);
+  }
+});
+
+test("4.bloque est connu et ouvert, sans engagement projet ni charge ni Sprint", () => {
+  for (const type of ["GTD-Projet", "GTD-ProjetMonolithe"]) {
+    const p = page("Bloqué", {
+      type, gtd_statut_projet: "4.bloque", gtd_statut_etape: "4.bloquee", gtd_echeance: "2026-11-28",
+    });
+    const review = buildGtdReview([p], resolve, today());
+    assert.equal(review.issues.some(i => i.id === "statut_invalide"), false, type);
+    assert.deepEqual(review.activeProjects, [], type);
+    assert.deepEqual(review.sprint, [], type);
+    assert.equal(review.charge, 0, type);
+    assert.equal(review.issues.some(i => i.id === "echeance_depassee"), true, type);
+    if (type === "GTD-Projet") assert.equal(review.issues.some(i => i.id === "projet_sans_etape"), true);
+  }
+});
