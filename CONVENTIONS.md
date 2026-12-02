@@ -392,6 +392,13 @@ Cette section documente les comportements et contraintes spécifiques à l'utili
 
 Toute note créée ou modifiée via MCP **doit respecter les conventions de ce fichier** : frontmatter correct, nouvelles tâches au journal par défaut ou insertion locale explicite, liens utiles sans projet imposé, dates en fin de ligne (avant un éventuel identifiant de bloc).
 
+
+### Lecture GTD par les vues Bases
+
+Pour lire les projets, étapes et échéances GTD via MCP, utiliser les vues existantes avec `base_query_view`, sans recopier leurs filtres : `GTD.Projets.base#Portefeuille`, `GTD.Etapes.base#Sprint`, `GTD.Etapes.base#Étapes du projet - tableau` (avec `context_path` de la fiche), et `Deadlines.base#À venir` pour les notes Deadline, distinctes des dates Tasks et de `gtd_echeance`. Résoudre les chemins et noms exacts avec `bases_list` et `base_describe`. Suivre la pagination ; un refus ou un résultat incomplet ne prouve pas une absence de données. Le contrat métier de `get_project_tasks` est en cours d’adaptation ; ne pas supposer que la version déployée agrège déjà les étapes.
+
+Discussion Discord : https://discord.com/channels/1570093649499525302/1575236812933169245/1577743949483872496
+
 ### Sync LiveSync après écriture
 
 Le plugin LiveSync ne détecte pas automatiquement les fichiers créés via l'API REST (inotify non déclenché depuis l'extérieur du container Docker). Après toute écriture MCP, déclencher la sync manuellement :
