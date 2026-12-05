@@ -31,16 +31,16 @@ Les raisons d'être, les visions et les domaines sont affichés tant qu'ils ne s
 > [!abstract]- Raisons d'être
 > ![[GTD.RaisonsDetre.base#Pilotage actif]]
 
-> [!abstract]+ Visions
+> [!abstract]- Visions
 > ![[GTD.Visions.base#Pilotage actif]]
 
-> [!target]+ Objectifs
+> [!todo]+ Objectifs
 > ![[GTD.Objectifs.base#Pilotage actif]]
 
-> [!folder]+ Domaines
+> [!todo]+ Domaines
 > ![[GTD.Domaines.base#Pilotage actif]]
 
-> [!todo]+ Projets
+> [!success]+ Projets
 > ![[GTD.Projets.base#Pilotage actif]]
 
 

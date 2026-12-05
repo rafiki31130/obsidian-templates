@@ -174,7 +174,6 @@ views:
     sort:
       - property: file.name
         direction: ASC
-
   - type: table
     name: Pilotage actif
     filters:
@@ -184,6 +183,9 @@ views:
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
         - gtd_statut_projet == "2.actif" || gtd_statut_projet == "5.delegation_agent"
+    groupBy:
+      property: gtd_objectif
+      direction: ASC
     order:
       - file.name
       - type
