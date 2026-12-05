@@ -96,7 +96,6 @@ views:
     sort:
       - property: file.name
         direction: ASC
-
   - type: table
     name: Pilotage actif
     filters:
@@ -115,3 +114,7 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 414
+      note.gtd_statut_objectif: 100
+      note.gtd_vision: 584

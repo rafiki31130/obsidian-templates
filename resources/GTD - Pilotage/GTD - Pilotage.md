@@ -28,7 +28,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 
 Les raisons d'être, les visions et les domaines sont affichés tant qu'ils ne sont pas archivés. Les objectifs sont au statut `2.actif` ; les projets, monolithes inclus, sont au statut `2.actif` ou `5.delegation_agent`. Les archives et les miroirs documentaires sont exclus.
 
-> [!abstract]+ Raisons d'être
+> [!abstract]- Raisons d'être
 > ![[GTD.RaisonsDetre.base#Pilotage actif]]
 
 > [!abstract]+ Visions
