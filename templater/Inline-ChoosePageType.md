@@ -1,5 +1,5 @@
 <%*
-// Helper de Page-DynHierarchy et Bloc-CreateChildPage : renvoie le chemin du type choisi.
+// Helper de Page-DynHierarchy et Script-CreateChildPage : renvoie le chemin du type choisi.
 // Dossier du plugin « Modèles » ("" = non configuré → tout le vault).
 const tplRoot = String(
   app.internalPlugins?.getPluginById?.("templates")?.instance?.options?.folder

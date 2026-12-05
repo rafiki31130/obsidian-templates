@@ -1,31 +1,26 @@
 
 ## Utilisation
 
-1. Dans une note en mode édition, sélectionne le texte à transformer.
-2. Lance la commande Templater d’insertion `Script_SelectionVersGTD` depuis la palette. Si elle n’apparaît pas encore, recharge Templater ou Obsidian. Le modèle est aussi accessible par `Templater: Open insert template modal`.
-3. Vérifie le titre proposé, puis valide. Le texte devient un lien ; la nouvelle fiche contient le texte sélectionné et un lien vers son origine.
+Depuis la note parente en mode édition, lancer la commande d’insertion Templater `Script-CreateChildPage` (ou la choisir dans `Templater: Open insert template modal`). Ne pas utiliser « Create new note from template ».
 
-Tu restes sur la page source. Clique sur le lien pour ouvrir la fiche. Pour un raccourci clavier, associe la commande d’insertion à une touche dans les réglages Obsidian. Ne lance pas cette commande par « Create new note from template ».
+1. Avec une sélection unique, le texte entier nettoyé donne le nom de la page, sans nouvelle invite de titre. Sans sélection, saisir le titre comme dans le parcours habituel.
+2. Choisir le type. Échap au titre annule ; Échap au type crée une note enfant sans type, comme avant.
+3. L’enfant est créé avec `Page-DynHierarchy` et `parent: "[[Nom de la note parente.md]]"`. Après la fin de l’insertion Templater, la sélection devient un lien si la source est restée inchangée, puis l’enfant s’ouvre en édition avec repositionnement du curseur.
 
-## Détection du contexte
+## Noms et sécurité de la source
 
-- Depuis un projet GTD ouvert : création d’une étape rattachée au projet.
-- Depuis une étape déjà rattachée, ou une page située dans un dossier projet : création d’une autre étape du même projet. Si plusieurs projets sont proposés, choisis ceux à conserver.
-- Depuis un domaine ou un objectif : création d’un projet avec ce rattachement.
-- Dans les autres cas, notamment un projet monolithe : choix Projet ou Étape. Pour une étape, sélectionne ensuite un projet GTD ouvert.
+Les sauts de ligne et les caractères interdits de nom de note deviennent des espaces, les espaces sont réduits et les points finaux retirés. Ainsi, sélectionner deux lignes `Alpha` puis `Bêta / ? #` donne `Alpha Bêta`. Un nom sélectionné déjà présent, même avec une autre casse, est refusé sans écrasement ; modifier la sélection et relancer. Un nom vide après nettoyage, un nom réservé, des marqueurs Templater ou plusieurs sélections n’aboutissent pas à une création.
 
-Les projets terminés, abandonnés ou archivés ne sont pas proposés comme parents. Un monolithe ne reçoit pas d’étapes. Un projet créé hors domaine ou objectif reste à rattacher ; les contrôles existants le signalent.
+Annulation, erreur et modification concurrente ne doivent pas effacer le texte source. La sélection est restaurée sur échec si la source est inchangée. Si une note est créée mais que l’ouverture échoue, elle reste disponible et la notification le précise.
 
-## Modèles et rangement
+## Modèles et rattachements
 
-Les modèles `type_GTD-Projet` et `type_GTD-Etape` sont exécutés directement. Leurs statuts initiaux et leurs champs restent ceux des modèles ; aucun prédécesseur n’est inventé.
+Le type n’est plus déduit du contexte GTD : choisir le modèle pertinent, puis compléter les champs métier requis, notamment `gtd_projet` pour une étape. Le `parent` source ne remplace pas ces liens. Les valeurs et vues viennent du modèle choisi ; aucun prédécesseur n’est inventé.
 
-Un projet est créé dans `pages/1. Projets/<titre>/<titre>.md`. Une étape rejoint le dossier de son projet lorsque celui-ci possède une note de dossier du même nom ; sinon elle va dans `bases/GTD.Etapes/`.
+Le lanceur ne crée pas de dossier projet et ne transfère pas la sélection dans le corps de la note. Le dossier de création reste celui configuré pour `tp.file.create_new`. Log et Meeting reçoivent leur préfixe horodaté si nécessaire. Pour conserver une case, des tags ou des dates Tasks, sélectionner seulement le libellé, pas toute la ligne.
 
-Pour une tâche sur une seule ligne, la case, les étiquettes initiales et les dates Tasks restent sur la ligne source. Un bloc multiligne est conservé dans la nouvelle fiche et remplacé à son emplacement par un lien court.
+## Configuration et vérification
 
-## Annulation et erreurs
+[[Configuration Obsidian pour reprise de r_templates]] détaille les plugins, réglages, commandes à enregistrer, raccourcis et contrôles natifs. `Ctrl+U` peut être réaffecté à cette seule commande d’insertion. Retirer des réglages Templater les entrées des deux anciens lanceurs, puis recharger le plugin si nécessaire. Les réglages de l’application ne sont pas modifiés par cette documentation.
 
-Annuler conserve le texte et rétablit la sélection. Un titre déjà utilisé est refusé, sans écraser la note existante. Si la source change pendant l’opération, elle n’est pas remplacée. Une fiche créée avant un échec de finalisation reste disponible pour récupération ; la notification le précise.
-
-Les tests automatisés couvrent les contextes, les modèles réels, les annulations, les tâches et les modifications concurrentes. Le premier essai dans l’interface Obsidian reste à faire.
+Les 22 tests Node de `r_templates/tests/child-page.test.cjs` passent sur le lanceur avec des doubles de `tp` et de l’éditeur. Ils vérifient la logique, pas le moteur Templater réel, le rendu des modèles, l’interface ni la synchronisation entre appareils ; la recette native reste à faire.

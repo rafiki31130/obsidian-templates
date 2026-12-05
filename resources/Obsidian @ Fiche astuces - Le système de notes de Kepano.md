@@ -97,7 +97,6 @@ L’essentiel est la **relecture active** : retrouver des motifs dans ses pensé
 
 
 ## À reprendre sans bouleverser mon coffre
-
 Ces pistes sont une adaptation à l’existant, pas une modification déjà appliquée :
 
 - **Liens internes :** enrichir les notes au moment d’écrire, même si certaines cibles n’existent pas encore.
@@ -106,7 +105,7 @@ Ces pistes sont une adaptation à l’existant, pas une modification déjà appl
 - **Relecture :** commencer par une courte revue des captures récentes avant d’ajouter de l’outillage.
 - **Journal et tâches :** conserver `journals/`, les entrées de journal et le suivi des tâches actuels. La page quotidienne vide et la simple checklist hebdomadaire de Kepano sont ses choix, pas des prérequis.
 
-Raccourcis déjà consignés dans [[Obsidian tweaks et hotkeys obsidian]] : `Ctrl + O` pour le sélecteur rapide et `Alt + D` pour insérer un modèle. Conserver les attributions existantes plutôt que reprendre celles de Karlos à l’aveugle. **Aucun raccourci ni réglage n’a été modifié.**
+Raccourcis proposés dans [[Configuration Obsidian pour reprise de r_templates]] : `Ctrl + O` pour le sélecteur rapide et `Alt + D` pour insérer un modèle. Vérifier les attributions et conflits dans l’interface plutôt que reprendre celles de Karlos à l’aveugle. **Aucun raccourci ni réglage n’a été modifié.**
 
 > [!tip] Mémo en une phrase
 > **Capturer vite, lier largement, structurer juste assez, puis relire régulièrement.**

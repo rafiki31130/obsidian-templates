@@ -70,14 +70,16 @@ parent: "[[Nom du parent]]"
 La base `🛠️Projets.base` affiche tous les projets groupés par statut. La vue `pages/` du vault et les scripts `child-pages.js` / `related-projects.js` exploitent cette hiérarchie.
 
 ### Créer une page enfant sans `Parent @` dans son titre
+Depuis la note parente en mode édition, lancer **Templater: Open insert template modal**, puis choisir `Script-CreateChildPage`. On peut associer un raccourci à sa commande d’insertion dans les réglages Templater. Ne pas utiliser « Créer une note à partir d’un modèle » : le lanceur s’exécute dans la source et crée lui-même l’enfant.
 
-Depuis la note parente, en mode édition, lancer **Templater: Open insert template modal**, puis choisir `Bloc-CreateChildPage`. On peut aussi associer un raccourci à la commande d’insertion de ce modèle dans les réglages Templater. Ne pas utiliser la commande de création de note à partir du modèle : le lanceur s’exécute dans la note parente et crée lui-même la note enfant.
+1. **Sans sélection**, saisir le titre ; Échap ou un titre vide annule. Le texte de la ligne du curseur n’est pas repris et aucune insertion n’est ajoutée à la source.
+2. **Avec une sélection unique**, le texte entier donne le titre, sans invite de titre : caractères interdits de nom de note et contrôles remplacés par des espaces, espaces et sauts de ligne réduits, points finaux retirés. Une sélection ne donnant plus de titre, un nom réservé, des marqueurs Templater ou plusieurs sélections sont refusés sans perte. Un nom sélectionné déjà présent, même avec une autre casse, n’est pas recréé.
+3. Choisir le type par `Inline-ChoosePageType`. Échap crée une note enfant sans type, comme avant. La disposition est celle de `Page-DynHierarchy`, avec un unique `parent` texte au format `[[Nom de la note parente.md]]`, sans chemin. Log et Meeting reçoivent le préfixe `YYYY-MM-DD HHhmm - ` s’il manque.
+4. La note est créée sous son nom final, sans ouverture anticipée. Après la fin de l’insertion Templater, une sélection est remplacée par le lien généré par Obsidian, seulement si la source est restée inchangée. L’enfant s’ouvre ensuite en édition, avec repositionnement du curseur Templater. Annulation, erreur ou changement de source conservent le texte.
 
-1. Saisir le titre de la note enfant. Échap ou un titre vide annule la création.
-2. Choisir le type. Échap crée la note enfant sans type, comme dans le sélecteur habituel.
-3. La note s’ouvre avec la disposition de `Page-DynHierarchy` et un `parent:` au format `[[Nom de la note parente.md]]`, sans chemin de dossier. Le titre reste celui saisi ; pour Log et Meeting, il devient par exemple `2026-11-19 14h05 - Point d’équipe`. Un titre déjà horodaté n’est pas préfixé une seconde fois.
+Le lanceur conserve le choix explicite du type ; il ne déduit plus Projet/Étape, n’hérite pas des liens GTD et ne crée pas de dossier projet. La sélection sert au titre, sans copie automatique dans le corps. Pour garder une case, des tags et des dates Tasks, sélectionner seulement le libellé. `Bloc-ChildPager` (lien `Parent @ Enfant`) et `Ctrl+N` ne changent pas.
 
-Le lanceur ne rajoute rien au texte de la note parente. `Bloc-ChildPager` (lien `Parent @ Enfant`) et `Ctrl+N` ne changent pas.
+Configuration et touches à recréer : [[Configuration Obsidian pour reprise de r_templates]]. Mode d’emploi : [[GTD - Créer depuis la sélection]].
 
 ---
 
@@ -600,12 +602,9 @@ Le statut d’étape `6.delegue` signifie délégué à une autre personne, de m
 La vue `Étapes du projet` de `GTD.Etapes.base` est un kanban par statut d’étape, avec le même filtre de rattachement au projet courant. L’ancienne vue reste disponible sous `Étapes du projet — tableau`. Les dépendances restent visibles sans masquer automatiquement les cartes bloquées.
 
 ## Création GTD depuis une sélection
+La commande unique `Script-CreateChildPage` crée désormais toute page enfant par le parcours décrit dans [[CONVENTIONS#Créer une page enfant sans `Parent @` dans son titre]]. Avec une sélection, son texte nettoyé donne directement le nom ; sans sélection, le titre est demandé comme avant. Le type reste choisi explicitement. Les champs et statuts initiaux sont ceux du modèle sélectionné ; `parent` désigne la page de départ, et ne remplace aucun rattachement métier GTD attendu.
 
-La commande d’insertion `Script_SelectionVersGTD` exécute le modèle GTD Projet ou Étape puis transforme la sélection en lien. Détection selon la page courante : projet → étape enfant ; étape rattachée ou page dans un dossier projet → étape du même contexte ; domaine ou objectif → projet rattaché. Sans contexte fiable, proposer Projet ou Étape, puis le parent si nécessaire. Un monolithe ne devient pas parent d’étapes.
-
-Les statuts initiaux restent ceux des modèles. Les projets sont des notes de dossier sous `pages/1. Projets/` ; les étapes rejoignent le dossier projet s’il existe, sinon `bases/GTD.Etapes/`. Un projet sans domaine ni objectif reste signalé par les contrôles. Ne pas inventer de prédécesseur.
-
-La sélection est traitée comme du texte, jamais comme un modèle exécutable. Remplacer la source seulement après création réussie et si son contenu est inchangé. Annulation, doublon ou erreur ne doivent pas supprimer le texte. Conserver les marqueurs de tâche et dates sur une ligne source ; un bloc multiligne est transféré dans la fiche. Mode d’emploi : [[GTD - Créer depuis la sélection]].
+La protection/restauration de la sélection, le refus des doublons et le remplacement sûr par un lien sont conservés de l’ancien convertisseur. La déduction automatique Projet/Étape, l’héritage des liens GTD, le rangement spécialisé et le transfert du texte dans le corps ne s’appliquent plus. Pour préserver les marqueurs et dates Tasks, sélectionner seulement le libellé. Mode d’emploi : [[GTD - Créer depuis la sélection]]. Réglages manuels, plugins et recette native : [[Configuration Obsidian pour reprise de r_templates]].
 
 ## Validation des étapes
 

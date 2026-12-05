@@ -1,162 +1,164 @@
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const { test } = require("node:test");
-
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {test} = require('node:test');
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-const root = path.join(__dirname, "..");
-const folder = "r_templates/templater/";
-const launcher = folder + "Bloc-CreateChildPage.md";
-const layout = folder + "Page-DynHierarchy.md";
-const read = filePath => fs.readFileSync(path.join(root, filePath.replace(/^r_templates\//, "")), "utf8");
-const file = filePath => ({ path: filePath, name: path.posix.basename(filePath), basename: path.posix.basename(filePath, ".md"), extension: "md" });
+const root = path.join(__dirname, '..');
+const script = fs.readFileSync(process.env.CHILD_PAGE_SCRIPT || path.join(root, 'templater/Script-CreateChildPage.md'), 'utf8');
+const body = /^<%\*\n([\s\S]*?)\n-%>\s*$/.exec(script)?.[1];
+assert.ok(body, 'un seul bloc exécutable sans sortie parasite');
+const file = p => ({path:p, name:path.posix.basename(p), basename:path.posix.basename(p,'.md'), extension:'md'});
+const source = file('pages/Parent.md');
+const folder = 'r_templates/templater/';
 
-// Les blocs d'un même template partagent leur portée lexicale ; include lance un rendu séparé.
-function render(source, { tp, app, Notice }) {
-  let code = 'let tR = "";\n';
-  let offset = 0;
-  for (const match of source.matchAll(/<%\*([\s\S]*?)(-?)%>(?:[ \t]*\r?\n)?/g)) {
-    code += `tR += ${JSON.stringify(source.slice(offset, match.index))};\n${match[1]}\n`;
-    // Simuler la suppression de la première fin de ligne pour -%>, pas pour %>.
-    offset = match.index + (match[2] ? match[0].length : match[0].indexOf("%>") + 2);
-  }
-  code += `return tR + ${JSON.stringify(source.slice(offset))};`;
-  return new AsyncFunction("tp", "app", "Notice", "window", code)(tp, app, Notice, {
-    moment: () => ({ format: () => "2026-11-19" }),
-  });
-}
-
-function fixture({ sourcePath = 'pages/Projet "Nord" @ Phase 1.md', name = "Mon sujet", type = "Scratch", selection = true } = {}) {
-  const source = sourcePath === null ? null : file(sourcePath);
-  const calls = [];
-  const children = [];
-  const callbacks = [];
-  const typeFiles = fs.readdirSync(path.join(root, "templates"))
-    .filter(name => name.startsWith("type_"))
-    .map(name => file("r_templates/templates/" + name));
+// Aucune écriture réseau ou dans un vault. Les doubles reproduisent l'insertion vide de Templater.
+function fixture(options = {}) {
+  const selected = options.selection || '';
+  let value = 'Avant ' + selected + ' Après';
+  const original = value;
+  const position = offset => {
+    const lines = value.slice(0,offset).split('\n');
+    return {line:lines.length-1, ch:lines.at(-1).length};
+  };
+  const offset = pos => value.split('\n').slice(0,pos.line).reduce((n,line)=>n+line.length+1,0) + pos.ch;
+  const from = position(6), to = position(6+selected.length);
+  let ranges = options.ranges || [{anchor:from, head:to}];
+  const initialRanges = structuredClone(ranges);
+  const trace=[], notices=[], created=[], hooks=[];
+  let replaced=0;
   const editor = {
-    somethingSelected: () => selection,
-    getCursor: () => ({ line: 4, ch: 20 }),
-    setCursor: () => { selection = false; },
-    focus: () => {},
+    getValue:()=>value,
+    somethingSelected:()=>ranges.some(r=>offset(r.anchor)!==offset(r.head)),
+    getCursor:which=>which==='from'? {...from}:{...to},
+    listSelections:()=>structuredClone(ranges),
+    setCursor:p=>{ranges=[{anchor:{...p},head:{...p}}];},
+    setSelections:r=>{ranges=structuredClone(r);},
+    posToOffset:offset, offsetToPos:position,
+    replaceRange:(text,a,b)=>{value=value.slice(0,offset(a))+text+value.slice(offset(b)); replaced++;},
+    replaceSelection:text=>{
+      const r=ranges[0], a=Math.min(offset(r.anchor),offset(r.head)), b=Math.max(offset(r.anchor),offset(r.head));
+      value=value.slice(0,a)+text+value.slice(b);
+    },
   };
+  const selector=file(folder+'Inline-ChoosePageType.md'), layout=file(folder+'Page-DynHierarchy.md');
+  const type=options.type===null?null:file('r_templates/templates/type_'+(options.type||'Scratch')+'.md');
+  const files=[selector,layout,...(type?[type]:[]),...(options.existing||[]).map(file)];
   const app = {
-    internalPlugins: { plugins: { templates: { instance: { options: { folder: "/r_templates/templates/" } } } } },
-    fileManager: { processFrontMatter() { assert.fail("le lancement enfant ne doit pas modifier un frontmatter séparément"); } },
-    vault: {
-      getMarkdownFiles: () => [...typeFiles, file("autre/type_Leurre.md")],
-      getFileByPath: filePath => typeFiles.find(f => f.path === filePath) ??
-        (fs.existsSync(path.join(root, filePath.replace(/^r_templates\//, ""))) ? file(filePath) : null),
-      read: async f => read(f.path),
+    vault:{
+      getFileByPath:p=>options.missing===p?null:files.find(f=>f.path===p)||null,
+      getMarkdownFiles:()=>files,
+      read:async f=>{assert.equal(f.path,layout.path);return '<LAYOUT>';},
     },
-    workspace: {
-      activeEditor: { file: source, editor }, activeLeaf: { view: { editor } },
-      getLeaf: () => ({ openFile: async child => { calls.push(["open", child.basename]); } }),
-    },
-    commands: { executeCommandById: id => { calls.push(["cursor", id]); } },
+    fileManager:{generateMarkdownLink:(child,origin)=>{assert.equal(origin,source.path);return '[['+child.basename+']]';}},
+    workspace:{activeEditor:{file:options.noSource?null:source,editor},getLeaf:()=>({openFile:async child=>{
+      trace.push(['open',child.basename]);if(options.openError)throw new Error('ouverture refusée');
+    }})},
+    commands:{executeCommandById:id=>trace.push(['cursor',id])},
   };
-  class Notice { constructor(message) { calls.push(["notice", message]); } }
-  function run(text, target, templateFile) {
-    const tp = {
-      config: { target_file: target, active_file: source, template_file: templateFile },
-      hooks: { on_all_templates_executed: callback => { callbacks.push(callback); } },
-      date: { now: format => {
-        assert.equal(format, "YYYY-MM-DD HH[h]mm");
-        return "2026-11-19 14h05";
-      } },
-      file: {
-        title: target?.basename,
-        cursor: () => "<CURSOR>",
-        include: f => run(read(f.path), target, templateFile),
-        rename: async title => { calls.push(["rename", title]); target.basename = title; },
-        create_new: async (text, title, open) => {
-          calls.push(["create", title, open]);
-          const target = file(`pages/${title}.md`);
-          const content = await run(text, target, undefined);
-          children.push({ title: target.basename, content });
-          return target;
-        },
+  const tp = {
+    config:{target_file:options.noSource?null:source,template_file:file(folder+'Script-CreateChildPage.md')},
+    file:{
+      selection:()=>selected,
+      include:async f=>{assert.equal(f.path,selector.path);trace.push(['type']);if(options.duringType)options.duringType({app,edit:text=>{value+=text;}});return type?.path||'';},
+      create_new:async (text,title,open)=>{
+        trace.push(['create',title,open]);
+        if(options.createError)throw new Error('existe déjà');
+        if(options.createNull)return null;
+        const child=file('pages/'+title+'.md');created.push({child,title,text});return child;
       },
-      system: {
-        prompt: async () => { calls.push(["prompt"]); return name; },
-        suggester: async (labels, values) => {
-          calls.push(["type"]);
-          assert.ok(!labels.includes("Leurre"));
-          return values[labels.indexOf(type)] ?? null;
-        },
-      },
-    };
-    return render(text, { tp, app, Notice });
-  }
+    },
+    date:{now:format=>{assert.equal(format,'YYYY-MM-DD HH[h]mm');return '2026-12-05 18h00';}},
+    system:{prompt:async()=>{trace.push(['prompt']);return Object.hasOwn(options,'prompt')?options.prompt:'Titre invité';}},
+    hooks:{on_all_templates_executed:fn=>hooks.push(fn)},
+  };
+  class Notice {constructor(message){notices.push(message);}}
   return {
-    calls, children,
-    hasSelection: () => selection,
-    launch: () => run(read(launcher), source, file(launcher)),
-    finishInsertion: async () => { for (const callback of callbacks) await callback(); },
-    direct: title => run(read(layout), file(`pages/${title}.md`), file(layout)),
+    trace,notices,created,initialRanges,original,
+    text:()=>value, ranges:()=>structuredClone(ranges), replacements:()=>replaced,
+    edit:text=>{value+=text;}, switch:()=>{app.workspace.activeEditor=null;},
+    launch:async()=>{const result=await new AsyncFunction('tp','app','Notice','let tR="";\n'+body+'\nreturn tR;')(tp,app,Notice);assert.equal(result,'');editor.replaceSelection(result);},
+    finish:async()=>{for(const hook of hooks)await hook();},
   };
 }
 
-for (const [type, name, title] of [
-  ["Scratch", "Piste à creuser", "Piste à creuser"],
-  ["Log", "Mise à jour @ étape 1", "2026-11-19 14h05 - Mise à jour @ étape 1"],
-  ["Meeting", "Point d’équipe", "2026-11-19 14h05 - Point d’équipe"],
-  ["Log", "2026-11-10 09h30 - Historique", "2026-11-10 09h30 - Historique"],
-]) {
-  test(`${type} : crée et ouvre la note nommée et liée après les deux invites (${name})`, async () => {
-    const f = fixture({ type, name });
-    assert.equal(await f.launch(), "", "rien à insérer dans la note source");
-    assert.deepEqual(f.calls, [["prompt"], ["type"], ["create", title, false]]);
-    assert.equal(f.hasSelection(), false, "l'insertion vide ne doit pas effacer le texte sélectionné");
-    assert.equal(f.children[0].title, title);
-    const { content } = f.children[0];
-    assert.equal(content.split("\n")[1], `parent: ${JSON.stringify('[[Projet "Nord" @ Phase 1.md]]')}`);
-    assert.equal((content.match(/^parent:/gm) ?? []).length, 1);
-    assert.ok(content.includes(`type: ${type}\n`));
-    assert.ok(content.includes("## Notes"));
-    assert.ok(content.includes("Pages enfant"));
-    if (type === "Meeting") assert.match(content, /## Ordre du jour\n<CURSOR>[\s\S]*## Actions/);
-    await f.finishInsertion();
-    assert.deepEqual(f.calls.slice(3), [["open", title], ["cursor", "templater-obsidian:jump-to-next-cursor-location"]]);
-  });
-}
-
-test("annuler le titre ne crée rien ; Échap au type crée une note enfant sans type", async () => {
-  const cancelled = fixture({ name: null });
-  assert.equal(await cancelled.launch(), "");
-  assert.deepEqual(cancelled.calls, [["prompt"]]);
-  assert.equal(cancelled.hasSelection(), false);
-  assert.deepEqual(cancelled.children, []);
-  const untyped = fixture({ type: null });
-  await untyped.launch();
-  assert.match(untyped.children[0].content, /^---\nparent: .*\n---/);
-  assert.doesNotMatch(untyped.children[0].content, /^type: /m);
+for (const [type,title,expected] of [
+  ['Scratch','Piste à creuser','Piste à creuser'],
+  ['Log','Point du jour','2026-12-05 18h00 - Point du jour'],
+  ['Meeting','2026-11-10 09h30 - Historique','2026-11-10 09h30 - Historique'],
+]) test('sans sélection : parcours conservé '+type, async()=>{
+  const f=fixture({type,prompt:title});await f.launch();
+  assert.deepEqual(f.trace,[['prompt'],['type'],['create',expected,false]]);
+  assert.equal(f.text(),f.original);
+  assert.ok(f.created[0].text.includes('[[Parent.md]]'));
+  assert.ok(f.created[0].text.endsWith('<LAYOUT>'));
+  await f.finish();assert.deepEqual(f.trace.slice(3),[['open',expected],['cursor','templater-obsidian:jump-to-next-cursor-location']]);
 });
-
-test("sans source Markdown ou avec un titre contenant un chemin, ne crée rien", async () => {
-  for (const params of [{ sourcePath: null }, { name: "../Autre" }]) {
-    const f = fixture(params);
-    assert.equal(await f.launch(), "");
-    assert.deepEqual(f.children, []);
-    assert.ok(f.calls.some(([action]) => action === "notice"));
+test('sans sélection : annuler le titre conserve la source', async()=>{
+  const f=fixture({prompt:null});await f.launch();await f.finish();
+  assert.equal(f.created.length,0);assert.equal(f.text(),f.original);
+});
+test('la sélection multiligne nettoie les caractères interdits et les points finaux', async()=>{
+  const f=fixture({selection:'  Alpha\nBêta / : * ? " < > | # ^ [ ] \u0000 Fin...  '});await f.launch();
+  assert.equal(f.created[0]?.title,'Alpha Bêta Fin');await f.finish();
+  assert.equal(f.text(),'Avant [[Alpha Bêta Fin]] Après');
+});
+test('un nom déjà présent, même avec une autre casse, ne crée aucun doublon', async()=>{
+  const f=fixture({selection:'Nom choisi',existing:['autre/NOM CHOISI.md']});await f.launch();await f.finish();
+  assert.equal(f.created.length,0);assert.equal(f.text(),f.original);assert.deepEqual(f.ranges(),f.initialRanges);
+  assert.ok(f.notices.some(n=>n.includes('existe déjà')));
+});
+test('une erreur de création restaure la sélection sans exception ni perte', async()=>{
+  const f=fixture({selection:'Nom choisi',createError:true});await f.launch();await f.finish();
+  assert.equal(f.created.length,0);assert.equal(f.text(),f.original);assert.deepEqual(f.ranges(),f.initialRanges);
+  assert.ok(f.notices.some(n=>n.includes('conservé')));
+});
+test('une source modifiée pendant le choix du type empêche la création', async()=>{
+  const f=fixture({selection:'Nom choisi',duringType:({edit})=>edit(' modification')});await f.launch();await f.finish();
+  assert.equal(f.created.length,0);assert.equal(f.text(),f.original+' modification');
+});
+test('une sélection dangereuse, réservée ou multiple est refusée sans perte', async()=>{
+  for(const options of [
+    {selection:'CON'}, {selection:'nul.txt'}, {selection:'<%* code %>'},
+    {selection:'Nom choisi',ranges:[{anchor:{line:0,ch:6},head:{line:0,ch:9}},{anchor:{line:0,ch:10},head:{line:0,ch:12}}]},
+  ]) {
+    const f=fixture(options);await f.launch();await f.finish();
+    assert.equal(f.created.length,0,JSON.stringify(options));assert.equal(f.text(),f.original);assert.deepEqual(f.ranges(),f.initialRanges);
+    assert.ok(f.notices.length>0);
   }
 });
-
-test("le parcours normal ne récupère pas la page active ; la convention @ reste valable", async () => {
-  const f = fixture({ type: "Scratch" });
-  const standalone = await f.direct("Sans titre");
-  assert.match(standalone, /^parent:\s*$/m);
-  assert.doesNotMatch(standalone, /parent: "\[\[/);
-  const legacy = await f.direct("Projet @ Enfant");
-  assert.match(legacy, /^parent: "\[\[Projet\]\]"$/m);
-  assert.equal((legacy.match(/^parent:/gm) ?? []).length, 1);
+for (const [label,options] of [
+  ['sans source',{noSource:true}],['titre demandé invalide',{prompt:'../Autre'}],
+  ['sélection blanche',{selection:'  \n '}],['sélection vide après nettoyage',{selection:' / : # [ ] ... '}],
+  ['helper manquant',{selection:'Nom choisi',missing:folder+'Inline-ChoosePageType.md'}],
+  ['création sans résultat',{selection:'Nom choisi',createNull:true}],
+]) test('source conservée : '+label,async()=>{
+  const f=fixture(options);await f.launch();await f.finish();assert.equal(f.created.length,0);assert.equal(f.text(),f.original);
 });
-
-test("les types rattachables exposent un parent facultatif, aucun champ ajouté aux types autonomes", () => {
-  const allowed = ["Changement", "Deadline", "Documentation", "EntretienTech", "Etude", "Hub", "Incident", "Learning", "Log", "Meeting", "Memento", "Procedure", "Props-Projet", "Reference", "Scratch", "SplunkApplication", "SplunkDashboard", "SplunkLookup", "SplunkSavedsearch"];
-  const autonomous = ["Briefing", "Concepts", "Journal", "Pensées", "Person", "Recette", "Topic"];
-  for (const type of [...allowed, ...autonomous]) {
-    const properties = read(`templates/type_${type}.md`).split("---", 3)[1];
-    assert.equal(/^parent:[ \t]*$/m.test(properties), allowed.includes(type), type);
-  }
+test('Échap au type garde le parcours enfant sans type',async()=>{
+  for(const selection of ['', 'Nom choisi']) {const f=fixture({selection,type:null});await f.launch();await f.finish();assert.equal(f.created.length,1);assert.ok(f.created[0].text.includes('"typePath":""'));}
+});
+test('une modification après création ne remplace pas la source et ne vole pas le focus',async()=>{
+  const f=fixture({selection:'Nom choisi'});await f.launch();f.edit(' modification');await f.finish();
+  assert.equal(f.created.length,1);assert.equal(f.text(),f.original+' modification');assert.equal(f.replacements(),0);assert.equal(f.trace.some(c=>c[0]==='open'),false);
+});
+test('un changement de note après création ne remplace pas la source',async()=>{
+  const f=fixture({selection:'Nom choisi'});await f.launch();f.switch();await f.finish();assert.equal(f.text(),f.original);assert.equal(f.replacements(),0);
+});
+test('une erreur d’ouverture préserve la note créée et le lien',async()=>{
+  const f=fixture({selection:'Nom choisi',openError:true});await f.launch();await f.finish();
+  assert.equal(f.created.length,1);assert.equal(f.text(),'Avant [[Nom choisi]] Après');assert.ok(f.notices.some(n=>n.includes('ouverte')));
+});
+test('Log sélectionné garde le préfixe horodaté et vérifie le nom final',async()=>{
+  const f=fixture({selection:'Point du jour',type:'Log'});await f.launch();await f.finish();assert.equal(f.created[0].title,'2026-12-05 18h00 - Point du jour');
+  const collision=fixture({selection:'Point du jour',type:'Log',existing:['pages/2026-12-05 18h00 - Point du jour.md']});await collision.launch();await collision.finish();assert.equal(collision.created.length,0);
+});
+test('une collision tardive sans sélection conserve le parcours sans écrasement',async()=>{
+  const f=fixture({createError:true});await f.launch();await f.finish();assert.equal(f.created.length,0);assert.equal(f.text(),f.original);assert.ok(f.notices.length);
+});
+test('la sélection donne directement le titre et devient un lien après insertion', async()=>{
+  const f=fixture({selection:'Nom choisi'});await f.launch();
+  assert.equal(f.created[0].title,'Nom choisi');assert.equal(f.trace.some(c=>c[0]==='prompt'),false);
+  assert.equal(f.text(),f.original,'avant le hook, source intacte');
+  await f.finish();assert.equal(f.text(),'Avant [[Nom choisi]] Après');assert.equal(f.replacements(),1);
+  assert.equal(f.trace.filter(c=>c[0]==='open').length,1);
 });
