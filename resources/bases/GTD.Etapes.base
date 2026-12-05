@@ -61,7 +61,9 @@ views:
     name: Sprint - tableau
     filters:
       and:
-        - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
+        - formula.projet_actif
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
     groupBy:
       property: gtd_statut_etape
       direction: ASC
