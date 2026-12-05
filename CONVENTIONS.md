@@ -201,7 +201,7 @@ Rechercher `#list/LeroyMerlin` dans le vault affiche toutes les listes de ce con
 
 ## Typage des BDD
 
-Décision du 25/11/2026 — projet [[Nouvelle structure Projets]]. Cette section fait référence pour les objets migrés et remplace les anciens exemples de classification `BDD`, `gtd_type`, `DB_SRC_type` et `Recette` décrits dans les sections historiques ci-dessous. Les projets historiques `type: Projet` ne sont pas convertis implicitement ; leur reprise reste progressive.
+Décision du 25/11/2026 — projet [[P-202611 Nouvelle structure Projets]]. Cette section fait référence pour les objets migrés et remplace les anciens exemples de classification `BDD`, `gtd_type`, `DB_SRC_type` et `Recette` décrits dans les sections historiques ci-dessous. Les projets historiques `type: Projet` ne sont pas convertis implicitement ; leur reprise reste progressive.
 
 ### Identifiant unique
 

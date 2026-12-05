@@ -18,6 +18,11 @@ Point d'entrée du pilotage GTD. Chaque page a un rôle unique :
 await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 ```
 
+## Cadence
+
+- Chaque jour : [[GTD - Inbox]], pour rattacher quelques notes sans déplacer les fichiers ni créer de projet inutile.
+- Chaque semaine : [[GTD - Inbox]], puis [[GTD - Sprint]], puis [[GTD - Contrôles#Étapes]] et [[GTD - Contrôles#Rattachements et statuts]].
+- Chaque mois : [[GTD - Portefeuille]], puis [[GTD - Contrôles#Projets]] et [[GTD - Contrôles#Objectifs, domaines et routines]].
 
 ## Objets GTD actifs
 
@@ -39,8 +44,3 @@ Les raisons d'être, les visions et les domaines sont affichés tant qu'ils ne s
 > ![[GTD.Projets.base#Pilotage actif]]
 
 
-## Cadence
-
-- Chaque jour : [[GTD - Inbox]], pour rattacher quelques notes sans déplacer les fichiers ni créer de projet inutile.
-- Chaque semaine : [[GTD - Inbox]], puis [[GTD - Sprint]], puis [[GTD - Contrôles#Étapes]] et [[GTD - Contrôles#Rattachements et statuts]].
-- Chaque mois : [[GTD - Portefeuille]], puis [[GTD - Contrôles#Projets]] et [[GTD - Contrôles#Objectifs, domaines et routines]].
