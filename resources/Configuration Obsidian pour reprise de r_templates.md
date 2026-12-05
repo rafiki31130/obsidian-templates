@@ -42,15 +42,17 @@ Dans les réglages Templater, ajouter les fichiers à **Template hotkeys**, puis
 `Inline-ChoosePageType` est un helper partagé avec `Page-DynHierarchy` : ne pas le lancer seul. `Inline-Now()` et `Inline-Todo` sont des insertions facultatives ; `Page-FleetingNote` est le modèle consommé par la capture. Les lanceurs de comptes sont spécialisés. Les commandes `Script_CreateTopicPages`, `Script_GenerateTypeTemplates`, `Script_RenameProperty` et `Script_RenameTag` sont des outils de maintenance pouvant toucher de nombreuses notes : ne pas les exécuter comme étapes d’installation et ne pas leur donner une touche facile à déclencher par erreur.
 
 ### Page enfant : contrat actuel
-
 - Depuis la note parente en édition, insérer `Script-CreateChildPage`.
-- **Sans sélection** : demander le titre, puis le type. Échap au titre annule ; Échap au type crée une note sans type, comme avant. Aucune insertion dans la source.
+- **Sans sélection** : demander le titre, puis le type. **Échap au titre ou au choix du type annule toute l’opération**, avec ou sans sélection : aucune note ni lien n’est créé et la sélection d’origine est restaurée telle quelle. C’est le seul écart voulu par rapport à l’ancien parcours sans sélection.
 - **Avec une sélection unique** : le texte entier devient le titre sans seconde invite. Les sauts de ligne et les caractères interdits de nom de note (`\\ / : * ? " < > | # ^ [ ]`, contrôles) deviennent des espaces, les espaces sont réduits et les points finaux retirés. Une sélection ne donnant plus de nom, un nom réservé, des marqueurs Templater ou plusieurs sélections n’aboutissent pas à une création.
-- Choisir le type par le même sélecteur. Log et Meeting reçoivent le préfixe `YYYY-MM-DD HHhmm - ` s’il manque. Un titre sélectionné déjà présent, même avec une autre casse, est refusé ; modifier la sélection et relancer, sans écrasement.
-- La note est créée sous son nom final, avec la disposition `Page-DynHierarchy` et `parent: "[[Nom de la note parente.md]]"`. Le remplacement de la sélection par le lien généré par Obsidian intervient seulement après création et fin de l’insertion Templater, si la source est restée inchangée. L’enfant s’ouvre ensuite en édition et le curseur Templater est repositionné.
-- La reprise utile de l’ancien convertisseur est la protection/restauration de la sélection, la détection des doublons et le remplacement sûr par un lien. La déduction automatique Projet/Étape, l’héritage des champs GTD, la création d’un dossier de projet et la copie du texte dans des sections Origine/Texte source ne sont plus appliqués. La sélection sert au **titre**, pas au corps. Pour conserver une case, des tags ou des dates Tasks, ne sélectionner que le libellé, pas la ligne entière.
+- Choisir le type par le même sélecteur. Log et Meeting reçoivent le préfixe `YYYY-MM-DD HHhmm - ` s’il manque.
+- **Homonymes inter-dossiers acceptés, sans changement du code de contrôle :** sans sélection, un même nom dans un autre dossier n’empêche pas la création. Avec sélection, le contrôle actuel refuse un basename identique préexistant, même dans un autre dossier ou avec une autre casse ; modifier la sélection et relancer. Ce contrôle précède la lecture de la disposition : un homonyme apparu pendant cette attente peut encore passer. Il n’y a donc pas de garantie d’unicité globale des noms ; ces doublons inter-dossiers sont acceptés par l’utilisateur.
+- La note est créée sous son nom final, avec la disposition `Page-DynHierarchy` et `parent: "[[Nom de la note parente.md]]"`. Le remplacement prévu de la sélection par le lien généré par Obsidian intervient après création et fin de l’insertion Templater, si le contenu de la source est resté inchangé. L’enfant s’ouvre ensuite en édition et le curseur Templater est repositionné.
+- **Limite connue, non corrigée :** déplacer ou changer la sélection pendant l’attente de création peut faire effacer un autre passage par l’insertion vide de Templater, avant que le hook constate le changement de contenu. Exemple simulé : dans `Avant Enfant Après`, sélectionner `Avant` pendant la création de l’enfant peut donner ` Enfant Après`. La garde sur le contenu ne protège donc pas toutes les modifications de sélection. Ne pas déplacer la sélection ni interagir avec la source avant la fin de la commande. Cette limite est conservée selon l’arbitrage d’usage ; son timing natif reste à qualifier dans Obsidian.
+- La reprise utile de l’ancien convertisseur est la protection/restauration de la sélection initiale, le contrôle de doublons décrit ci-dessus et le remplacement différé par un lien, sous la réserve de la limite connue. La déduction automatique Projet/Étape, l’héritage des champs GTD, la création d’un dossier de projet et la copie du texte dans des sections Origine/Texte source ne sont plus appliqués. La sélection sert au **titre**, pas au corps. Pour conserver une case, des tags ou des dates Tasks, ne sélectionner que le libellé, pas la ligne entière.
 
 Mode d’emploi : [[GTD - Créer depuis la sélection]]. `Bloc-ChildPager` et la création ordinaire `Ctrl+N` restent distincts.
+
 
 ## Raccourcis à recréer dans l’interface
 
@@ -98,13 +100,14 @@ Aucune touche n’est imposée dans un autre vault. Le tableau est un jeu de dé
 5. Faire la recette native ci-dessous. Ne pas confondre tests locaux, publication relue et validation d’usage. Vérifier la visibilité des changements sur les autres appareils avec le mécanisme de synchronisation choisi dans le vault cible, sans en imposer un.
 
 ## Recette native à exécuter dans Obsidian
-
-Dans une note de test en édition, avec des noms fictifs non utilisés :
+Dans une note de test en édition, avec des noms fictifs non utilisés, sans déplacer la sélection pendant l’attente de création :
 
 - [ ] Sans sélection : lancer la commande, saisir un nom, choisir Scratch. Vérifier le nom, le `parent` scalaire, l’absence d’insertion source, l’ouverture de l’enfant et le curseur.
 - [ ] Avec `Nom enfant essai` sélectionné : pas d’invite de titre, choix du type, source remplacée une seule fois par un lien qui ouvre le bon fichier.
 - [ ] Sélectionner deux lignes `Alpha` puis `Bêta / ? #` : obtenir `Alpha Bêta`, sans sous-dossier ni perte de texte hors sélection.
-- [ ] Reprendre un nom déjà présent : aucune note écrasée, source conservée ; annuler l’invite de titre puis relancer.
-- [ ] Échap au type : enfant sans type, mais parent conservé. Pour Log/Meeting : préfixe horodaté unique, y compris si le titre le porte déjà.
+- [ ] Avec une sélection, reprendre un nom déjà présent : aucune note créée par ce contrôle préalable, source conservée. Sans sélection, un homonyme situé dans un autre dossier est accepté ; ne pas en conclure à une unicité globale des noms.
+- [ ] Annuler l’invite de titre : aucune note créée, source inchangée.
+- [ ] Fermer le choix du type par Échap, une fois avec sélection puis une fois sans sélection : aucune note ni lien créé, source inchangée et sélection d’origine restaurée telle quelle lorsqu’il y en avait une.
+- [ ] Pour Log/Meeting, choisir réellement le type : préfixe horodaté unique, y compris si le titre le porte déjà.
 - [ ] Contrôler le dossier de création configuré, le rendu des boutons, les vues Dataview/Bases et les symboles Tasks. Vérifier les raccourcis sur chaque poste concerné.
-- [ ] Supprimer uniquement les notes fictives après recette et consigner le verdict. Le rendu natif et la synchronisation entre appareils ne sont pas vérifiés par la simulation Node.
+- [ ] Supprimer uniquement les notes fictives après recette et consigner le verdict. Le rendu natif et la synchronisation entre appareils ne sont pas vérifiés par la simulation Node. La perte possible de texte après changement de sélection pendant la création reste une limite connue, pas un contrôle déclaré réussi.

@@ -73,15 +73,16 @@ La base `🛠️Projets.base` affiche tous les projets groupés par statut. La v
 Depuis la note parente en mode édition, lancer **Templater: Open insert template modal**, puis choisir `Script-CreateChildPage`. On peut associer un raccourci à sa commande d’insertion dans les réglages Templater. Ne pas utiliser « Créer une note à partir d’un modèle » : le lanceur s’exécute dans la source et crée lui-même l’enfant.
 
 1. **Sans sélection**, saisir le titre ; Échap ou un titre vide annule. Le texte de la ligne du curseur n’est pas repris et aucune insertion n’est ajoutée à la source.
-2. **Avec une sélection unique**, le texte entier donne le titre, sans invite de titre : caractères interdits de nom de note et contrôles remplacés par des espaces, espaces et sauts de ligne réduits, points finaux retirés. Une sélection ne donnant plus de titre, un nom réservé, des marqueurs Templater ou plusieurs sélections sont refusés sans perte. Un nom sélectionné déjà présent, même avec une autre casse, n’est pas recréé.
-3. Choisir le type par `Inline-ChoosePageType`. Échap crée une note enfant sans type, comme avant. La disposition est celle de `Page-DynHierarchy`, avec un unique `parent` texte au format `[[Nom de la note parente.md]]`, sans chemin. Log et Meeting reçoivent le préfixe `YYYY-MM-DD HHhmm - ` s’il manque.
-4. La note est créée sous son nom final, sans ouverture anticipée. Après la fin de l’insertion Templater, une sélection est remplacée par le lien généré par Obsidian, seulement si la source est restée inchangée. L’enfant s’ouvre ensuite en édition, avec repositionnement du curseur Templater. Annulation, erreur ou changement de source conservent le texte.
+2. **Avec une sélection unique**, le texte entier donne le titre, sans invite de titre : caractères interdits de nom de note et contrôles remplacés par des espaces, espaces et sauts de ligne réduits, points finaux retirés. Une sélection ne donnant plus de titre, un nom réservé, des marqueurs Templater ou plusieurs sélections sont refusés sans perte. Un nom sélectionné déjà présent, même avec une autre casse, n’est pas recréé par le contrôle préalable.
+3. Choisir le type par `Inline-ChoosePageType`. **Échap au titre ou au choix du type annule tout, avec ou sans sélection : aucune note ni lien créé et sélection d’origine restaurée telle quelle.** C’est le seul écart voulu par rapport à l’ancien parcours sans sélection. La disposition est celle de `Page-DynHierarchy`, avec un unique `parent` texte au format `[[Nom de la note parente.md]]`, sans chemin. Log et Meeting reçoivent le préfixe `YYYY-MM-DD HHhmm - ` s’il manque.
+4. La note est créée sous son nom final, sans ouverture anticipée. Après la fin de l’insertion Templater, une sélection est remplacée par le lien généré par Obsidian, seulement si le contenu de la source est resté inchangé. L’enfant s’ouvre ensuite en édition, avec repositionnement du curseur Templater. Ne pas déplacer la sélection pendant l’attente de création : une autre sélection peut être effacée par l’insertion vide avant ce contrôle, limite connue et conservée. Les homonymes inter-dossiers possibles sont acceptés ; le contrôle de doublons existant n’est pas renforcé.
 
 Le lanceur conserve le choix explicite du type ; il ne déduit plus Projet/Étape, n’hérite pas des liens GTD et ne crée pas de dossier projet. La sélection sert au titre, sans copie automatique dans le corps. Pour garder une case, des tags et des dates Tasks, sélectionner seulement le libellé. `Bloc-ChildPager` (lien `Parent @ Enfant`) et `Ctrl+N` ne changent pas.
 
-Configuration et touches à recréer : [[Configuration Obsidian pour reprise de r_templates]]. Mode d’emploi : [[GTD - Créer depuis la sélection]].
+Configuration, limites connues et touches à recréer : [[Configuration Obsidian pour reprise de r_templates]]. Mode d’emploi : [[GTD - Créer depuis la sélection]].
 
 ---
+
 
 ## Modèle de tâches
 

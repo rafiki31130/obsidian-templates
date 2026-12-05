@@ -66,6 +66,8 @@ if (!selector || !layout) {
   return tR;
 }
 const typePath = (await tp.file.include(selector)).trim();
+// Échap au type annule tout, avec ou sans sélection ; le hook restaure la sélection.
+if (!typePath) return tR;
 const type = typePath ? app.vault.getFileByPath(typePath)?.basename : null;
 // Créer directement sous le nom final : le type n'a pas à renommer une note déjà créée.
 if ((type === "type_Log" || type === "type_Meeting") && !/^\d{4}-\d{2}-\d{2} \d{2}h\d{2} -(?: |$)/.test(title)) {

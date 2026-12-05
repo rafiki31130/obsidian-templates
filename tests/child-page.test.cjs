@@ -134,8 +134,16 @@ for (const [label,options] of [
 ]) test('source conservée : '+label,async()=>{
   const f=fixture(options);await f.launch();await f.finish();assert.equal(f.created.length,0);assert.equal(f.text(),f.original);
 });
-test('Échap au type garde le parcours enfant sans type',async()=>{
-  for(const selection of ['', 'Nom choisi']) {const f=fixture({selection,type:null});await f.launch();await f.finish();assert.equal(f.created.length,1);assert.ok(f.created[0].text.includes('"typePath":""'));}
+test('B1 contrat : Échap au type avec sélection ne crée ni note ni lien et restaure la sélection',async()=>{
+  const f=fixture({selection:'Nom annulé',type:null});await f.launch();await f.finish();
+  assert.deepEqual({created:f.created.length,source:f.text()},{created:0,source:f.original});
+  assert.deepEqual(f.ranges(),f.initialRanges);assert.equal(f.replacements(),0);
+  assert.equal(f.trace.some(c=>['create','open','cursor'].includes(c[0])),false);
+});
+test('B2 contrat : Échap au type sans sélection ne crée aucune note',async()=>{
+  const f=fixture({selection:'',prompt:'Nom annulé',type:null});await f.launch();await f.finish();
+  assert.equal(f.created.length,0);assert.equal(f.text(),f.original);
+  assert.equal(f.trace.some(c=>['create','open','cursor'].includes(c[0])),false);
 });
 test('une modification après création ne remplace pas la source et ne vole pas le focus',async()=>{
   const f=fixture({selection:'Nom choisi'});await f.launch();f.edit(' modification');await f.finish();
