@@ -24,16 +24,16 @@ await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 Les raisons d'être et les domaines sont affichés tant qu'ils ne sont pas archivés. Les objectifs sont au statut `2.actif` ; les projets, monolithes inclus, sont au statut `2.actif` ou `5.delegation_agent`. Les archives et les miroirs documentaires sont exclus.
 
 > [!abstract]+ Raisons d'être
-> ![[GTD.PilotageActifs.base#Raisons d'être]]
+> ![[GTD.RaisonsDetre.base#Pilotage actif]]
 
 > [!target]+ Objectifs
-> ![[GTD.PilotageActifs.base#Objectifs]]
+> ![[GTD.Objectifs.base#Pilotage actif]]
 
 > [!folder]+ Domaines
-> ![[GTD.PilotageActifs.base#Domaines]]
+> ![[GTD.Domaines.base#Pilotage actif]]
 
 > [!todo]+ Projets
-> ![[GTD.PilotageActifs.base#Projets]]
+> ![[GTD.Projets.base#Pilotage actif]]
 
 
 ## Cadence

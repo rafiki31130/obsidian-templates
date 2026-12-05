@@ -174,3 +174,23 @@ views:
     sort:
       - property: file.name
         direction: ASC
+
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_projet == "2.actif" || gtd_statut_projet == "5.delegation_agent"
+    order:
+      - file.name
+      - type
+      - gtd_statut_projet
+      - gtd_domaine
+      - gtd_objectif
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC

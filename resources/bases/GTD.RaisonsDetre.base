@@ -18,3 +18,20 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 462
+
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+    order:
+      - file.name
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC

@@ -96,3 +96,22 @@ views:
     sort:
       - property: file.name
         direction: ASC
+
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_objectif == "2.actif"
+    order:
+      - file.name
+      - gtd_statut_objectif
+      - gtd_vision
+      - gtd_domaine
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC
