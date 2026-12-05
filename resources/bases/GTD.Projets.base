@@ -133,6 +133,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 380
   - type: list
     name: Portefeuille - liste
     filters:
