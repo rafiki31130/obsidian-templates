@@ -146,7 +146,7 @@ Logique de la dédup stricte : Mentions = `{projets actifs avec outlink vers cou
 
 4. **Statut absent** : un projet sans `statut` est rangé sous `"(sans statut)"` qui apparaîtra dans les actifs (numéro de tri 999, donc en fin de liste actifs). Sert de signal visuel pour repérer les projets non statuiés.
 
-5. **Mentions sans filtrage du contexte** : la section Mentions compte un outlink où qu'il apparaisse dans le projet (corps, callout, blockquote, code block, commentaire). Pas de filtrage du bruit incidentel — un projet qui mentionne la page courante en passant ("voir aussi [[Maison]]") apparaîtra. À garder en tête si la section devient bruyante.
+5. **Mentions sans filtrage du contexte** : la section Mentions compte un outlink où qu'il apparaisse dans le projet (corps, callout, blockquote, code block, commentaire). Pas de filtrage du bruit incidentel — un projet qui mentionne la page courante en passant ("voir aussi [[D-Maison]]") apparaîtra. À garder en tête si la section devient bruyante.
 
 ## Évolutions possibles
 

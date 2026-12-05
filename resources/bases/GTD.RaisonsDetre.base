@@ -20,7 +20,6 @@ views:
         direction: ASC
     columnSize:
       file.name: 462
-
   - type: table
     name: Pilotage actif
     filters:
@@ -35,3 +34,5 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 472
