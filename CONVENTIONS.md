@@ -664,4 +664,4 @@ Le type exact `hub` est limité aux notes d'accueil de dossiers de bases, habitu
 
 Le modèle historique `type_Hub.md` produit maintenant `type: hub` et la base correspondant au titre. Les contenus et vues des notes de dossier existantes sont préservés. Tous les hubs sont exclus globalement des vues Inbox, y compris la candidate ; l'exclusion tolère aussi l'ancienne casse `Hub`.
 
-Référence : [[r_templates/properties/type/Hub|Définition du hub]]. Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576583577544429661
+Référence : [[Hub|Définition du hub]]. Décision : https://discord.com/channels/1570093649499525302/1575236812933169245/1576583577544429661

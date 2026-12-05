@@ -29,7 +29,7 @@ Le formalisme des propriétés et workflows GTD s’applique uniquement aux huit
 
 Le type [[r_templates/properties/type/Topic|Topic]] et la propriété [[r_templates/resources/bases_properties/Commun/topic|topic]] sont transversaux, hors GTD. `GTD.Topics.base` conserve seulement son chemin historique. Un domaine sur un Topic est facultatif.
 
-`hub` reste réservé aux pages d’accueil des dossiers de bases, hors objets métier et hors Inbox ; voir [[r_templates/properties/type/Hub|Hub]].
+`hub` reste réservé aux pages d’accueil des dossiers de bases, hors objets métier et hors Inbox ; voir [[Hub|Hub]].
 
 
 Décision sur le rôle des domaines, 29 novembre 2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1576614789067571321

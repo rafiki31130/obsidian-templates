@@ -1,5 +1,5 @@
 ---
-type: hub
+type: Hub
 ---
 
 ![[{{title}}.base]]
