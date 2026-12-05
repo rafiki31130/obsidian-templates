@@ -18,6 +18,24 @@ Point d'entrée du pilotage GTD. Chaque page a un rôle unique :
 await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 ```
 
+
+## Objets GTD actifs
+
+Les raisons d'être et les domaines sont affichés tant qu'ils ne sont pas archivés. Les objectifs sont au statut `2.actif` ; les projets, monolithes inclus, sont au statut `2.actif` ou `5.delegation_agent`. Les archives et les miroirs documentaires sont exclus.
+
+> [!abstract]+ Raisons d'être
+> ![[GTD.PilotageActifs.base#Raisons d'être]]
+
+> [!target]+ Objectifs
+> ![[GTD.PilotageActifs.base#Objectifs]]
+
+> [!folder]+ Domaines
+> ![[GTD.PilotageActifs.base#Domaines]]
+
+> [!todo]+ Projets
+> ![[GTD.PilotageActifs.base#Projets]]
+
+
 ## Cadence
 
 - Chaque jour : [[GTD - Inbox]], pour rattacher quelques notes sans déplacer les fichiers ni créer de projet inutile.
