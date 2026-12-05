@@ -283,6 +283,19 @@ La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien 
 `Deadline` reste hors GTD, comme `Topic` : une contrainte datée externe (renouvellement, contrôle, paiement), rattachée par `parent` (texte scalaire `"[[Nom exact]]"`) ou `topic`, sans statut, workflow ni contrôle structurel GTD. Elle peut porter un `gtd_domaine` facultatif pour la relier à un domaine, comme un `Topic`. Sa place dans les pages GTD sera traitée par [[Vues par défaut adaptées à chaque type GTD]] et [[Pages GTD structurées pour leur usage]].
 
 
+
+#### Préfixes des noms de fiches GTD
+
+Décision de Christian du 05/12/2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1578818336320655463. Le nom de fichier des fiches GTD d'horizon porte un préfixe selon leur type :
+
+- `RE-` : `GTD-RaisonDetre`
+- `V-` : `GTD-Vision`
+- `D-` : `GTD-Domaine`
+- `O-` : `GTD-Objectif`
+- `P-` : `GTD-Projet` et `GTD-ProjetMonolithe`
+
+Les étapes, routines, Topics et autres types n'ont pas de préfixe. Renommer une fiche existante dans Obsidian pour que ses liens suivent ; ne jamais renommer par écriture directe de fichier. Les liens utilisent le nom préfixé, par exemple `gtd_projet: ["[[P-202611 Nouvelle structure Projets]]"]`.
+
 ## Frontmatter
 
 **Principe** : tout type de page est créé à partir d'un template (via le bouton de sélection de type disponible dans toute page classique, ou directement via Templater). Les templates sont la source de vérité pour le frontmatter — ne pas créer de frontmatter manuellement.
