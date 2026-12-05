@@ -286,15 +286,17 @@ La compatibilité des outils MCP avec ce schéma reste à adapter ; leur ancien 
 
 #### Préfixes des noms de fiches GTD
 
-Décision de Christian du 05/12/2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1578818336320655463. Le nom de fichier des fiches GTD d'horizon porte un préfixe selon leur type :
+Décisions de Christian du 05/12/2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1578818336320655463 et https://discord.com/channels/1570093649499525302/1575236812933169245/1578828713573748891. Le nom de fichier des fiches GTD porte un préfixe selon leur type :
 
 - `RE-` : `GTD-RaisonDetre`
 - `V-` : `GTD-Vision`
 - `D-` : `GTD-Domaine`
 - `O-` : `GTD-Objectif`
 - `P-` : `GTD-Projet` et `GTD-ProjetMonolithe`
+- `E-` : `GTD-Etape`
 
-Les étapes, routines, Topics et autres types n'ont pas de préfixe. Renommer une fiche existante dans Obsidian pour que ses liens suivent ; ne jamais renommer par écriture directe de fichier. Les liens utilisent le nom préfixé, par exemple `gtd_projet: ["[[P-202611 Nouvelle structure Projets]]"]`.
+Les routines, Topics et autres types n'ont pas de préfixe. Renommer une fiche existante dans Obsidian pour que ses liens suivent ; ne jamais renommer par écriture directe de fichier. Les liens utilisent le nom préfixé, par exemple `gtd_projet: ["[[P-202611 Nouvelle structure Projets]]"]`.
+
 
 ## Frontmatter
 
