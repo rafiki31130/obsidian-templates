@@ -58,7 +58,7 @@ views:
       - property: file.name
         direction: ASC
   - type: table
-    name: Sprint — tableau
+    name: Sprint - tableau
     filters:
       and:
         - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"

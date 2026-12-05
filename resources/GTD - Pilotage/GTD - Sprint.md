@@ -9,7 +9,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "contexte_projets" })
 
 ## Kanban des étapes
 
-![[GTD.Etapes.base#Sprint]]
+![[GTD.Etapes.base#Sprint - tableau]]
 
 ## Charge et points à revoir
 
