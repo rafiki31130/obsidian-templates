@@ -7,12 +7,11 @@ type: Log
 **Journal de bord** chronologique d'un sujet précis (entrées datées successives).
 
 ## Caractéristiques
+Chaque entrée est datée ; le contenu s’accumule dans le temps.
 
-Chaque entrée est datée ; le contenu s'accumule dans le temps.
+Nommage automatique, commun avec Meeting : `YYYY-MM-DD HHhmm - ` (ex. `2026-11-16 14h05 - ` ; `:` est interdit dans un nom de fichier). À l’application du type (création de page ou *Définir le type*), la page est renommée avec la date et l’heure du moment, sans prompt de nommage et sans reprendre son ancien titre. Le suffixe après ` - ` reste vide, à compléter manuellement. Un titre `Parent @ …` est conservé en `parent:`. Une page déjà horodatée conserve son titre et son heure, même si le suffixe est encore vide.
 
-Nommage automatique, commun avec Meeting : `YYYY-MM-DD HHhmm - ` (ex. `2026-11-16 14h05 - ` ; `:` est interdit dans un nom de fichier). À l'application du type (création de page ou *Définir le type*), la page est renommée avec la date et l'heure du moment, sans prompt de nommage et sans reprendre son ancien titre. Le suffixe après ` - ` reste vide, à compléter manuellement. Un titre `Parent @ …` est conservé en `parent:`. Une page déjà horodatée conserve son titre et son heure, même si le suffixe est encore vide.
-
-Avec `Bloc-CreateChildPage`, le titre demandé devient le suffixe et `parent:` est rempli avec la page de départ, sans ajouter son nom au titre.
+Avec `Script-CreateChildPage`, le titre sélectionné (nettoyé) ou demandé devient le suffixe et `parent:` est rempli avec la page de départ, sans ajouter son nom au titre. La sélection est remplacée par le lien seulement après création réussie ; voir [[Configuration Obsidian pour reprise de r_templates]].
 
 ## Propriétés
 

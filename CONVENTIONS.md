@@ -330,7 +330,6 @@ Appliquer le template `Props-Archived` (ajoute `tags: [archived]` en frontmatter
 Bouton `button-addjournal` (« Add to journal », présent sur les pages enfant via `Page-DynHierarchy`) : applique le template `Props-AddToJournal`, qui ajoute `date: "[[YYYY-MM-DD]]"` (date du jour) en frontmatter.
 
 ### Templates de type (`type_*`)
-
 Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes propriétés et le même corps (les deux restent alignés). Les types codifiés GTD, CPT, RCT et SRC sont documentés sous `r_templates/resources/bases_properties/<Schéma>/type/` ; les types hors de ces familles, dont `Topic`, restent sous `properties/type/`. Principe : **structurer juste assez**. Chaque type ne porte que les propriétés qui servent une vue ou une recherche :
 
 - `topic:` liste de liens vers des fiches `Topic` ou `GTD-Domaine` jouant aussi ce rôle. Sous `pages/`, hors archives, hubs et notes techniques, le minimum est `topic` OU `parent` ; un parent dispense de Topic additionnel et `relations` seul ne suffit pas. Hors `pages/`, cette obligation ne s’applique pas ; définition unique : [[r_templates/resources/bases_properties/Commun/topic|topic]] ;
@@ -339,11 +338,11 @@ Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes pr
 - `person:` (liens) seulement là où il y a des interlocuteurs : Meeting, EntretienTech (et Person, qui se référence elle-même) ;
 - propriétés propres : Deadline (`next_due`, `recurrence`, `notice_days`, `action`), Projet (`statut`, `relations`), Recette (`DB_CUI_REC_*`), Splunk* (`external reference`), Learning (`rating` de 1 à 7), Person (`Anniversaire`).
 
-Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusion : ils peuvent donc contenir du code Templater. Dans le parcours ordinaire, `type_Log` et `type_Meeting` renomment automatiquement la page en `YYYY-MM-DD HHhmm - `, sans prompt de nommage ni reprise de l'ancien titre ; le suffixe reste vide, à compléter manuellement. Le parent éventuel du titre est conservé en propriété et une page déjà horodatée n'est pas renommée, même si son suffixe est encore vide. `Bloc-CreateChildPage` crée directement la note avec le titre saisi après l’horodatage. Ces templates s'appliquent via *Définir le type* ou à la création de page, pas via l'insertion de modèle du plugin de base.
+Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusion : ils peuvent donc contenir du code Templater. Dans le parcours ordinaire, `type_Log` et `type_Meeting` renomment automatiquement la page en `YYYY-MM-DD HHhmm - `, sans prompt de nommage ni reprise de l’ancien titre ; le suffixe reste vide, à compléter manuellement. Le parent éventuel du titre est conservé en propriété et une page déjà horodatée n’est pas renommée, même si son suffixe est encore vide. `Script-CreateChildPage` crée directement la note avec le titre sélectionné ou saisi après l’horodatage. Ces templates s’appliquent via *Définir le type* ou à la création de page, pas via l’insertion de modèle du plugin de base.
 
-Le corps éventuel du template (sections à remplir, vues intégrées) est placé par `Page-DynHierarchy` en bas de page, avant `## Notes`, curseur sous la première section à remplir ; `Script_ApplyType` l'insère au curseur.
+Le corps éventuel du template (sections à remplir, vues intégrées) est placé par `Page-DynHierarchy` en bas de page, avant `## Notes`, curseur sous la première section à remplir ; `Script_ApplyType` l’ajoute en fin de page après fusion du frontmatter, sans l’insérer au curseur ni dupliquer le corps existant.
 
-Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour chaque valeur de `type:` du vault qui n'a pas encore de template (aucun template existant n'est écrasé), dans le dossier du plugin de base « Modèles » (`templates/`). Contenu de départ minimal, à personnaliser : `type` (text) et `topic` (liens, multitext).
+Le script Templater `Script_GenerateTypeTemplates` crée `type_<Type>.md` pour chaque valeur de `type:` du vault qui n’a pas encore de template (aucun template existant n’est écrasé), dans le dossier du plugin de base « Modèles » (`templates/`). Contenu de départ minimal, à personnaliser : `type` (text) et `topic` (liens, multitext).
 
 
 ### Vues intégrées (Bases)
