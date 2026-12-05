@@ -6,7 +6,7 @@
 
 ## Logs
 `button-addlog`
-
+![[Relations.base]]
 
 
 ## Tasks
@@ -31,5 +31,3 @@ not done
 tag includes Next
 ```
 
-## Notes du jour
-![[Relations.base]]

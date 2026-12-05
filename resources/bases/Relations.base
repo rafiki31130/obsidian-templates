@@ -28,9 +28,9 @@ views:
       direction: ASC
     order:
       - file.name
-      - file.mtime
+      - parent
     sort:
-      - property: file.mtime
+      - property: file.ctime
         direction: DESC
     columnSize:
       file.name: 466
