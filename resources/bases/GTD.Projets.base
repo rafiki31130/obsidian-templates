@@ -119,6 +119,9 @@ views:
     filters:
       and:
         - list(gtd_objectif).contains(this.file.asLink())
+    groupBy:
+      property: gtd_statut_projet
+      direction: ASC
     order:
       - file.name
       - type
