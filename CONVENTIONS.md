@@ -477,6 +477,20 @@ Appel :
 Structure cible du bloc `## Tasks` dans le journal :
 
 ```md
+
+### Écrire sans MCP (fichiers ou ligne de commande)
+
+Décision de Christian du 05/12/2026 : https://discord.com/channels/1570093649499525302/1575236812933169245/1578798601533132902. Le MCP applique ces règles automatiquement. Un agent qui écrit directement dans les fichiers du vault ou par la ligne de commande Obsidian les applique lui-même :
+
+- **Création** : partir de `r_templates/templates/type_<Type>.md` (types GTD, Topic, Deadline) en remplaçant seulement `{{title}}`. Vérifier l'absence du fichier avant de créer et ne jamais écraser une note existante. Une étape va dans le dossier de son projet s'il existe, sinon dans `pages/1. Projets/` ; les autres types suivent la structure de `pages/` décrite ici.
+- **Liens** : `parent` est un texte scalaire `"[[Nom]]"`, jamais une liste. Les autres liens structurants (`gtd_projet`, `gtd_predecesseurs`, `topic`, etc.) sont des listes de `"[[Nom]]"`, sans `.md`, avec le chemin `[[dossier/Nom]]` seulement si le nom est ambigu.
+- **Types liés** : chaque lien vise le type attendu par le modèle, par exemple `gtd_projet` vers un `GTD-Projet` ou un `GTD-ProjetMonolithe`, `gtd_predecesseurs` vers une `GTD-Etape`.
+- **Statuts** : utiliser une valeur exacte du catalogue `r_templates/resources/bases_properties/GTD/<propriété>/` (`gtd_statut_projet`, `gtd_statut_etape`, `gtd_statut_routine`, `gtd_statut_objectif`). Toute autre valeur est une erreur.
+- **Tâches** : respecter la section « Modèle de tâches » ; une tâche hors de ce format est invisible pour les vues et le MCP.
+- **Modification** : relire la note juste avant d'écrire, ne changer que la partie visée et préserver frontmatter, corps et vues intégrées. Ne pas remplacer une section entière qui contient des vues, comme `## To-dos` d'une étape.
+- **Zones interdites** : ne jamais écrire dans `.obsidian/`, `.git/` ni `.trash/` ; ne pas lire ni modifier une note taguée `confidentiel`.
+- **Journal d'étape** : ordre antichronologique. Chaque nouvelle entrée `### <date> : <objet>` se place en tête de `## Journal`. Les journaux antérieurs au 05/12/2026 gardent leur ordre d'origine.
+
 ## Tasks
 - [i] [[✅Tasks|All tasks]] / [[🛠️Projets.base|All projects]]
 `button-quicktask`
