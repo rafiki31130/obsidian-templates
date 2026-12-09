@@ -1,0 +1,97 @@
+filters:
+  and:
+  - file.ext == "md"
+  - '!file.inFolder("r_templates")'
+  - '!file.inFolder(".trash")'
+  - (type == "GTD-ProjetMonolithe")
+properties:
+  file.name:
+    displayName: Nom
+  gtd_statut_projet:
+    displayName: Statut projet
+  gtd_statut_etape:
+    displayName: Statut étape
+  gtd_domaine:
+    displayName: Domaine
+  gtd_objectif:
+    displayName: Objectif
+  gtd_echeance:
+    displayName: Échéance
+  topic:
+    displayName: Sujets
+  gtd_predecesseurs:
+    displayName: Prédécesseurs
+  formula.nombre_predecesseurs_bloquants:
+    displayName: Prédécesseurs à terminer
+views:
+- type: table
+  name: Portefeuille
+  filters:
+    and:
+    - gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne"
+  groupBy:
+    property: gtd_statut_projet
+    direction: ASC
+  order:
+  - file.name
+  - gtd_statut_projet
+  - gtd_statut_etape
+  - gtd_domaine
+  - gtd_objectif
+  - gtd_echeance
+  - topic
+  - gtd_predecesseurs
+  sort:
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Tous
+  order:
+  - file.name
+  - gtd_statut_projet
+  - gtd_statut_etape
+  - gtd_domaine
+  - gtd_objectif
+  - gtd_echeance
+  - topic
+  - gtd_predecesseurs
+  sort:
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Sans domaine ni objectif
+  filters:
+    and:
+    - gtd_domaine.isEmpty() && gtd_objectif.isEmpty()
+  order:
+  - file.name
+  - gtd_statut_projet
+  - gtd_statut_etape
+  - gtd_domaine
+  - gtd_objectif
+  - gtd_echeance
+  - topic
+  - gtd_predecesseurs
+  sort:
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Dépendances
+  filters:
+    and:
+    - formula.nombre_predecesseurs_bloquants > 0
+    - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
+    - '!file.inFolder("pages/4. Archives")'
+    - '!file.hasTag("archived")'
+  order:
+  - file.name
+  - gtd_statut_etape
+  - gtd_predecesseurs
+  - formula.nombre_predecesseurs_bloquants
+  sort:
+  - property: file.name
+    direction: ASC
+formulas:
+  nombre_predecesseurs_bloquants: list(gtd_predecesseurs).filter(value && (!file(value)
+    || (file(value).properties.type != "GTD-Etape" && file(value).properties.type
+    != "GTD-ProjetMonolithe") || file(value).properties.gtd_statut_etape != "8.terminee")).length

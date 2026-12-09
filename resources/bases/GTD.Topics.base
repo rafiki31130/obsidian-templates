@@ -1,0 +1,56 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "Topic" || type == "GTD-Domaine"'
+    - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash")'
+    - '!file.inFolder("pages/4. Archives") && !file.hasTag("archived")'
+# Les domaines servent systématiquement aussi de Topics, sans changer leur type.
+# Chemin legacy conservé ; Sans domaine est une information, pas une anomalie.
+formulas:
+  domaine_facultatif: '"Domaine facultatif, aucune anomalie"'
+properties:
+  formula.domaine_facultatif:
+    displayName: Information facultative
+  file.name:
+    displayName: Topic
+  gtd_domaine:
+    displayName: Domaine GTD facultatif
+  parent:
+    displayName: Parent éventuel (Topic ou domaine)
+views:
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - gtd_domaine
+      - parent
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Topics du domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - 'list(parent).contains(link(this.file.path)) || list(gtd_domaine).contains(link(this.file.path))'
+    order:
+      - file.name
+      - gtd_domaine
+      - parent
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Sans domaine
+    filters:
+      and:
+        - 'type == "Topic"'
+        - 'list(parent).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0 && list(gtd_domaine).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length == 0'
+    order:
+      - file.name
+      - parent
+      - gtd_domaine
+      - formula.domaine_facultatif
+    sort:
+      - property: file.name
+        direction: ASC

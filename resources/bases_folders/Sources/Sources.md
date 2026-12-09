@@ -1,0 +1,5 @@
+---
+type: Hub
+---
+
+![[Sources.base]]

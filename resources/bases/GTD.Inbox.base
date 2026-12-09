@@ -1,0 +1,152 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type != "hub" && type != "Hub"
+    - '!file.inFolder("pages/4. Archives")'
+    - '!file.hasTag("archived")'
+    - '!file.inFolder("r_templates") && !file.inFolder("r_wiki") && !file.inFolder("r_knowledge_base_pro") && !file.inFolder(".trash") && !file.inFolder("journals")'
+    - or:
+        - file.inFolder("pages")
+        - file.inFolder("bases")
+        - file.inFolder("fleeting")
+        - formula.objet_gtd
+formulas:
+  objet_gtd: type == "GTD-RaisonDetre" || type == "GTD-Vision" || type == "GTD-Objectif" || type == "GTD-Domaine" || type == "GTD-Projet" || type == "GTD-Etape" || type == "GTD-ProjetMonolithe" || type == "GTD-Routine"
+  raison_detre_valide: list(gtd_raison_detre).filter(value && file(value) && file(value).properties.type == "GTD-RaisonDetre").length > 0
+  vision_valide: list(gtd_vision).filter(value && file(value) && file(value).properties.type == "GTD-Vision").length > 0
+  domaine_valide: list(gtd_domaine).filter(value && file(value) && file(value).properties.type == "GTD-Domaine").length > 0
+  objectif_valide: list(gtd_objectif).filter(value && file(value) && file(value).properties.type == "GTD-Objectif").length > 0
+  projet_valide: list(gtd_projet).filter(value && file(value) && file(value).properties.type == "GTD-Projet").length > 0
+  rattachement_gtd_manquant: (type == "GTD-Vision" && !formula.raison_detre_valide) || (type == "GTD-Domaine" && !formula.vision_valide && !formula.raison_detre_valide) || (type == "GTD-Objectif" && !formula.vision_valide && !formula.domaine_valide) || ((type == "GTD-Projet" || type == "GTD-ProjetMonolithe") && !formula.objectif_valide && !formula.domaine_valide) || (type == "GTD-Etape" && !formula.projet_valide) || (type == "GTD-Routine" && !formula.domaine_valide)
+  note_ordinaire_a_trier: file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty() && parent.isEmpty()
+  selection_exploratoire: '"Exploratoire : absence des liens GTD historiques, pas conformité"'
+properties:
+  file.name:
+    displayName: Note
+  type:
+    displayName: Type
+  topic:
+    displayName: Topic
+  formula.selection_exploratoire:
+    displayName: Sélection exploratoire
+  parent:
+    displayName: Parent
+  relations:
+    displayName: Relations
+  gtd_projet:
+    displayName: Projet GTD
+  gtd_objectif:
+    displayName: Objectif GTD
+  gtd_domaine:
+    displayName: Domaine GTD
+  gtd_vision:
+    displayName: Vision GTD
+  gtd_raison_detre:
+    displayName: Raison d'être GTD
+  gtd_routine:
+    displayName: Routine GTD
+views:
+  - type: table
+    name: À trier
+    filters:
+      and:
+        - (file.inFolder("pages") && topic.isEmpty() && parent.isEmpty()) || formula.rattachement_gtd_manquant
+    order:
+      - file.name
+      - type
+      - topic
+      - parent
+      - relations
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+      - gtd_vision
+      - gtd_raison_detre
+      - gtd_routine
+    sort:
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 461
+      note.type: 113
+  - type: table
+    name: GTD sans Topic
+    filters:
+      and:
+        - file.inFolder("pages") && formula.objet_gtd && topic.isEmpty() && parent.isEmpty()
+    order:
+      - file.name
+      - type
+      - topic
+      - parent
+      - relations
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+      - gtd_routine
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: GTD à rattacher
+    filters:
+      and:
+        - formula.rattachement_gtd_manquant
+    order:
+      - file.name
+      - type
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+      - gtd_vision
+      - gtd_raison_detre
+      - gtd_routine
+    sort:
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: À trier candidate
+    filters:
+      and:
+        - gtd_projet.isEmpty() && gtd_objectif.isEmpty() && gtd_domaine.isEmpty() && gtd_vision.isEmpty() && gtd_raison_detre.isEmpty() && gtd_routine.isEmpty()
+    order:
+      - file.name
+      - type
+      - gtd_projet
+      - gtd_objectif
+      - gtd_domaine
+      - gtd_vision
+      - gtd_raison_detre
+      - gtd_routine
+      - parent
+      - formula.selection_exploratoire
+    sort:
+      - property: gtd_domaine
+        direction: ASC
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 366
+  - type: table
+    name: Informations sans Topic
+    filters:
+      and:
+        - file.inFolder("pages") && !formula.objet_gtd && topic.isEmpty() && parent.isEmpty()
+    order:
+      - file.name
+      - type
+      - topic
+      - parent
+      - gtd_projet
+      - gtd_routine
+    sort:
+      - property: type
+        direction: ASC
+      - property: file.name
+        direction: ASC

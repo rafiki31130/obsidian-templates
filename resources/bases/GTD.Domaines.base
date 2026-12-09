@@ -1,0 +1,74 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("r_templates")'
+    - '!file.inFolder(".trash")'
+    - (type == "GTD-Domaine")
+properties:
+  file.name:
+    displayName: Nom
+  gtd_vision:
+    displayName: Vision
+  gtd_raison_detre:
+    displayName: Raison d'être
+  topic:
+    displayName: Sujets
+views:
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - gtd_vision
+      - gtd_raison_detre
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 222
+      note.gtd_vision: 465
+  - type: table
+    name: Domaines de la raison d'être
+    filters:
+      and:
+        - list(gtd_raison_detre).contains(link(this.file.path))
+    order:
+      - file.name
+      - gtd_vision
+      - gtd_raison_detre
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Domaines de la vision
+    filters:
+      and:
+        - list(gtd_vision).contains(this.file.asLink())
+    order:
+      - file.name
+      - gtd_vision
+      - gtd_raison_detre
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+    order:
+      - file.name
+      - gtd_vision
+      - gtd_raison_detre
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      note.gtd_vision: 472
+      note.gtd_raison_detre: 201
