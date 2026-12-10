@@ -78,6 +78,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      file.name: 318
   - type: table
     name: Tous
     order:
