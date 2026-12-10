@@ -10,8 +10,8 @@
 
 ## Signaler une demande
 
-- Une tâche suivie attribuée à l’agent est une ligne Tasks ouverte portant les deux tags exacts `#Todo` et `#Agent`. La casse fait partie du signal. `#Todo` seul ne délègue pas l’action ; `#Agent` n’est ni une priorité ni une échéance.
-- Une checklist locale reste sans `#Todo`. Un to-do interne `#agent`, en minuscule, peut détailler le travail explicitement confié dans une fiche ; il n’est pas un signal autonome de délégation et ne remplace pas `#Todo #Agent`. Ne pas normaliser les tags ni créer une seconde tâche globale pour la même action.
+- Une tâche suivie attribuée à l’agent est une ligne Tasks ouverte portant les deux tags `#Todo` et `#Agent`, quelle que soit leur casse (`#agent` vaut `#Agent`). `#Todo` seul ne délègue pas l’action ; `#Agent` n’est ni une priorité ni une échéance.
+- Une checklist locale reste sans `#Todo`. Une checklist `#agent` sans `#Todo` peut détailler le travail explicitement confié dans une fiche, par exemple pour un seul agent chargé de toutes les traiter d’un coup ; elle n’est pas un signal autonome de délégation et ne remplace pas `#Todo #Agent`. Ne pas normaliser les tags ni créer une seconde tâche globale pour la même action.
 - Dans un journal, résoudre les liens explicites sur la ligne sans choisir arbitrairement le premier. Hors journal, la page hôte fournit le contexte. Une tâche sans projet peut être légitime : ne lui inventer ni rattachement ni date ; clarifier seulement le contexte indispensable au travail.
 
 ### Cadrage ou réalisation
