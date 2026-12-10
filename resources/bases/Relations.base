@@ -121,10 +121,11 @@ views:
       - date
       - person
       - topic
-      - file.mtime
     sort:
       - property: date
         direction: DESC
+    columnSize:
+      file.name: 608
   - type: table
     name: Réflexions
     filters:
