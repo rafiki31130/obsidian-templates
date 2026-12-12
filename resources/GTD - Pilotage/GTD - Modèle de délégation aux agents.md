@@ -18,17 +18,17 @@
 
 | Objet | Propriété de statut | Demande de cadrage | Travail délégué |
 |---|---|---|---|
-| `GTD-Projet` | `gtd_statut_projet` | `0.cadrage_agent` | `5.delegation_agent` |
+| `GTD-Projet` | `gtd_statut_projet` | `0.cadrage_agent` | Aucun statut projet : déléguer ses étapes. |
 | `GTD-Etape` | `gtd_statut_etape` | `0.cadrage_agent` | `5.delegation_agent` |
-| `GTD-ProjetMonolithe` | Les deux propriétés, indépendantes | Lire le mode demandé sur chaque axe, sans les fusionner. | Une seule fiche et une seule demande pour le travail confié, pas une prise en charge par axe. |
+| `GTD-ProjetMonolithe` | Les deux propriétés, indépendantes | Lire le mode demandé sur chaque axe, sans les fusionner. | `5.delegation_agent` sur `gtd_statut_etape` seulement. Une seule fiche et une seule demande pour le travail confié, pas une prise en charge par axe. |
 
 **`0.cadrage_agent` demande une proposition, pas sa réalisation.** Accuser réception, préciser résultat, périmètre et critère de fin, remettre la proposition puis attendre l’accord humain. L’acquittement et la proposition remise ne changent pas ce statut. Le passage à la réalisation exige un accord explicite sur le travail confié ; il n’est jamais déduit du cadrage. Si les deux axes d’un monolithe expriment des demandes incompatibles, clarifier le mode avant toute réalisation.
 
-**`5.delegation_agent` permet seulement l’exécution convenue.** Vérifier le rattachement réel de la fiche. Un projet ou monolithe se rattache à un domaine ou à un objectif, les deux étant admis. Une étape porte ses liens `gtd_projet`, éventuellement vers plusieurs projets. Ne pas modifier le contexte pour le rendre éligible.
+**`5.delegation_agent` permet seulement l’exécution convenue.** Ce statut existe pour les étapes et le volet étape des monolithes, pas pour `gtd_statut_projet`. Vérifier le rattachement réel de la fiche. Un monolithe se rattache à un domaine ou à un objectif, les deux étant admis. Une étape porte ses liens `gtd_projet`, éventuellement vers plusieurs projets. Ne pas modifier le contexte pour le rendre éligible.
 
 ### Conditions d’exécution d’une étape
 
-1. Vérifier qu’au moins un parent de type `GTD-Projet` est engagé, en `2.actif` ou `5.delegation_agent`. Un projet `4.bloque` reste ouvert, mais ne suffit pas à autoriser l’exécution de ses étapes. Pour une étape partagée, un seul parent engagé suffit ; conserver les autres liens.
+1. Vérifier qu’au moins un parent de type `GTD-Projet` est engagé, en `2.actif`. Un projet `4.bloque` reste ouvert, mais ne suffit pas à autoriser l’exécution de ses étapes. Pour une étape partagée, un seul parent engagé suffit ; conserver les autres liens.
 2. Vérifier tous les `gtd_predecesseurs` applicables, sans en inventer si la liste est vide. Chaque cible doit être une `GTD-Etape` ou un `GTD-ProjetMonolithe` en `gtd_statut_etape: 8.terminee`, y compris si elle appartient à un autre projet. `7.validation` ou un abandon ne lèvent pas une dépendance. Une cible introuvable, inaccessible, de mauvais type, une auto-dépendance ou un cycle imposent une revue, pas un démarrage.
 3. Pour un monolithe, son propre `gtd_statut_projet` établit l’engagement ; son `gtd_statut_etape` porte le travail et les dépendances. Son auto-lien n’est pas un parent d’étape enfant. Le monolithe conserve ses actions dans la même fiche, sans étape enfant.
 

@@ -111,12 +111,12 @@ parent: "[[Nom exact du parent]]"
 
 | Propriété | Valeurs exactes de l'instantané |
 |---|---|
-| `gtd_statut_projet` | `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `5.delegation_agent`, `8.termine`, `9.abandonne` |
+| `gtd_statut_projet` | `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `8.termine`, `9.abandonne` |
 | `gtd_statut_etape` | `0.cadrage_agent`, `1.en_attente`, `2.a_demarrer`, `3.en_cours`, `4.bloquee`, `5.delegation_agent`, `6.delegue`, `7.validation`, `8.terminee`, `9.abandonnee` |
 | `gtd_statut_objectif` | `1.propose`, `2.actif`, `3.en_pause`, `8.atteint`, `9.abandonne` |
 | `gtd_statut_routine` | `1.en_essai`, `2.active`, `3.en_pause`, `9.abandonnee` |
 
-**Distinguer délégation projet et blocage.** `5.delegation_agent` sur `gtd_statut_projet` désigne un projet engagé, actif, présent dans le contexte du Sprint et compté dans la charge projet. `4.bloque` reste un statut projet ouvert et connu, affiché au Portefeuille, sans engagement ni charge projet. Le volet étape conserve `4.bloquee` et `5.delegation_agent`, sans renumérotation. Comparer les consommateurs au catalogue avant toute conversion et ne pas propager un ancien alias de statut. Les anciens statuts d’étape `1.a_preparer` et `2.prete` ne figurent pas dans le catalogue effectif.
+**Pas de délégation au niveau du projet.** `gtd_statut_projet` n'a pas de valeur `5.delegation_agent` : un projet se délègue par ses étapes, un monolithe par son `gtd_statut_etape`. Une ancienne valeur `4.delegation_agent` ou `5.delegation_agent` sur un projet est à revoir, sans conversion automatique. `4.bloque` reste un statut projet ouvert et connu, affiché au Portefeuille, sans engagement ni charge projet. Le volet étape conserve `4.bloquee` et `5.delegation_agent`, sans renumérotation. Comparer les consommateurs au catalogue avant toute conversion et ne pas propager un ancien alias de statut. Les anciens statuts d’étape `1.a_preparer` et `2.prete` ne figurent pas dans le catalogue effectif.
 
 | Ancien `statut` | Proposition pour projet | Proposition pour étape ou volet étape d'un monolithe |
 |---|---|---|

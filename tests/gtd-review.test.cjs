@@ -195,7 +195,7 @@ test("l'ancienne délégation projet 4.delegation_agent est un statut inconnu", 
   }
 });
 
-test("la délégation projet 5.delegation_agent engage le projet, le Sprint et la charge", () => {
+test("5.delegation_agent n'est plus un statut projet : statut inconnu, sans engagement ni Sprint ni charge", () => {
   for (const type of ["GTD-Projet", "GTD-ProjetMonolithe"]) {
     const p = page("Délégué", {
       type, gtd_statut_projet: "5.delegation_agent", gtd_statut_etape: "5.delegation_agent",
@@ -205,11 +205,25 @@ test("la délégation projet 5.delegation_agent engage le projet, le Sprint et l
     });
     const pages = type === "GTD-Projet" ? [p, e] : [p];
     const review = buildGtdReview(pages, resolve);
-    assert.deepEqual(review.activeProjects, [p], type);
-    assert.deepEqual(review.sprint, [type === "GTD-Projet" ? e : p], type);
-    assert.equal(review.charge, type === "GTD-Projet" ? 2 : 1, type);
-    assert.equal(review.issues.some(i => i.id === "statut_invalide" || i.id === "etape_sans_parent_actif"), false, type);
+    const invalid = review.issues.filter(i => i.id === "statut_invalide");
+    assert.deepEqual(invalid.map(i => i.detail), ["gtd_statut_projet : 5.delegation_agent"], type);
+    assert.deepEqual(review.activeProjects, [], type);
+    assert.deepEqual(review.sprint, [], type);
+    // L'étape en charge compte toujours (règle inchangée) ; seul le projet ne compte plus.
+    assert.equal(review.charge, type === "GTD-Projet" ? 1 : 0, type);
+    if (type === "GTD-Projet") assert.equal(review.issues.some(i => i.id === "etape_sans_parent_actif" && i.page === e), true);
   }
+});
+
+test("un monolithe actif délégué par son statut d'étape reste engagé, au Sprint et dans la charge", () => {
+  const p = page("Monolithe délégué", {
+    type: "GTD-ProjetMonolithe", gtd_statut_projet: "2.actif", gtd_statut_etape: "5.delegation_agent",
+  });
+  const review = buildGtdReview([p], resolve);
+  assert.deepEqual(review.activeProjects, [p]);
+  assert.deepEqual(review.sprint, [p]);
+  assert.equal(review.charge, 1);
+  assert.equal(review.issues.some(i => i.id === "statut_invalide" || i.id === "etape_sans_parent_actif"), false);
 });
 
 test("4.bloque est connu et ouvert, sans engagement projet ni charge ni Sprint", () => {

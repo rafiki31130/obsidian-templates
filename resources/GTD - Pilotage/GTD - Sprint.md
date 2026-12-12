@@ -1,5 +1,5 @@
 
-Revue hebdomadaire du travail concret. Ce tableau contient les étapes liées à au moins un projet actif ou délégué et les monolithes actifs ou délégués.
+Revue hebdomadaire du travail concret. Ce tableau contient les étapes liées à au moins un projet actif et les monolithes actifs.
 
 [[GTD - Pilotage]] · [[GTD - Inbox]] · [[GTD - Portefeuille]] · [[GTD - Contrôles#Étapes]] · [[GTD - Contrôles#Rattachements et statuts]]
 

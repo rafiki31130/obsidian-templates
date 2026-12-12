@@ -4,7 +4,7 @@ Vue d'ensemble de ce qui est engagé, en une page : objectifs actifs, projets en
 ```dataviewjs
 // Lecture seule : aucune propriété n'est modifiée par cette vue.
 const EXCL = /^(r_templates|r_wiki|r_knowledge_base_pro|\.trash|journals)\/|(^|\/)4\. Archives\//;
-const ENGAGED_P = ["2.actif", "5.delegation_agent"];
+const ENGAGED_P = ["2.actif"];
 const CHARGE_E = ["3.en_cours", "5.delegation_agent", "6.delegue", "7.validation"];
 // Seuil d'alerte unique : propriété `seuil_charge_gtd` de GTD - Pilotage (10 par défaut).
 const SEUIL = Number(dv.page("GTD - Pilotage")?.seuil_charge_gtd) > 0 ? Number(dv.page("GTD - Pilotage").seuil_charge_gtd) : 10;

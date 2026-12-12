@@ -19,7 +19,7 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
     const isRoutine = p => p.type === 'GTD-Routine';
     const gtdTypes = new Set(['GTD-RaisonDetre','GTD-Vision','GTD-Domaine','GTD-Objectif','GTD-Projet','GTD-ProjetMonolithe','GTD-Etape','GTD-Routine']);
     const routineOpen = r => ['1.en_essai', '2.active'].includes(r.gtd_statut_routine);
-    const isActiveProject = p => isProject(p) && !archived(p) && ['2.actif','5.delegation_agent'].includes(p.gtd_statut_projet);
+    const isActiveProject = p => isProject(p) && !archived(p) && ['2.actif'].includes(p.gtd_statut_projet);
     const isOpen = p => !['8.termine', '9.abandonne'].includes(p.gtd_statut_projet);
     const stepOpen = p => !['8.terminee', '9.abandonnee'].includes(p.gtd_statut_etape);
     const projects = all.filter(isProject);
@@ -124,7 +124,7 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
     const fields = {gtd_raison_detre:'GTD-RaisonDetre',gtd_vision:'GTD-Vision',gtd_objectif:'GTD-Objectif',gtd_domaine:'GTD-Domaine',gtd_projet:'GTD-Projet',gtd_etape:['GTD-Etape','GTD-ProjetMonolithe'],gtd_routine:'GTD-Routine'};
     // Sur une routine, gtd_projet référence le projet ou le monolithe qui l'installe.
     const allowedTypes = (p, field) => isRoutine(p) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
-    const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','5.delegation_agent','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.en_attente','2.a_demarrer','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};
+    const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.en_attente','2.a_demarrer','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};
     for (const p of all.filter(p => !archived(p))) {
         if (/^pages\//.test(path(p)) && !clean(p.topic).length && !clean(p.parent).length) add('note_sans_rattachement_commun','rattachements','Pages sans Topic ni parent',p,'Sous pages/ uniquement, renseigner topic OU parent : l’un ou l’autre suffit. Relations seul ne satisfait pas ce minimum. Ne rien inventer ; les rattachements structurels GTD restent contrôlés séparément.');
         // Les notes ordinaires gardent leurs parents, relations et liens historiques libres.
