@@ -11,10 +11,14 @@ vault/
 ├── pages/       ← notes libres, projets, documentations
 ├── journals/    ← daily notes (YYYY-MM-DD.md)
 ├── fleeting/    ← notes éphémères (FLT-YYYY.MM.DDThh.mm.ss.md)
-├── templates/   ← templates Obsidian (lecture seule)
-├── templater/   ← scripts Templater (lecture seule)
-├── properties/  ← valeurs autorisées par propriété (lecture seule)
-└── resources/   ← vues globales Tasks, Bases (lecture seule)
+└── r_templates/ ← modèles et ressources partagés (lecture seule)
+    ├── templates/   ← templates Obsidian
+    ├── templater/   ← scripts Templater
+    ├── properties/  ← valeurs autorisées par propriété
+    ├── resources/   ← vues globales Tasks, Bases (dont bases/ et bases_properties/)
+    ├── scripts/     ← scripts de vues (Dataview)
+    ├── skills/      ← instructions pour agents
+    └── tests/       ← tests portables
 ```
 
 ### Dossier `pages/`
