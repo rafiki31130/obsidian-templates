@@ -96,6 +96,29 @@ views:
   - property: gtd_echeance
     direction: ASC
 - type: table
+  name: Tâches actives (tout)
+  filters:
+    and:
+    - formula.ouverte
+  order:
+  - file.name
+  - gtd_statut_tache
+  - gtd_debut
+  - gtd_echeance
+  - formula.near_parent
+  - gtd_domaine
+  - gtd_projet
+  - gtd_etape
+  - gtd_routine
+  - parent
+  - topic
+  - tags
+  sort:
+  - property: gtd_statut_tache
+    direction: ASC
+  - property: gtd_echeance
+    direction: ASC
+- type: table
   name: En attente
   filters:
     and:
