@@ -10,6 +10,8 @@ filters:
   - '!file.tags.containsAny("archived")'
 formulas:
   days_left: (next_due-today()).days
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
+    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
 views:
 - type: table
   name: À venir
@@ -79,9 +81,8 @@ views:
   - formula.days_left
   - action
   - recurrence
-  - parent
+  - formula.near_parent
   - topic
-  - gtd_domaine
   sort:
   - property: next_due
     direction: ASC
@@ -100,9 +101,11 @@ views:
   - formula.days_left
   - action
   - recurrence
-  - parent
+  - formula.near_parent
   - topic
-  - gtd_domaine
   sort:
   - property: next_due
     direction: ASC
+properties:
+  formula.near_parent:
+    displayName: Parent proche

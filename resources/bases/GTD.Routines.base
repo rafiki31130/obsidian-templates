@@ -15,6 +15,8 @@ properties:
     displayName: Projet
   gtd_statut_routine:
     displayName: Statut routine
+  formula.near_parent:
+    displayName: Parent proche
 views:
 - type: table
   name: Toutes
@@ -23,9 +25,7 @@ views:
     direction: ASC
   order:
   - file.name
-  - gtd_domaine
-  - gtd_objectif
-  - gtd_projet
+  - formula.near_parent
   - gtd_statut_routine
   sort:
   - property: file.name
@@ -40,8 +40,7 @@ views:
     - gtd_statut_routine != "9.abandonnee"
   order:
   - file.name
-  - gtd_objectif
-  - gtd_projet
+  - formula.near_parent
   - gtd_statut_routine
   sort:
   - property: file.name
@@ -58,8 +57,7 @@ views:
     direction: ASC
   order:
   - file.name
-  - gtd_objectif
-  - gtd_projet
+  - formula.near_parent
   - gtd_statut_routine
   sort:
   - property: file.name
@@ -80,9 +78,10 @@ views:
   order:
   - file.name
   - gtd_statut_routine
-  - gtd_domaine
-  - gtd_objectif
-  - gtd_projet
+  - formula.near_parent
   sort:
   - property: file.name
     direction: ASC
+formulas:
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
+    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))

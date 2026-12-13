@@ -17,14 +17,15 @@ properties:
     displayName: Échéance
   topic:
     displayName: Sujets
+  formula.near_parent:
+    displayName: Parent proche
 views:
 - type: table
   name: Tous
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_vision
-  - gtd_domaine
+  - formula.near_parent
   - gtd_echeance
   - topic
   sort:
@@ -38,8 +39,7 @@ views:
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_vision
-  - gtd_domaine
+  - formula.near_parent
   - gtd_echeance
   - topic
   sort:
@@ -55,8 +55,7 @@ views:
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_vision
-  - gtd_domaine
+  - formula.near_parent
   - gtd_echeance
   - topic
   sort:
@@ -72,8 +71,7 @@ views:
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_vision
-  - gtd_domaine
+  - formula.near_parent
   - gtd_echeance
   - topic
   sort:
@@ -95,8 +93,7 @@ views:
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_domaine
-  - gtd_vision
+  - formula.near_parent
   - gtd_echeance
   - topic
   sort:
@@ -114,8 +111,7 @@ views:
   order:
   - file.name
   - gtd_statut_objectif
-  - gtd_vision
-  - gtd_domaine
+  - formula.near_parent
   - gtd_echeance
   sort:
   - property: file.name
@@ -124,3 +120,6 @@ views:
     file.name: 414
     note.gtd_statut_objectif: 100
     note.gtd_vision: 584
+formulas:
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
+    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
