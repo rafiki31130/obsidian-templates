@@ -1,0 +1,126 @@
+model:
+  version: 1
+  kind: Table
+  columns: []
+pluginVersion: 1.0.0
+filters:
+  and:
+    - type == "GTD-Tache"
+    - '!file.inFolder("pages/4. Archives")'
+    - '!file.tags.containsAny("archived")'
+formulas:
+  ouverte: gtd_statut_tache == "1.a_faire" || gtd_statut_tache == "2.en_cours" || gtd_statut_tache == "3.en_attente"
+  echue: ouverte && gtd_echeance && gtd_echeance < today()
+views:
+  - type: table
+    name: Aujourd'hui
+    filters:
+      and:
+        - formula.ouverte
+        - gtd_echeance && gtd_echeance <= today()
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
+      - topic
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: En retard
+    filters:
+      and:
+        - formula.echue
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
+      - parent
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: À faire
+    filters:
+      and:
+        - formula.ouverte
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_debut
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
+      - gtd_routine
+      - topic
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: En attente
+    filters:
+      and:
+        - gtd_statut_tache == "3.en_attente"
+    order:
+      - file.name
+      - gtd_debut
+      - gtd_echeance
+      - gtd_projet
+      - parent
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: Inbox des tâches
+    filters:
+      and:
+        - formula.ouverte
+        - list(gtd_projet).isEmpty()
+        - list(gtd_etape).isEmpty()
+        - list(gtd_routine).isEmpty()
+        - list(parent).isEmpty()
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_echeance
+      - date
+      - topic
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Tâches de la page
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - list(gtd_projet).contains(link(this.file.path)) || list(gtd_etape).contains(link(this.file.path)) || list(gtd_routine).contains(link(this.file.path)) || list(parent).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_debut
+      - gtd_echeance
+      - gtd_fin
+      - parent
+      - topic
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: Terminées récemment
+    filters:
+      and:
+        - gtd_statut_tache == "8.terminee" || gtd_statut_tache == "9.annulee"
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_fin
+      - gtd_projet
+      - gtd_etape
+    sort:
+      - property: gtd_fin
+        direction: DESC

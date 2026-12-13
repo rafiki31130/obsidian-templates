@@ -5,7 +5,7 @@ Définitions communes du schéma **GTD**. Chaque propriété est définie une se
 
 Champs génériques : [[r_templates/resources/bases_properties/Commun/Commun|Schéma commun]].
 
-Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Visions`.
+Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Taches`, `GTD.Visions`.
 
 ## Propriétés
 
@@ -15,7 +15,9 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/formula.nombre_predecesseurs_bloquants|formula.nombre_predecesseurs_bloquants]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/GTD/formula.projet_actif|formula.projet_actif]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/GTD/gtd_domaine|gtd_domaine]] | **Texte ou liste de liens** |
+| [[r_templates/resources/bases_properties/GTD/gtd_debut|gtd_debut]] | **Date** |
 | [[r_templates/resources/bases_properties/GTD/gtd_echeance|gtd_echeance]] | **Date** |
+| [[r_templates/resources/bases_properties/GTD/gtd_fin|gtd_fin]] | **Date** |
 | [[r_templates/resources/bases_properties/GTD/gtd_horizon|gtd_horizon]] | **Nombre** |
 | [[r_templates/resources/bases_properties/GTD/gtd_objectif|gtd_objectif]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_projet|gtd_projet]] | **Liste** |
@@ -25,8 +27,11 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_objectif/gtd_statut_objectif|gtd_statut_objectif]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|gtd_statut_projet]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_routine/gtd_statut_routine|gtd_statut_routine]] | **Texte** |
+| [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|gtd_statut_tache]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_vision|gtd_vision]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/type/type|type]] | **Texte** |
+
+Le type [[r_templates/resources/bases_properties/GTD/type/GTD-Tache|GTD-Tache]] suit le modèle de tâches de [[CONVENTIONS#Modèle de tâches]] : ni ascendant GTD attendu, ni domaine, ni objectif, ni auto-lien ni auto-parent. Ses propriétés propres sont `gtd_statut_tache`, `gtd_debut` et `gtd_fin`. Il n’apparaît ni au Portefeuille, ni au Sprint, ni dans la charge.
 
 Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée. La fréquence d'une routine n'est pas une propriété : elle est portée par sa tâche récurrente 🔁.
 
@@ -62,7 +67,7 @@ Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/
 
 Le domaine d’un Topic est facultatif ; conserver son `parent` direct et son éventuel `gtd_domaine`. L’auto-topic n’est pas une preuve de rattachement à un domaine. Les Topics ne comptent ni au Sprint ni dans la charge.
 
-Le formalisme GTD est limité aux huit types du [[r_templates/resources/bases_properties/GTD/type/type|catalogue des types GTD]]. Les notes ordinaires (Log, Meeting, Pensées, fleeting…) utilisent librement `parent` et `relations`, sans obligation de lien ou workflow GTD. Leurs anciens liens GTD restent préservés, sans règle de multirattachement GTD sur ces notes.
+Le formalisme GTD est limité aux neuf types du [[r_templates/resources/bases_properties/GTD/type/type|catalogue des types GTD]]. `GTD-Tache` en est l’exception explicite, décrite ci-dessus. Les notes ordinaires (Log, Meeting, Pensées, fleeting…) utilisent librement `parent` et `relations`, sans obligation de lien ou workflow GTD. Leurs anciens liens GTD restent préservés, sans règle de multirattachement GTD sur ces notes.
 
 Un `GTD-Domaine` se rattache à au moins une vision (`gtd_vision`) **ou** une raison d’être (`gtd_raison_detre`). Son auto-lien `gtd_domaine` et son auto-parent ne satisfont pas ce rattachement supérieur.
 

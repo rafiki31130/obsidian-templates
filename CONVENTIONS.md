@@ -90,15 +90,40 @@ Configuration, limites connues et touches à recréer : [[Configuration Obsidian
 
 ## Modèle de tâches
 
-### Lieu de création par défaut
+Décision du 13/12/2026 : une action suivie devient une **fiche de tâche**, `type: GTD-Tache`, rangée sous `bases/GTD.Taches/`. Les cases Markdown sans `#Todo` restent des checklists locales, sans statut de tâche ni rattachement.
 
-**Par défaut dans le journal du jour** : `journals/YYYY-MM-DD.md`, sous le titre `## Tasks`. `Bloc-NewTask`, appelé par `button-quicktask`, insère au curseur de la note active : il ne déplace pas la saisie dans le journal. Une insertion locale explicitement choisie est possible, notamment la tâche récurrente d’une routine dans sa fiche. Préserver tous les emplacements et tâches existants, sans déplacement silencieux.
+### Fiche de tâche (`type: GTD-Tache`)
 
-### Format minimal obligatoire
+Le frontmatter de référence est `r_templates/templates/type_GTD-Tache.md` : `gtd_statut_tache`, `date` (création), `gtd_debut`, `gtd_echeance`, `gtd_fin`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `topic`, `parent`, `tags`. Les modèles font foi ; ne pas créer de frontmatter à la main.
 
-```markdown
-- [ ] #Todo description de la tâche
+### Anciennes tâches en ligne (Tasks)
+
+Les lignes `- [ ] #Todo …` restent lisibles et coexistent pendant la migration. Les tâches ouvertes migrent vers des fiches ; l’historique des journaux n’est pas réécrit. Aucune nouvelle ligne `#Todo` n’est créée : `Bloc-NewTask` produit une fiche de tâche.
+
+### Emplacement
+
+`bases/GTD.Taches/`, avec la note de dossier `GTD.Taches.md` qui intègre `GTD.Taches.base`. Les tâches n’entrent ni au Portefeuille, ni au Sprint, ni dans la charge.
+
+### Format minimal d’une fiche de tâche
+
+```yaml
+---
+type: GTD-Tache
+gtd_statut_tache: 1.a_faire
+date: "[[YYYY-MM-DD]]"
+gtd_debut:
+gtd_echeance:
+gtd_fin:
+gtd_projet: []
+gtd_etape: []
+gtd_routine: []
+topic: []
+parent:
+tags: []
+---
 ```
+
+Le nom de fichier porte le préfixe `T-`.
 
 ### Tags de priorité
 
@@ -107,61 +132,67 @@ Configuration, limites connues et touches à recréer : [[Configuration Obsidian
 | `#BigThree` | Priorité absolue du jour | ≤ 3 par jour |
 | `#Next` | Important, pas urgent — à faire quand possible | ~10 max |
 
-### Dates (obligatoirement en fin de ligne)
+### Dates
 
-> **Important** : les dates placées ailleurs que **en fin de ligne** causent un bug d'affichage dans le plugin Tasks. Toujours les mettre après la description et les liens.
+| Propriété | Signification |
+|---|---|
+| `gtd_debut` | « pas avant » : date planifiée |
+| `gtd_echeance` | « pas après » : échéance |
+| `gtd_fin` | Date de clôture, posée par les modèles de terminaison ou d’annulation |
 
-| Format | Signification |
-|--------|---------------|
-| `📅 YYYY-MM-DD` | Due date (échéance) |
-| `⏳ YYYY-MM-DD` | Scheduled date (planifiée) |
+Une date d’exécution fixe s’exprime en posant `gtd_debut` égale à `gtd_echeance`. Le report décale `gtd_debut` ou `gtd_echeance` sans clôturer l’action. Lors de la migration d’une ancienne ligne Tasks, `📅` devient `gtd_echeance` et `⏳` devient `gtd_debut`.
 
-### Lien projet (si applicable)
+### Rattachement (si applicable)
 
-Dans `journals/`, un lien interne explicite sur la ligne fournit un contexte, sans exiger de projet : domaine, Topic, support ou autre fiche conviennent. Plusieurs liens sont autorisés, sans choix arbitraire du premier. Sans lien, la tâche ouverte relève seulement de l’Inbox. Hors journal, la page hôte suffit sans lien additionnel sur la ligne ; sa conformité documentaire est indépendante.
+`gtd_projet`, `gtd_etape` et `gtd_routine` reçoivent un lien vers la fiche concernée, en liste, sans hiérarchie inventée. `topic` et `parent` restent des rattachements documentaires. Une tâche sans aucun rattachement relève seulement de la vue `Inbox des tâches`. Le minimum documentaire `topic` OU `parent` de `pages/` ne s’applique pas aux fiches rangées sous `bases/`.
 
 ### Exemple complet
 
-```markdown
-- [ ] #Todo #Next Description de la tâche [[nom-du-projet]] 📅 2026-05-30
-- [ ] #Todo #BigThree Tâche prioritaire du jour ⏳ 2026-05-24 📅 2026-05-25
-- [ ] #Todo Tâche simple sans échéance
+```yaml
+---
+type: GTD-Tache
+gtd_statut_tache: 1.a_faire
+date: "[[2026-12-13]]"
+gtd_debut: 2026-05-24
+gtd_echeance: 2026-05-30
+gtd_projet: ["[[P-Exemple de projet]]"]
+gtd_etape: []
+gtd_routine: []
+topic: []
+parent:
+tags: [Next]
+---
 ```
+
+Les tags de priorité restent des tags : `#BigThree` pour la priorité absolue du jour, au plus trois, `#Next` pour l’important non urgent.
 
 ### Statuts de tâche
 
-**Correspondances décidées pour les vues et contrôles, pas réglages du plugin Tasks.** Décision du 30 novembre 2026, option B. La configuration Tasks n’a pas à être modifiée pour ces vues. Les vues lisent le caractère `task.status` ; toute tâche dont `task.completed` est vrai reste exclue, quel que soit son symbole.
+Décision du 13/12/2026 : le statut est porté par `gtd_statut_tache`, champ dédié aux tâches, distinct des statuts projet, étape, objectif et routine. Référentiel : [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|gtd_statut_tache]].
 
-| Symbole | Statut | Signification | Traitement par les vues |
-|---------|--------|---------------|------------------------|
-| `[ ]` | Open | À faire | Ouverte : vue liée via `dv.taskList`, Inbox du journal sans lien, contrôles de contexte inactif et de lien introuvable. |
-| `[/]` | En cours | Action en cours | Ouverte, exactement comme `[ ]`. |
-| `[>]` | Delegated | Transférée / déléguée active | Ouverte, exactement comme `[ ]`. |
-| `[!]` | Importante | Action importante | Ouverte, exactement comme `[ ]`. |
-| `[?]` | Question | Question | Ouverte, exactement comme `[ ]`. |
-| `[*]` | Étoile | Étoile | Ouverte, exactement comme `[ ]`. |
-| `[x]`, `[X]` | Done | Terminée | Ignorée partout, y compris dans le tableau des statuts non qualifiés. |
-| `[-]` | Cancelled | Annulée | Ignorée partout, y compris dans le tableau des statuts non qualifiés. |
-| `[I]` | Idea | Idée, note hors tâches, pas une action | Exclue partout, y compris du tableau non qualifié, comme les ignorées. |
-| `["]` | Citation | Citation, note hors tâches, pas une action | Exclue partout, y compris du tableau non qualifié, comme les ignorées. |
-| `[f]` | Blocked, repère historique NON qualifié | Ancien repère « bloquée par dépendance », sens non attribué par les vues | Tableau « Statuts Tasks non qualifiés » seulement ; ni case interactive ni contrôle supposant une tâche ouverte. |
-| Tout autre symbole, par exemple `[<]`, `[b]` | Non qualifié | Aucun autre sens attribué | Tableau « Statuts Tasks non qualifiés » seulement ; ni case interactive ni contrôle supposant une tâche ouverte. |
+| Valeur | Sens | Ouverte |
+|---|---|---|
+| `1.a_faire` | À faire | oui |
+| `2.en_cours` | En cours | oui |
+| `3.en_attente` | En attente d’un tiers ou d’un événement | oui |
+| `8.terminee` | Terminée | non |
+| `9.annulee` | Annulée | non |
 
-### Vues directes, Inbox et contrôles Tasks
+Les anciens symboles `[>]`, `[!]`, `[?]` et `[*]` ne sont pas des statuts : ils deviennent des tags ou une priorité. `[x]`, `[-]`, `[I]` et `[\"]` restent hors migration. Les symboles non qualifiés, dont `[f]`, restent hors du modèle de tâche.
 
-La vue de page `related-tasks` montre les tâches locales et celles qui pointent directement vers la page, une fois par chemin et ligne source. Aucune remontée depuis les étapes/descendants par nommage, `parent` ou `gtd_projet`. Les checklists sans `#Todo` restent locales. Le tag doit être exact, pas `#Todo/...`.
+### Vues de tâches et contrôles
 
-[[GTD - Inbox#Tâches du journal à trier]] sélectionne les tâches ouvertes `#Todo` des journaux sans lien interne explicite sur la ligne. Une absence de rattachement n’est jamais un contrôle de conformité. Hors journal, l’hôte suffit ; ne pas transposer aux lignes Tasks le minimum documentaire `topic` OU `parent` de `pages/`. La sélection documentaire de `GTD.Inbox.base` reste inchangée.
+`GTD.Taches.base` porte les vues `Aujourd’hui`, `En retard`, `À faire`, `En attente`, `Inbox des tâches`, `Tâches de la page` et `Terminées récemment`. La vue `Tâches de la page` remplace le callout `related-tasks` des fiches : elle remonte les tâches qui référencent la page par `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, sans remontée indirecte.
 
-[[GTD - Contrôles#Tâches Tasks]] signale seulement l’état factuel des contextes directs inactifs et les liens internes introuvables, avec les dates existantes. Ni LLM, ni interprétation de contradictions entre liens, ni hiérarchie indirecte, ni modification des tâches. Une routine en pause conserve sa tâche et sa récurrence. Aucun type GTD-Tâche, propriété `gtd_etape` ou statut de tâche miroir n’est ajouté.
+[[GTD - Inbox#Tâches du journal à trier]] conserve la sélection documentaire de `GTD.Inbox.base` ; la vue `Inbox des tâches` de `GTD.Taches.base` la complète pour les fiches de tâche.
 
-Aucune nouvelle règle de disponibilité ou de masquage selon `gtd_statut_*` n’est créée. Le filtre préexistant de la vue liée sur l’ancien `statut` des seules sources externes (`5. En pause`, `8. Terminé`, `9. Abandonné`) est conservé comme compatibilité, sans extension aux tâches locales, au GTD ou aux vues globales `✅Tasks`. Ce filtre historique n’est pas une prescription nouvelle de masquer les tâches à la pause.
+[[GTD - Contrôles#Tâches Tasks]] signale l’état factuel des contextes directs inactifs et les liens internes introuvables. Quatre contrôles ne sont pas exprimables dans une base : les cycles entre prédécesseurs, les liens introuvables, le type des cibles et la tâche récurrente d’une routine. Ils restent dans un script dédié, seul point de Dataview conservé par décision du 13/12/2026 ; le reste passe en base.
 
-Les sources de tâches sont `pages/`, `journals/`, `fleeting/`, `bases/`, `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Les modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Les auto-parents ne sont pas parcourus. Les symboles personnalisés non qualifiés restent visibles en liste séparée, sans état métier inventé ; leur qualification complète est un blocage partiel, pas une raison de modifier les réglages.
+Les sources de tâches restent `pages/`, `journals/`, `fleeting/`, `bases/`, `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Les modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Les symboles personnalisés non qualifiés restent visibles en liste séparée, sans état métier inventé.
 
-Une fleeting de support est créée seulement sur demande. La tâche source garde seule case, dates et récurrence ; le support porte détails/preuves et un lien simple de retour vers le bloc source, sans seconde tâche ni hiérarchie implicite. Réutiliser `Inline-FleetingNote` au curseur avant les métadonnées et un identifiant de bloc unique si nécessaire, après les métadonnées finales Tasks. Ne pas réécrire un journal par un outil externe pour créer ce lien si aucune édition ciblée n’est autorisée. Parcours complet et limites : [[related-tasks#Fleeting de support sur demande, sans seconde tâche]].
+Une fleeting de support reste possible pour une ancienne ligne de tâche en ligne : le support porte détails et preuves, avec un lien de retour vers le bloc source, sans seconde tâche. Réutiliser `Inline-FleetingNote`, sans réécrire un journal par un outil externe.
 
-Les tests locaux sur sources exactes et données fictives, la publication/relecture exacte et la recette native Obsidian sont trois preuves distinctes. Rendu, clics, complétion/récurrence Tasks, lien de bloc et synchronisation entre appareils restent à valider par l’utilisateur. Aucun test ne crée de vraie fleeting ni ne modifie une tâche privée.
+Les tests locaux sur sources exactes et données fictives, la publication et la relecture exacte, et la recette native Obsidian restent trois preuves distinctes. Rendu, clics, complétion et synchronisation entre appareils restent à valider par l’utilisateur.
 
 
 ---
@@ -224,6 +255,7 @@ Le champ texte `type` contient `<PREFIXE>-<SousType>` : préfixe de **trois lett
 | `GTD-Etape` | etape |
 | `GTD-ProjetMonolithe` | projet monolithe |
 | `GTD-Routine` | routine |
+| `GTD-Tache` | action suivie |
 
 Le vault d’origine utilise aussi des familles hors noyau. Les familles personnelles (par exemple des comptes ou des recettes) ne font pas partie de ce modèle portable ; les modules optionnels Sources (`SRC-*`) et Splunk (`Splunk*`) y sont fournis et peuvent être omis. Une famille ajoutée suit le même format `<PREFIXE>-<SousType>` et son propre schéma sous `resources/bases_properties/<Schéma>/`.
 
@@ -240,7 +272,7 @@ Chaque dossier de données possède une note Markdown du même nom, qui intègre
 
 ### Règles GTD et saisie
 
-- Le formalisme GTD s’applique uniquement aux huit types GTD du tableau, pas aux Topics ni aux notes ordinaires.
+- Le formalisme GTD s’applique aux types du tableau, pas aux Topics ni aux notes ordinaires. Le type `GTD-Tache` suit le modèle de tâches décrit ci-dessus : ni ascendant GTD attendu, ni domaine, ni objectif, ni auto-parent.
 - Un domaine se rattache à une vision par `gtd_vision` ou directement à une raison d’être par `gtd_raison_detre` ; les deux sont possibles. Son auto-lien et son auto-parent ne satisfont pas ce rattachement supérieur.
 - Domaines et objectifs sont des liens fonctionnels, sans hiérarchie parent-enfant obligatoire.
 - Un projet ou projet monolithe doit avoir au moins un domaine **ou** un objectif ; les deux sont autorisés. La revue signale l’absence des deux.
@@ -269,8 +301,9 @@ Décision du 05/12/2026. Le nom de fichier des fiches GTD porte un préfixe selo
 - `O-` : `GTD-Objectif`
 - `P-` : `GTD-Projet` et `GTD-ProjetMonolithe`
 - `E-` : `GTD-Etape`
+- `T-` : `GTD-Tache`
 
-Les routines, Topics et autres types n'ont pas de préfixe. Renommer une fiche existante dans Obsidian pour que ses liens suivent ; ne jamais renommer par écriture directe de fichier. Les liens utilisent le nom préfixé, par exemple `gtd_projet: ["[[P-Exemple de projet]]"]`.
+Les routines, Topics et autres types n’ont pas de préfixe. Renommer une fiche existante dans Obsidian pour que ses liens suivent ; ne jamais renommer par écriture directe de fichier. Les liens utilisent le nom préfixé, par exemple `gtd_projet: ["[[P-Exemple de projet]]"]`.
 
 **Application dans `Script-CreateChildPage`, avec ou sans sélection :** après le choix du modèle, le basename exact `type_GTD-…` détermine le préfixe du tableau. Si le titre commence déjà par `^[A-Z]+-`, ne rien ajouter ni forcer, même si ce préfixe diffère du type : `P-X` en Étape reste `P-X`. La règle est sensible à la casse : `p-x` en Projet devient `P-p-x`. `Ma page` en Projet devient `P-Ma page`. Le contrôle de doublon et le lien de remplacement portent sur le nom final. Aucun préfixe GTD n’est ajouté aux routines, Topics, Log, Meeting ou autres types ; le fonctionnement horodaté de Log/Meeting reste inchangé. Cette règle propre au lanceur ne renomme aucune fiche existante et ne change pas les règles d’écriture par agent.
 
@@ -332,7 +365,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Relations.base` | *Réflexions* | Pensées | RaisonDetre, Vision, Domaine |
 | `Relations.base` | *Knowledge* | Concepts, Documentation, Procedure, Reference, Memento, Etude, Learning | Topic et Domaine, sous le titre Connaissances |
 | `Relations.base` | *Ops* | Incident, Changement et Log ; vue historique conservée | Topic uniquement ; pas de seconde vue Logs sur Topic |
-| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les huit types GTD, Topic et les types des vues dédiées Meetings, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
+| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les neuf types GTD, Topic et les types des vues dédiées Meetings, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
 | `Relations.base` | *Projects* | projets historiques Projet et Project | accès conservé via le sélecteur, pas le socle GTD |
 | `Deadlines.base` | *Rattachées à la page* | Deadline dont `parent` OU `topic` contient le lien exact de la page, tri `next_due` | Topic, Objectif, Projet, ProjetMonolithe, Étape, Routine ; rattachement direct seulement |
 | `Deadlines.base` | *Rattachées au domaine* | même sélection OU `gtd_domaine` facultatif de la Deadline, tri `next_due` | Domaine |
@@ -345,14 +378,16 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
 | `GTD.Etapes.base` | *Étapes du projet* | étapes rattachées au projet, kanban par statut ; avancement et validation restent distincts | Projet seulement, jamais ProjetMonolithe |
 | `GTD.Etapes.base` | *Successeurs directs* | Étape ou ProjetMonolithe non clos, non archivé, dont `gtd_predecesseurs` cite la page ; hors soi | Étape et ProjetMonolithe ; information de contexte, pas une alerte |
+| `GTD.Taches.base` | *Tâches de la page* | fiches `GTD-Tache` référençant la page par `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, tri `gtd_echeance` | Projet, ProjetMonolithe, Étape et Routine ; rattachement direct, sans remontée indirecte |
+| `GTD.Taches.base` | *Aujourd'hui*, *En retard*, *À faire*, *En attente*, *Inbox des tâches*, *Terminées récemment* | sélections d'état sur `gtd_statut_tache` et les dates | note de dossier `GTD.Taches`, Inbox et contrôles |
 | `GTD.Routines.base` | *Routines entretenues du domaine* | routine `1.en_essai` ou `2.active`, lien direct `gtd_domaine`, hors archives | Domaine ; Routines du domaine reste accessible pour les pauses et Revue mensuelle reste inchangée |
 | `GTD.Topics.base` | *Topics du domaine* | parent direct OU domaine facultatif, hors soi | Domaine, en référence |
 
 **Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Meetings, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]+`. Toutes les vues sont en callouts dépliés par défaut (`+`), y compris les références. Les callouts de rappel, qui ne contiennent pas de vue, restent repliés (`-`). Chaque intégration a son titre. Ce choix ne modifie pas les sections d’édition. Aucune réorganisation supplémentaire n’est prévue pour la mise en page ou les vues vides.
 
-**Une seule liste dynamique de tâches.** Projet, ProjetMonolithe et Étape embarquent `related-tasks` dans `[!success]+ Tâches liées (js)`. Chaque ligne du bloc `dataviewjs`, y compris ses clôtures, est préfixée `> `. Le bloc Tasks brut du modèle Étape est retiré. La routine garde sa tâche récurrente 🔁 à la source et son bloc Réalisation inchangé, sans seconde liste. Les horizons, domaines, objectifs et Topics n'ont pas de liste de tâches par défaut ; une vue directe déjà utilisée reste un choix local à examiner lors de la migration.
+**Une seule liste dynamique de tâches.** Cible : Projet, ProjetMonolithe, Étape et Routine embarquent la vue `Tâches de la page` de `GTD.Taches.base` dans un callout `[!success]+`. Les modèles existants gardent provisoirement `related-tasks` jusqu'à la bascule de leurs fiches, décidée au lot des vues. Le bloc Tasks brut du modèle Étape reste retiré. La routine garde sa tâche récurrente à la source et son bloc Réalisation inchangé, sans seconde liste. Les horizons, domaines, objectifs et Topics n'ont pas de liste de tâches par défaut.
 
-`Page-DynHierarchy` n'ajoute pas de deuxième liste aux neuf modèles GTD/Topic. Le repli historique des autres types subsiste seulement si leur corps n'a pas déjà `related-tasks`. `Script_ApplyType` ajoute le corps sur une page neuve ; lorsqu'un même type GTD/Topic a déjà un corps, il le conserve plutôt que d'effectuer une migration implicite ou de recopier ses vues. `parent` reste un texte scalaire ; un parent réel est préservé, une ancienne liste singleton est normalisée, plusieurs parents interrompent l'application sans choix arbitraire.
+`Page-DynHierarchy` n'ajoute pas de deuxième liste aux dix modèles GTD/Topic. Le repli historique des autres types subsiste seulement si leur corps n'a pas déjà `related-tasks`. `Script_ApplyType` ajoute le corps sur une page neuve ; lorsqu'un même type GTD/Topic a déjà un corps, il le conserve plutôt que d'effectuer une migration implicite ou de recopier ses vues. `parent` reste un texte scalaire ; un parent réel est préservé, une ancienne liste singleton est normalisée, plusieurs parents interrompent l'application sans choix arbitraire.
 
 Les nouvelles vues sont directes, sans `this.<propriété>` ni lecture transitive : seul le chemin du contexte sert à construire son lien exact. Elles ne fusionnent jamais Deadline, `gtd_echeance` et dates Tasks. Les vues historiques conservent leurs filtres antérieurs, qui ne signifient pas toutes « actif » et ne garantissent pas toutes l'exclusion des archives. Les notes existantes, leurs tâches et leurs rattachements ne changent pas avec cette livraison.
 
@@ -378,7 +413,7 @@ Décision du 05/12/2026. Un agent qui écrit dans les fichiers du vault, par la 
 - **Création** : partir de `r_templates/templates/type_<Type>.md` (types GTD, Topic, Deadline) en remplaçant seulement `{{title}}`. Vérifier l'absence du fichier avant de créer et ne jamais écraser une note existante. Une étape va dans le dossier de son projet s'il existe, sinon dans `pages/1. Projets/` ; les autres types suivent la structure de `pages/` décrite ici.
 - **Liens** : `parent` est un texte scalaire `"[[Nom]]"`, jamais une liste. Les autres liens structurants (`gtd_projet`, `gtd_predecesseurs`, `topic`, etc.) sont des listes de `"[[Nom]]"`, sans `.md`, avec le chemin `[[dossier/Nom]]` seulement si le nom est ambigu.
 - **Types liés** : chaque lien vise le type attendu par le modèle, par exemple `gtd_projet` vers un `GTD-Projet` ou un `GTD-ProjetMonolithe`, `gtd_predecesseurs` vers une `GTD-Etape`.
-- **Statuts** : utiliser une valeur exacte du catalogue `r_templates/resources/bases_properties/GTD/<propriété>/` (`gtd_statut_projet`, `gtd_statut_etape`, `gtd_statut_routine`, `gtd_statut_objectif`). Toute autre valeur est une erreur.
+- **Statuts** : utiliser une valeur exacte du catalogue `r_templates/resources/bases_properties/GTD/<propriété>/` (`gtd_statut_projet`, `gtd_statut_etape`, `gtd_statut_routine`, `gtd_statut_objectif`, `gtd_statut_tache`). Toute autre valeur est une erreur.
 - **Tâches** : respecter la section « Modèle de tâches » ; une tâche hors de ce format est invisible pour les vues.
 - **Modification** : relire la note juste avant d'écrire, ne changer que la partie visée et préserver frontmatter, corps et vues intégrées. Ne pas remplacer une section entière qui contient des vues, comme `## To-dos` d'une étape.
 - **Zones interdites** : ne jamais écrire dans `.obsidian/`, `.git/` ni `.trash/` ; ne pas lire ni modifier une note taguée `confidentiel`.
@@ -390,7 +425,7 @@ Les dossiers cités ici (`pages/1. Projets/`, `.obsidian/`, `.trash/`) et le tag
 
 ## Ressources clés
 
-- `r_templates/resources/✅Tasks.md` : vue globale des tâches `#Todo`.
+- `r_templates/resources/✅Tasks.md` : vue globale des anciennes lignes `#Todo` ; les actions suivies vivent dans `bases/GTD.Taches/` et `r_templates/resources/bases/GTD.Taches.base`.
 - `r_templates/resources/bases/🛠️Projets.base` : base des projets historiques ; les projets modernes utilisent `GTD.Projets.base` et les modèles `type_GTD-*.md`.
 - `r_templates/resources/GTD - Pilotage/GTD - Inbox.md` : tri quotidien des notes, avec `r_templates/resources/bases/GTD.Inbox.base` ; ce n'est pas un dossier de capture.
 - `Props-Archived.md` : archivage ; `Props-AddToJournal.md` : lien vers le journal du jour.
@@ -441,6 +476,8 @@ Le numéro 0 sert au cadrage agent en GTD ; les états ouverts peuvent utiliser 
 Les définitions et noms des fiches de valeurs suivent le même format, au niveau de leur schéma partagé. Aucun catalogue de valeurs privées n’est créé.
 
 Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Pour `gtd_statut_projet`, les valeurs sont `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `8.termine` et `9.abandonne`. Le [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|catalogue projet]] fait foi ; ne pas confondre `4.bloque` (projet) avec `4.bloquee` (étape).
+
+Pour `gtd_statut_tache`, les valeurs sont `1.a_faire`, `2.en_cours`, `3.en_attente`, `8.terminee` et `9.annulee` ; le [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|catalogue des tâches]] fait foi.
 
 
 ## Cadrage et délégation aux agents
@@ -508,6 +545,8 @@ La vue « À trier candidate » reste expérimentale, distincte de la règle nor
 
 
 ### Décisions antérieures remplacées
+
+La décision du 13 décembre 2026 remplace celle du 30 novembre 2026 sur les statuts de tâche et sur l’interdiction d’un type `GTD-Tache` : les actions suivies deviennent des fiches de tâche avec `gtd_statut_tache`, et seule la page des contrôles garde un script dédié. La migration ne porte que sur les tâches ouvertes ; l’historique des journaux reste en l’état.
 
 La dernière décision du 29 novembre 2026 remplace l’obligation de Topic, même limitée à `pages/`, par le rattachement minimum `topic` OU `parent` sous `pages/`, hors archives, hubs et notes techniques. `relations` seul ne suffit pas. Hors `pages/`, ce minimum n’est pas imposé ; les contrôles structurels GTD restent indépendants.
 
