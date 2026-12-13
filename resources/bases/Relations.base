@@ -155,7 +155,7 @@ views:
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
         - '!file.inFolder(".trash")'
-        - type.isEmpty() || !list(type).containsAny("GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "Topic", "Meeting", "EntretienTech", "Log", "Incident", "Changement", "Pensées", "Concepts", "Documentation", "Procedure", "Reference", "Memento", "Etude", "Learning")
+        - type.isEmpty() || !list(type).containsAny("GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "GTD-Tache", "Topic", "Meeting", "EntretienTech", "Log", "Incident", "Changement", "Pensées", "Concepts", "Documentation", "Procedure", "Reference", "Memento", "Etude", "Learning")
     groupBy:
       property: type
       direction: ASC

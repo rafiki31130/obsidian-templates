@@ -22,6 +22,7 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_objectif|gtd_objectif]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_projet|gtd_projet]] | **Liste** |
 | [[r_templates/resources/bases_properties/GTD/gtd_raison_detre|gtd_raison_detre]] | **Texte ou liste de liens** |
+| [[r_templates/resources/bases_properties/GTD/gtd_recurrence|gtd_recurrence]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_routine|gtd_routine]] | **Liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]] | **Texte** |
 | [[r_templates/resources/bases_properties/GTD/gtd_statut_objectif/gtd_statut_objectif|gtd_statut_objectif]] | **Texte** |
@@ -33,7 +34,7 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 
 Le type [[r_templates/resources/bases_properties/GTD/type/GTD-Tache|GTD-Tache]] suit le modèle de tâches de [[CONVENTIONS#Modèle de tâches]] : ni ascendant GTD attendu, ni domaine, ni objectif, ni auto-lien ni auto-parent. Ses propriétés propres sont `gtd_statut_tache`, `gtd_debut` et `gtd_fin`. Il n’apparaît ni au Portefeuille, ni au Sprint, ni dans la charge.
 
-Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée. La fréquence d'une routine n'est pas une propriété : elle est portée par sa tâche récurrente 🔁.
+Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée. La fréquence d'une routine est portée par sa propriété `gtd_recurrence`, au format RRULE. Les anciennes tâches récurrentes 🔁 restent lues jusqu'à leur migration.
 
 ## Auto-liens d'identité
 

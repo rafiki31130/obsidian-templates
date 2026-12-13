@@ -96,9 +96,11 @@ Décision du 13/12/2026 : une action suivie devient une **fiche de tâche**, `ty
 
 Le frontmatter de référence est `r_templates/templates/type_GTD-Tache.md` : `gtd_statut_tache`, `date` (création), `gtd_debut`, `gtd_echeance`, `gtd_fin`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `topic`, `parent`, `tags`. Les modèles font foi ; ne pas créer de frontmatter à la main.
 
+Les changements de statut passent par des **modèles de propriété simples**, `Props-Tache-Demarrer`, `Props-Tache-Terminer` et `Props-Tache-Annuler`, qui ne portent que le frontmatter à fusionner. Aucun script de workflow n’est créé pour les tâches. Le report se fait à la main sur `gtd_debut` ou `gtd_echeance`.
+
 ### Anciennes tâches en ligne (Tasks)
 
-Les lignes `- [ ] #Todo …` restent lisibles et coexistent pendant la migration. Les tâches ouvertes migrent vers des fiches ; l’historique des journaux n’est pas réécrit. Aucune nouvelle ligne `#Todo` n’est créée : `Bloc-NewTask` produit une fiche de tâche.
+Les lignes `- [ ] #Todo …` restent lisibles et coexistent pendant la migration. Les tâches ouvertes migrent vers des fiches ; l’historique des journaux n’est pas réécrit. `Bloc-NewTask` n’insère plus de ligne `#Todo` : une case insérée reste une checklist locale. Une action suivie se crée comme note, à partir du modèle de type.
 
 ### Emplacement
 
