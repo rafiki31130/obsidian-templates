@@ -28,6 +28,7 @@ views:
       - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
+      - gtd_domaine
       - gtd_projet
       - gtd_etape
       - topic
@@ -89,6 +90,7 @@ views:
       - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
+      - gtd_domaine
       - gtd_projet
       - gtd_etape
       - gtd_routine
@@ -130,6 +132,7 @@ views:
     filters:
       and:
         - formula.ouverte
+        - list(gtd_domaine).isEmpty()
         - list(gtd_projet).isEmpty()
         - list(gtd_etape).isEmpty()
         - list(gtd_routine).isEmpty()
@@ -149,7 +152,7 @@ views:
       and:
         - file.path != this.file.path
         - '!file.inFolder("pages/4. Archives")'
-        - list(gtd_projet).contains(link(this.file.path)) || list(gtd_etape).contains(link(this.file.path)) || list(gtd_routine).contains(link(this.file.path)) || list(parent).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
+        - list(gtd_domaine).contains(link(this.file.path)) || list(gtd_projet).contains(link(this.file.path)) || list(gtd_etape).contains(link(this.file.path)) || list(gtd_routine).contains(link(this.file.path)) || list(parent).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
     order:
       - file.name
       - gtd_statut_tache

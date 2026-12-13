@@ -32,7 +32,7 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_vision|gtd_vision]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/type/type|type]] | **Texte** |
 
-Le type [[r_templates/resources/bases_properties/GTD/type/GTD-Tache|GTD-Tache]] suit le modèle de tâches de [[CONVENTIONS#Modèle de tâches]] : ni ascendant GTD attendu, ni domaine, ni objectif, ni auto-lien ni auto-parent. Ses propriétés propres sont `gtd_statut_tache`, `gtd_debut` et `gtd_fin`. Il n’apparaît ni au Portefeuille, ni au Sprint, ni dans la charge.
+Le type [[r_templates/resources/bases_properties/GTD/type/GTD-Tache|GTD-Tache]] suit le modèle de tâches de [[CONVENTIONS#Modèle de tâches]] : rattachement au domaine par `gtd_domaine` (condition de sortie de l’Inbox, distincte de `topic`), sans objectif ni auto-lien ni auto-parent. Ses propriétés propres sont `gtd_statut_tache`, `gtd_debut` et `gtd_fin`. Il n’apparaît ni au Portefeuille, ni au Sprint, ni dans la charge.
 
 Une propriété sans pages enfants est une fiche directe. Un dossier et une note de dossier ne sont conservés que lorsqu’il existe des fiches enfants de valeurs fixes du schéma. Aucune valeur personnelle n’est cataloguée. La fréquence d'une routine est portée par sa propriété `gtd_recurrence`, au format RRULE. Les anciennes tâches récurrentes 🔁 restent lues jusqu'à leur migration.
 

@@ -6,7 +6,7 @@ type: GTD-Tache
 
 Type de la famille `GTD`, dédié aux actions suivies. Voir [[CONVENTIONS#Typage des BDD]] pour la définition et les règles communes.
 
-Exception explicite au formalisme GTD : une tâche n’a ni ascendant GTD attendu, ni domaine, ni objectif, ni auto-parent d’identité. Elle n’entre ni au Portefeuille, ni au Sprint, ni dans la charge.
+Exception explicite au formalisme GTD : une tâche porte `gtd_domaine` pour sortir de l’Inbox (distinct de `topic`, qui reste facultatif), mais n’a ni objectif, ni auto-lien, ni auto-parent d’identité. Elle n’entre ni au Portefeuille, ni au Sprint, ni dans la charge.
 
 ## Modèle
 
