@@ -8,7 +8,7 @@ const parent = child?.parent ?? (parentTitle ? `[[${parentTitle}]]` : null);
 // Le lanceur a déjà demandé le type ; le parcours standard conserve le même sélecteur.
 let identityParent = null; // texte scalaire ; un parent réel de création reste prioritaire
 let typeName = "";
-const typedViews = ["GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "Topic"];
+const typedViews = ["GTD-RaisonDetre", "GTD-Vision", "GTD-Domaine", "GTD-Objectif", "GTD-Projet", "GTD-ProjetMonolithe", "GTD-Etape", "GTD-Routine", "GTD-Tache", "Topic"];
 let typeProps = [];   // lignes de frontmatter issues du template type_*
 let typeBody = "";    // éventuel contenu hors frontmatter du template type_*
 let typePath = child?.typePath ?? "";
@@ -80,11 +80,11 @@ if (bodyOut) {
   }
   bodyOut = lines.join("\n") + "\n\n";
 }
-// Les neuf modèles GTD/Topic portent leur propre socle. Le repli historique
-// reste réservé aux autres types et n'ajoute jamais une seconde liste existante.
-const hasTaskView = /dv\.view\(\s*["']r_templates\/scripts\/related-tasks["']/.test(typeBody);
+// Les dix modèles GTD/Topic portent leur propre socle. Le repli pour les
+// autres types intègre la vue de base, sans ajouter de seconde liste existante.
+const hasTaskView = /GTD\.Taches\.base|r_templates\/scripts\/related-tasks/.test(typeBody);
 const taskFallback = !typedViews.includes(typeName) && !hasTaskView
-  ? '> [!success]+ Tâches liées (js)\n> ```dataviewjs\n> await dv.view("r_templates/scripts/related-tasks");\n> ```\n\n'
+  ? '> [!success]+ Tâches liées\n> ![[GTD.Taches.base#Tâches de la page]]\n\n'
   : "";
 const hasNotes = /^## Notes\s*$/m.test(bodyOut);
 const pageTail = bodyOut + (hasNotes ? "" : "## Notes\n\n") + (cursorPlaced ? "" : cursor);

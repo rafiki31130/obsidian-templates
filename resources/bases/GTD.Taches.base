@@ -10,21 +10,52 @@ filters:
     - '!file.tags.containsAny("archived")'
 formulas:
   ouverte: gtd_statut_tache == "1.a_faire" || gtd_statut_tache == "2.en_cours" || gtd_statut_tache == "3.en_attente"
-  echue: ouverte && gtd_echeance && gtd_echeance < today()
+  echue: formula.ouverte && gtd_echeance && gtd_echeance < today()
 views:
   - type: table
     name: Aujourd'hui
     filters:
       and:
         - formula.ouverte
-        - gtd_echeance && gtd_echeance <= today()
+        - (gtd_echeance && gtd_echeance <= today()) || (gtd_debut && gtd_debut <= today())
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_debut
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
+      - topic
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: Big Three
+    filters:
+      and:
+        - formula.ouverte
+        - file.tags.contains("BigThree")
     order:
       - file.name
       - gtd_statut_tache
       - gtd_echeance
       - gtd_projet
       - gtd_etape
-      - topic
+    sort:
+      - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: Next
+    filters:
+      and:
+        - formula.ouverte
+        - file.tags.contains("Next")
+    order:
+      - file.name
+      - gtd_statut_tache
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
     sort:
       - property: gtd_echeance
         direction: ASC
@@ -73,6 +104,21 @@ views:
       - parent
     sort:
       - property: gtd_echeance
+        direction: ASC
+  - type: table
+    name: Planifiées
+    filters:
+      and:
+        - formula.ouverte
+        - gtd_debut && gtd_debut > today()
+    order:
+      - file.name
+      - gtd_debut
+      - gtd_echeance
+      - gtd_projet
+      - gtd_etape
+    sort:
+      - property: gtd_debut
         direction: ASC
   - type: table
     name: Inbox des tâches

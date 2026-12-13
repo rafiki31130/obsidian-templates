@@ -1,6 +1,4 @@
 
-> [!success]+ Tâches liées (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/related-tasks")
->```
+> [!success]+ Tâches liées
+> ![[GTD.Taches.base#Tâches de la page]]
 

@@ -3,76 +3,33 @@ color: "#E6E6FA"
 sticker: emoji//1f6a9
 ---
 
-Default filter:
-`path regex does not match /template[rs]/`
+Vue globale des actions suivies (`type: GTD-Tache`), servie par [[GTD.Taches.base]] sans le plugin Tasks.
 
 ---
 
 ## Big Three
-``` tasks
-not done
-tag includes BigThree
-```
+![[GTD.Taches.base#Big Three]]
+
 ## Next
-``` tasks
-not done
-tag includes Next
-```
+![[GTD.Taches.base#Next]]
 
-## Overdued
-``` tasks
-not done
-((has scheduled date) AND (scheduled on or before today)) OR ((has due date) AND (due on or before today))
-```
+## Aujourd'hui et en retard
+![[GTD.Taches.base#Aujourd'hui]]
 
-## With deadlines
-``` tasks
-not done
-((starts on or before today) OR (no start date)) AND (due on or after today)
-```
+## En retard
+![[GTD.Taches.base#En retard]]
 
-## Blocked 'f'
-``` tasks
-not done
-filter by function task.status.symbol === 'f'
-```
+## En attente
+![[GTD.Taches.base#En attente]]
 
-## Backlog
-``` tasks
-not done
-(no start date) OR ((has start date) AND (starts on or before today) AND (no due date))
-```
+## Planifiées
+![[GTD.Taches.base#Planifiées]]
 
-## Delegated '>'
-``` tasks
-not done
-filter by function task.status.symbol === '>'
-```
+## Inbox des tâches
+![[GTD.Taches.base#Inbox des tâches]]
 
-## Planned in the future
-``` tasks
-not done
-(scheduled after today) OR ((has start date) AND (starts after today))
-```
+## Toutes les tâches ouvertes
+![[GTD.Taches.base#À faire]]
 
-## Ideas 'I'
-``` tasks
-not done
-filter by function task.status.symbol === 'I'
-```
-
-## All active tasks
-``` tasks
-not done
-```
-
-
-## All active tasks
-``` tasks
-not done
-tag includes Projet
-group by status.name
-show tree
-```
-
-
+## Terminées récemment
+![[GTD.Taches.base#Terminées récemment]]

@@ -78,9 +78,7 @@ Cette section est indépendante du tri documentaire ci-dessus, dont la sélectio
 
 Hors journal, la page hôte suffit : aucun lien supplémentaire n’est requis sur la ligne et aucun test `topic` OU `parent` n’est appliqué à la tâche. Plusieurs liens sont permis ; aucun projet n’est exigé. Ne pas inventer un rattachement pour vider cette liste.
 
-```dataviewjs
-await dv.view("r_templates/scripts/task-contexts", { mode: "inbox" });
-```
+![[GTD.Taches.base#Inbox des tâches]]
 
 La liste réutilise les occurrences sources Dataview, sans copie ni déplacement. Les cases standard restent interactives ; les symboles Tasks personnalisés non qualifiés figurent séparément avec leur symbole et un lien source, sans état inventé. La complétion native Tasks, notamment récurrente, et le rendu mobile restent à valider dans Obsidian. Pour une récurrence, utiliser son édition/sa complétion Tasks à la source ; aucune occurrence suivante n’est fabriquée par cette vue.
 

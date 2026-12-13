@@ -35,10 +35,8 @@ gtd_projet:
 > [!abstract]+ Étapes du projet
 > ![[GTD.Etapes.base#Étapes du projet]]
 
-> [!success]+ Tâches liées (js)
-> ```dataviewjs
-> await dv.view("r_templates/scripts/related-tasks");
-> ```
+> [!success]+ Tâches liées
+> ![[GTD.Taches.base#Tâches de la page]]
 
 > [!info]+ Deadlines rattachées
 > ![[Deadlines.base#Rattachées à la page]]
