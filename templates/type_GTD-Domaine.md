@@ -23,6 +23,9 @@ gtd_domaine:
 ## Ce que j'entretiens
 
 
+> [!success]+ Tâches liées
+> ![[GTD.Taches.base#Tâches de la page]]
+
 > [!info]+ Deadlines du domaine
 > ![[Deadlines.base#Rattachées au domaine]]
 
