@@ -98,16 +98,15 @@ views:
       - property: gtd_echeance
         direction: ASC
   - type: table
-    name: Tâches actives (tout)
+    name: Tâches actives
     filters:
       and:
         - formula.ouverte
     groupBy:
-      property: formula.near_parent
+      property: gtd_statut_tache
       direction: ASC
     order:
       - file.name
-      - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
       - formula.near_parent
