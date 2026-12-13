@@ -380,7 +380,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
 | `GTD.Etapes.base` | *Étapes du projet* | étapes rattachées au projet, kanban par statut ; avancement et validation restent distincts | Projet seulement, jamais ProjetMonolithe |
 | `GTD.Etapes.base` | *Successeurs directs* | Étape ou ProjetMonolithe non clos, non archivé, dont `gtd_predecesseurs` cite la page ; hors soi | Étape et ProjetMonolithe ; information de contexte, pas une alerte |
-| `GTD.Taches.base` | *Tâches de la page* | fiches `GTD-Tache` référençant la page par `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, tri `gtd_echeance` | Projet, ProjetMonolithe, Étape et Routine ; rattachement direct, sans remontée indirecte |
+| `GTD.Taches.base` | *Tâches de la page* | fiches `GTD-Tache` référençant la page par `gtd_domaine`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, tri `gtd_echeance` | Domaine, Projet, ProjetMonolithe, Étape et Routine ; rattachement direct, sans remontée indirecte |
 | `GTD.Taches.base` | *Aujourd'hui*, *En retard*, *À faire*, *En attente*, *Inbox des tâches*, *Terminées récemment* | sélections d'état sur `gtd_statut_tache` et les dates | note de dossier `GTD.Taches`, Inbox et contrôles |
 | `GTD.Routines.base` | *Routines entretenues du domaine* | routine `1.en_essai` ou `2.active`, lien direct `gtd_domaine`, hors archives | Domaine ; Routines du domaine reste accessible pour les pauses et Revue mensuelle reste inchangée |
 | `GTD.Topics.base` | *Topics du domaine* | parent direct OU domaine facultatif, hors soi | Domaine, en référence |
@@ -396,6 +396,8 @@ Les nouvelles vues sont directes, sans `this.<propriété>` ni lecture transitiv
 Décisions du 1er décembre 2026, avec une précision ultérieure : Meetings est réutilisée telle quelle, EntretienTech inclus, sur Person et sur Topic, Domaine, Projet, ProjetMonolithe et Étape. Aucune vue Réunions séparée n'est conservée. Notes liées exclut aussi EntretienTech, déjà couvert par Meetings.
 
 **Ordre des vues Domaine et Topic.** Le callout Deadlines est la première vue de la page, après le rappel et le contenu manuel initial nécessaire, avant toute autre vue. Le bloc est déplacé à l'identique, sans réordonner les sections manuelles. Décision du 2 décembre 2026.
+
+**Pré-remplissage à la création dans les vues contextualisées (`this.file`).** Toute vue Bases filtrée sur la page courante inclut une clause autonome sans `list(...)` ni `||` composé, de la forme `<propriété>.contains(link(this.file.path))`, placée dans un bloc `or:` aux côtés du prédicat d'affichage existant. Cet ajout est neutre sur les résultats affichés, mais permet au bouton d'ajout natif d'Obsidian Bases de pré-remplir automatiquement la propriété lors de la création d'une note depuis la vue : propriété GTD univoque pour une vue dédiée (`gtd_domaine`, `gtd_projet`, `gtd_objectif`, `gtd_vision`, `gtd_raison_detre`, `gtd_predecesseurs`, `topic`), ou `parent` pour une vue polymorphe (`Tâches de la page`, `Relations.base`, `Deadlines.base#Rattachées à la page`, `Splunk.base`). Pré-remplir `parent` évite les notes orphelines et permet de reporter la valeur vers un champ GTD par glisser-déposer. Décision du 13 décembre 2026.
 
 
 ### Pages Topic (`Script_CreateTopicPages`)

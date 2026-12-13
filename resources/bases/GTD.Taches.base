@@ -33,8 +33,12 @@ views:
       - gtd_etape
       - topic
     sort:
+      - property: gtd_statut_tache
+        direction: ASC
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      file.name: 242
   - type: table
     name: Big Three
     filters:
