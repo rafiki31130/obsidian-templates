@@ -35,7 +35,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "echeances" });
 
 ## Objectifs, domaines et routines
 
-Un domaine se rattache à une vision (`gtd_vision`) ou directement à une raison d’être (`gtd_raison_detre`) ; l’un des deux suffit. Son auto-lien et son auto-parent ne sont pas des ascendants réels. Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une tâche récurrente 🔁 ouverte.
+Un domaine se rattache à une vision (`gtd_vision`) ou directement à une raison d’être (`gtd_raison_detre`) ; l’un des deux suffit. Son auto-lien et son auto-parent ne sont pas des ascendants réels. Un objectif actif est soutenu par un projet actif. Un domaine sans objectif, projet ni routine actifs est à examiner, comme un domaine archivé qui porte encore des engagements. Une routine a un domaine et, en essai ou active, une propriété `gtd_recurrence` renseignée (format RRULE ; les anciennes tâches 🔁 restent tolérées pendant la transition).
 
 Les Topics sont transversaux et hors GTD (`type: Topic`, propriété `topic`). Leur domaine est facultatif ; un `parent` direct ou un ancien `gtd_domaine` peut être conservé. Un Topic sans domaine n’est pas une incohérence GTD. Son auto-topic n’est pas un rattachement à un domaine. Les Topics ne comptent ni dans la charge ni comme engagement actif d’un domaine.
 
@@ -46,7 +46,7 @@ await dv.view("r_templates/scripts/gtd-review", { section: "horizons" });
 
 ## Rattachements et statuts
 
-Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce formalisme vise uniquement les huit types GTD. Un projet peut avoir à la fois un domaine et un objectif. Les notes ordinaires gardent librement `parent`, `relations` et leurs anciens liens GTD ; aucun contrôle de multirattachement GTD ne leur est imposé. `topic` relève du classement transverse de [[GTD - Inbox]], pas d’un workflow GTD.
+Liens GTD inexistants ou de mauvais type, statuts GTD manquants ou inconnus : ce formalisme vise les neuf types GTD (`GTD-Tache` inclus pour ses liens et son statut `gtd_statut_tache`, sans ascendant exigé). Ce script porte les quatre contrôles impossibles à exprimer en base : cycles entre prédécesseurs, liens introuvables, type des cibles et récurrence des routines. Un projet peut avoir à la fois un domaine et un objectif. Les notes ordinaires gardent librement `parent`, `relations` et leurs anciens liens GTD ; aucun contrôle de multirattachement GTD ne leur est imposé. `topic` relève du classement transverse de [[GTD - Inbox]], pas d’un workflow GTD.
 
 ```dataviewjs
 await dv.view("r_templates/scripts/gtd-review", { section: "rattachements" });
@@ -60,9 +60,9 @@ Aucun parcours de `parent`, de `gtd_projet` ou des descendants ; aucune interpr�
 
 L’absence de lien dans le journal relève uniquement de [[GTD - Inbox#Tâches du journal à trier]], pas de ces contrôles. Hors journal, la page hôte suffit, indépendamment de sa conformité documentaire. Les symboles personnalisés Tasks non qualifiés sont signalés séparément pour qualification, sans les déclarer ouverts ou clos.
 
-```dataviewjs
-await dv.view("r_templates/scripts/task-contexts", { mode: "controls" });
-```
+![[GTD.Taches.base#En retard]]
+
+![[GTD.Taches.base#En attente]]
 
 Les sources sont `pages/`, `journals/`, `fleeting/`, `bases/` et `briefings/`, hors `pages/4. Archives/`, tag `#archived` et types `hub`/`Hub`. Modèles, ressources techniques, miroirs `r_*`, pièces jointes et corbeille sont exclus. Ce périmètre ne change ni les contrôles structurels précédents ni les vues opérationnelles Tasks globales. Voir [[related-tasks]] pour les limites de statut et de rendu natif.
 

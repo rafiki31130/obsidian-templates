@@ -17,7 +17,8 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
     const isProject = p => ['GTD-Projet', 'GTD-ProjetMonolithe'].includes(p.type);
     const isStep = p => p.type === 'GTD-Etape';
     const isRoutine = p => p.type === 'GTD-Routine';
-    const gtdTypes = new Set(['GTD-RaisonDetre','GTD-Vision','GTD-Domaine','GTD-Objectif','GTD-Projet','GTD-ProjetMonolithe','GTD-Etape','GTD-Routine']);
+    const isTask = p => p.type === 'GTD-Tache';
+    const gtdTypes = new Set(['GTD-RaisonDetre','GTD-Vision','GTD-Domaine','GTD-Objectif','GTD-Projet','GTD-ProjetMonolithe','GTD-Etape','GTD-Routine','GTD-Tache']);
     const routineOpen = r => ['1.en_essai', '2.active'].includes(r.gtd_statut_routine);
     const isActiveProject = p => isProject(p) && !archived(p) && ['2.actif'].includes(p.gtd_statut_projet);
     const isOpen = p => !['8.termine', '9.abandonne'].includes(p.gtd_statut_projet);
@@ -119,12 +120,14 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
     // Routines : tenue d'un domaine, revue chaque mois au Portefeuille. La fréquence est portée par la tâche récurrente 🔁.
     for (const r of routines) {
         if (!targets(r,'gtd_domaine').some(d => d.type === 'GTD-Domaine')) add('routine_sans_domaine','horizons','Routines sans domaine valide',r,'Renseigner le domaine dont la routine tient le niveau.');
-        if (routineOpen(r) && !array(r.file.tasks).some(t => !t.completed && t.status !== '-' && String(t.text).includes('🔁'))) add('routine_sans_recurrence','horizons','Routines sans tâche récurrente ouverte',r,'Ajouter ou rouvrir la tâche #Todo 🔁 de la fiche, ou revoir le statut.');
+        const hasRrule = typeof r.gtd_recurrence === 'string' && r.gtd_recurrence.trim().length > 0;
+        const hasLegacyRec = array(r.file.tasks).some(t => !t.completed && t.status !== '-' && String(t.text).includes('🔁'));
+        if (routineOpen(r) && !hasRrule && !hasLegacyRec) add('routine_sans_recurrence','horizons','Routines sans récurrence',r,'Renseigner gtd_recurrence (format RRULE) sur la fiche, ou revoir le statut.');
     }
     const fields = {gtd_raison_detre:'GTD-RaisonDetre',gtd_vision:'GTD-Vision',gtd_objectif:'GTD-Objectif',gtd_domaine:'GTD-Domaine',gtd_projet:'GTD-Projet',gtd_etape:['GTD-Etape','GTD-ProjetMonolithe'],gtd_routine:'GTD-Routine'};
     // Sur une routine, gtd_projet référence le projet ou le monolithe qui l'installe.
-    const allowedTypes = (p, field) => isRoutine(p) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
-    const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.en_attente','2.a_demarrer','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee']};
+    const allowedTypes = (p, field) => (isRoutine(p) || isTask(p)) && field === 'gtd_projet' ? ['GTD-Projet','GTD-ProjetMonolithe'] : array(fields[field]);
+    const statusValues = {gtd_statut_projet:['0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','8.termine','9.abandonne'],gtd_statut_etape:['0.cadrage_agent','1.en_attente','2.a_demarrer','3.en_cours','4.bloquee','5.delegation_agent','6.delegue','7.validation','8.terminee','9.abandonnee'],gtd_statut_objectif:['1.propose','2.actif','3.en_pause','8.atteint','9.abandonne'],gtd_statut_routine:['1.en_essai','2.active','3.en_pause','9.abandonnee'],gtd_statut_tache:['1.a_faire','2.en_cours','3.en_attente','8.terminee','9.annulee']};
     for (const p of all.filter(p => !archived(p))) {
         if (/^pages\//.test(path(p)) && !clean(p.topic).length && !clean(p.parent).length) add('note_sans_rattachement_commun','rattachements','Pages sans Topic ni parent',p,'Sous pages/ uniquement, renseigner topic OU parent : l’un ou l’autre suffit. Relations seul ne satisfait pas ce minimum. Ne rien inventer ; les rattachements structurels GTD restent contrôlés séparément.');
         // Les notes ordinaires gardent leurs parents, relations et liens historiques libres.
@@ -135,7 +138,7 @@ function buildGtdReview(pages, resolvePath, today = new Date()) {
             // Auto-lien d'identité du monolithe : exception locale, pas un parent d'étape.
             else if (!(p.type === 'GTD-ProjetMonolithe' && field === 'gtd_projet' && link.page === p) && !allowedTypes(p, field).includes(link.page.type)) add('lien_type_incorrect','rattachements','Liens GTD de type incorrect',p,field + ' → ' + link.page.file.name + ' (' + (link.page.type || 'sans type') + ')');
         }
-        const required = isProject(p) ? ['gtd_statut_projet', ...(p.type === 'GTD-ProjetMonolithe' ? ['gtd_statut_etape'] : [])] : isStep(p) ? ['gtd_statut_etape'] : p.type === 'GTD-Objectif' ? ['gtd_statut_objectif'] : isRoutine(p) ? ['gtd_statut_routine'] : [];
+        const required = isProject(p) ? ['gtd_statut_projet', ...(p.type === 'GTD-ProjetMonolithe' ? ['gtd_statut_etape'] : [])] : isStep(p) ? ['gtd_statut_etape'] : p.type === 'GTD-Objectif' ? ['gtd_statut_objectif'] : isRoutine(p) ? ['gtd_statut_routine'] : isTask(p) ? ['gtd_statut_tache'] : [];
         for (const field of required) if (!statusValues[field].includes(p[field])) add('statut_invalide','rattachements','Statuts manquants ou inconnus',p,field + ' : ' + (p[field] || 'vide'));
     }
     const activeObjectives = all.filter(p => p.type === 'GTD-Objectif' && !archived(p) && p.gtd_statut_objectif === '2.actif');

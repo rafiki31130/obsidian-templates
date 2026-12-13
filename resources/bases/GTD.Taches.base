@@ -5,7 +5,12 @@ model:
 pluginVersion: 1.0.0
 filters:
   and:
+    - file.ext == "md"
     - type == "GTD-Tache"
+    - '!file.inFolder("r_templates")'
+    - '!file.inFolder("r_wiki")'
+    - '!file.inFolder("r_knowledge_base_pro")'
+    - '!file.inFolder(".trash")'
     - '!file.inFolder("pages/4. Archives")'
     - '!file.tags.containsAny("archived")'
 formulas:
