@@ -9,24 +9,14 @@
 
 
 ## Tasks
-- > [[✅Tasks|All tasks]] / [[🛠️Projets.base|All projects]]
-`button-quicktask`
+- > [[GTD.Taches|Toutes les tâches]] / [[GTD - Pilotage|Pilotage GTD]]
 
-### Overdued
-``` tasks
-not done
-((has scheduled date) AND (scheduled on or before today)) OR ((has due date) AND (due on or before today))
-```
+### Aujourd'hui et en retard
+![[GTD.Taches.base#Aujourd'hui]]
 
 ### Big Three
-``` tasks
-not done
-tag includes BigThree
-```
+![[GTD.Taches.base#Big Three]]
 
 ### Next
-``` tasks
-not done
-tag includes Next
-```
+![[GTD.Taches.base#Next]]
 
