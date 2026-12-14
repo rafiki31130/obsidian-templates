@@ -1,7 +1,8 @@
 
 
-## Notes du jour
-
+## [[Better me]]
+[[😤Agacements]]
+- [ ] **Le 1%**: 
 
 ## Logs
 `button-addlog`
