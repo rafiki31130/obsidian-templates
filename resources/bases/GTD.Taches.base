@@ -191,6 +191,25 @@ views:
       - property: gtd_echeance
         direction: ASC
   - type: table
+    name: Tâches de la page terminées
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - gtd_statut_tache == "8.terminee"
+        - or:
+            - list(gtd_domaine).contains(link(this.file.name)) || list(gtd_projet).contains(link(this.file.name)) || list(gtd_etape).contains(link(this.file.name)) || list(gtd_routine).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || (gtd_fin && if(gtd_fin.isType("date"), gtd_fin.format("YYYY-MM-DD") == this.file.name, gtd_fin == this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - gtd_fin
+      - formula.near_parent
+      - gtd_statut_tache
+      - topic
+    sort:
+      - property: gtd_fin
+        direction: DESC
+  - type: table
     name: Terminées récemment
     filters:
       and:
