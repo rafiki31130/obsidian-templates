@@ -27,7 +27,7 @@ tags: []
 ## Notes
 
 
-> [!info]+ Tâches liées à cette fiche
+> [!success]+ Tâches liées
 > ![[GTD.Taches.base#Tâches de la page]]
 
 ## Journal

@@ -39,7 +39,7 @@ La prochaine occurrence est une fiche `GTD-Tache` rattachée par `gtd_routine`, 
 
 Le taux de réalisation se lit dans les fiches de tâche rattachées : nombre de `8.terminee` sur la période voulue, filtré sur `gtd_fin`, comparé à l’attendu déduit de `gtd_recurrence`. Aucune formule de taux n’est reproduite hors base.
 
-> [!success]+ Tâches de la routine
+> [!success]+ Tâches liées
 > ![[GTD.Taches.base#Tâches de la page]]
 
 > [!info]+ Deadlines rattachées
