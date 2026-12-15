@@ -33,8 +33,8 @@ views:
   filters:
     and:
     - or:
-      - list(gtd_raison_detre).contains(link(this.file.path))
-      - gtd_raison_detre.contains(link(this.file.path))
+      - list(gtd_raison_detre).contains(link(this.file.path)) || gtd_raison_detre.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - formula.near_parent
@@ -47,8 +47,8 @@ views:
   filters:
     and:
     - or:
-      - list(gtd_vision).contains(this.file.asLink())
-      - gtd_vision.contains(link(this.file.path))
+      - list(gtd_vision).contains(this.file.asLink()) || gtd_vision.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - formula.near_parent

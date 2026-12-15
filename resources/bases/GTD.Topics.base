@@ -34,8 +34,8 @@ views:
     and:
     - file.path != this.file.path
     - or:
-      - list(parent).contains(link(this.file.path)) || list(gtd_domaine).contains(link(this.file.path))
-      - gtd_domaine.contains(link(this.file.path))
+      - list(parent).contains(link(this.file.path)) || list(gtd_domaine).contains(link(this.file.path)) || gtd_domaine.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - formula.near_parent
