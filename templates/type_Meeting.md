@@ -10,6 +10,7 @@ gtd_domaine: []
 gtd_projet: []
 gtd_etape: []
 gtd_routine: []
+time: '{{time:HH[h]mm}}'
 ---
 <%*
 // Même nommage que Log : « YYYY-MM-DD HHhmm - », sans prompt.
