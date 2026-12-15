@@ -35,7 +35,7 @@ Notes éphémères — captures rapides, idées, fragments à trier plus tard. N
 
 ### Concept "inbox note"
 
-L’Inbox est une **vue de tri**, [[GTD - Inbox]], pas un dossier de capture. Les tâches restent dans le journal et les captures dans `pages/` ou `fleeting/`.
+L’Inbox est une **vue de tri**, [[GTD - Inbox]], pas un dossier de capture. Les actions suivies sont des fiches `GTD-Tache` sous `bases/GTD.Taches/`, jamais des lignes du journal ; les captures vont dans `pages/` ou `fleeting/`.
 
 Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas.
 
@@ -184,7 +184,7 @@ Les anciens symboles `[>]`, `[!]`, `[?]` et `[*]` ne sont pas des statuts : ils 
 
 ### Vues de tâches et contrôles
 
-`GTD.Taches.base` porte les vues `Aujourd’hui`, `En retard`, `À faire`, `En attente`, `Inbox des tâches`, `Tâches de la page` et `Terminées récemment`. La vue `Tâches de la page` remplace le callout `related-tasks` des fiches : elle remonte les tâches qui référencent la page par `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, sans remontée indirecte.
+`GTD.Taches.base` porte onze vues : `Aujourd'hui`, `Big Three`, `Next`, `En retard`, `À faire`, `Tâches actives` (toutes les tâches ouvertes, groupées par statut), `En attente`, `Planifiées`, `Inbox des tâches`, `Tâches de la page` et `Terminées récemment`. Le journal n'embarque que `Aujourd'hui`, `Big Three` et `Next`. La vue `Tâches de la page` remplace le callout `related-tasks` des fiches : elle remonte les tâches qui référencent la page par `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, sans remontée indirecte.
 
 [[GTD - Inbox#Tâches du journal à trier]] conserve la sélection documentaire de `GTD.Inbox.base` ; la vue `Inbox des tâches` de `GTD.Taches.base` la complète pour les fiches de tâche.
 
@@ -204,17 +204,23 @@ Les tests locaux sur sources exactes et données fictives, la publication et la 
 
 ## Distinction tâches vs checklists
 
-### Tâche (`- [ ] #Todo`)
+### Tâche (fiche `GTD-Tache`)
 
-Un **élément de rappel** : quelque chose qui **doit** être fait, sous conditions (échéance, priorité, suivi). Visible dans `✅Tasks.md` et filtrable dans toutes les vues Tasks.
+Un **élément de rappel** : quelque chose qui **doit** être fait, sous conditions (échéance, priorité, suivi). C'est une fiche `T-…` sous `bases/GTD.Taches/`, visible dans les vues de `GTD.Taches.base` (voir [[CONVENTIONS#Vues de tâches et contrôles]]). Il n'y a ni section `#Todo` ni tâche à écrire dans le journal : le journal se borne à embarquer des vues. Les lignes `- [ ] #Todo …` déjà présentes dans les notes sont un héritage lisible par `✅Tasks.md`, sans nouvelle création.
 
-```markdown
-- [ ] #Todo #Next Acheter matériel pour le projet [[Projet XYZ]] 📅 2026-06-01
+```yaml
+---
+type: GTD-Tache
+gtd_statut_tache: 1.a_faire
+gtd_echeance: 2026-06-01
+gtd_projet: ["[[Projet XYZ]]"]
+tags: [Next]
+---
 ```
 
-### Checklist locale (sans `#Todo`)
+### Checklist locale
 
-Une **liste de travail contextuelle** : étapes d'un projet, idées à explorer, liste de courses. N'apparaît pas dans les vues Tasks globales. Reste locale à la note.
+Une **liste de travail contextuelle** : étapes d'un projet, idées à explorer, liste de courses. N'apparaît dans aucune vue de tâches. Reste locale à la note.
 
 ```markdown
 - [ ] Étape 1 du processus

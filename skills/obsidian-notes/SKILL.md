@@ -84,9 +84,11 @@ Mécanique utile : `Relations.base` (corps des Topics) se fonde sur `topic` ; la
 
 ### Séquence de travail
 
-1. **Situer avant d'écrire.** `get_active_projects` donne les projets et leur statut exact —
-   ce basename est la clé de `create_task`, `get_project_tasks` et des wikilinks.
-   `search_simple` si le nom est incertain, `search_query` pour un filtre sur frontmatter.
+1. **Situer avant d'écrire.** `get_active_projects` donne les projets `2.actif` (seule valeur
+   admise du filtre `statut`) ; ce basename est la clé de `create_task` et des wikilinks. Un projet
+   dans un autre statut n'y figure pas : `base_query_view` sur `GTD.Projets.base` pour le
+   portefeuille complet. `search_simple` si le nom est incertain, `search_query` pour un filtre sur
+   frontmatter.
 2. **Cartographier avant de patcher.** `vault_get_document_map` renvoie headings, block IDs et
    champs de frontmatter sans charger le fichier. C'est la bonne préparation d'un
    `vault_patch` : `vault_read` ramène tout le fichier et devient lent, voire inexploitable,
@@ -100,8 +102,8 @@ Plus l'écriture est étroite, plus la fenêtre de collision est courte.
 ### Vérifier avant de créer
 
 Presque tous les outils de création sont non idempotents : rejouer produit un doublon, pas une
-mise à jour. Avant de créer, vérifie l'existant (`get_active_projects`, `get_project_tasks`,
-`list_query`, `search_simple`) et préfère mettre à jour. Deux notes divergentes sur le même
+mise à jour. Avant de créer, vérifie l'existant (`get_active_projects`, `base_query_view` sur
+`GTD.Taches.base`, `list_query`, `search_simple`) et préfère mettre à jour. Deux notes divergentes sur le même
 sujet coûtent plus cher qu'une note imparfaite.
 
 Seul `journal_open_or_create` est idempotent : il ouvre la page existante sans l'écraser.
@@ -111,14 +113,16 @@ Seul `journal_open_or_create` est idempotent : il ouvre la page existante sans l
 Les templates sont la source de vérité du frontmatter, et les valeurs autorisées vivent sous
 `r_templates/properties/`. Templater s'exécute à la création via l'interface Obsidian, mais
 **pas** sur une écriture REST : un fichier créé par `vault_write` n'obtient ni template ni
-frontmatter, même correctement titré. Passe donc par l'outil métier qui déclenche Templater
-(`create_project`, `journal_open_or_create`), ou par `patch_frontmatter` pour modifier un
-champ existant.
+frontmatter, même correctement titré. Passe donc par l'outil métier qui crée depuis le modèle
+(`create_from_template(type, name, links)`, `create_task`, `journal_open_or_create`), ou par
+`patch_frontmatter` pour modifier un champ existant. `create_from_template` ne lance pas Templater :
+il n'admet que les substitutions décrites dans sa description, et refuse le reste
+(`UNSUPPORTED_TEMPLATE`).
 
-Deux exceptions, où le frontmatter s'écrit à la main **en recopiant le template de type**
-(`r_templates/templates/type_*.md`) et les valeurs de `r_templates/properties/` :
-- **Page Topic** : aucun outil métier ne la crée (cf. [Page Topic](#page-topic)).
-- **Échec de `create_project`** (cf. [Page projet](#page-projet)).
+Exception, où le frontmatter s'écrit à la main **en recopiant le template de type**
+(`r_templates/templates/type_*.md`) et les valeurs de `r_templates/properties/` ou de
+`r_templates/resources/bases_properties/`, pour un objet qu'aucun outil métier ne crée : la
+**Page Topic** (cf. [Page Topic](#page-topic)).
 
 Quel que soit l'outil, la **première ligne du corps reste vide** après le `---` de fermeture :
 le curseur s'y place à l'ouverture et masquerait sinon le premier callout.
@@ -149,41 +153,38 @@ immédiate.
 
 ## Page projet
 
-**Ce que c'est** — une page sous `pages/` avec le frontmatter `type: Projet` et un `statut`.
-Hub de son écosystème : tâches, fleeting notes et sous-pages s'y relient par `[[Nom]]`.
+**Ce que c'est** — une fiche `type: GTD-Projet` (ou `GTD-ProjetMonolithe`, qui porte aussi un
+statut d'étape) avec un `gtd_statut_projet`. Hub de son écosystème : étapes, tâches, fleeting
+notes et sous-pages s'y relient par `[[Nom]]`. Les anciens projets `type: Projet` (avec `statut`)
+subsistent sans conversion implicite : ne les migre pas de ta propre initiative.
 
-**Statuts** (valeurs sous `r_templates/properties/statut/`) : `1. A cadrer`, `2. A démarrer`,
-`3. En cours`, `4. Bloqué`, `5. En pause`, `6. Recette`, `7. Lotit`, `8. Terminé`,
-`9. Abandonné`.
+**Statuts** (`gtd_statut_projet`, catalogue `r_templates/resources/bases_properties/GTD/gtd_statut_projet/`) :
+`0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `8.termine`,
+`9.abandonne`. Les étapes (`gtd_statut_etape`) ont leur propre catalogue : `0.cadrage_agent`,
+`1.en_attente`, `2.a_demarrer`, `3.en_cours`, `4.bloquee`, `5.delegation_agent`, `6.delegue`,
+`7.validation`, `8.terminee`, `9.abandonnee`. Un projet ne porte pas de statut de délégation :
+on délègue par ses étapes (ou par le statut d'étape d'un monolithe).
 
-`get_active_projects` renvoie **tous** les statuts, y compris terminés et abandonnés. Un
-projet en `8. Terminé` ou `9. Abandonné` est hors périmètre : ne le propose pas comme
-rattachement, ne l'inclus pas dans un état des lieux, ne lui ajoute pas de tâche. Sauf si
-l'utilisateur demande explicitement de le rouvrir ou de le consulter — auquel cas remets
+`get_active_projects` ne renvoie que les projets `2.actif` : son filtre `statut` n'admet que
+cette valeur (toute autre, dont les anciennes `3. En cours`, est refusée). Les projets en
+`1.en_attente`, `3.en_pause`, `4.bloque`, `8.termine` ou `9.abandonne` se lisent par
+`base_query_view` sur `GTD.Projets.base`. Un projet `8.termine` ou `9.abandonne` est hors
+périmètre : ne le propose pas comme rattachement, ne l'inclus pas dans un état des lieux, ne lui
+ajoute pas de tâche — sauf demande explicite de le rouvrir ou de le consulter, auquel cas remets
 d'abord le statut à jour via `patch_frontmatter`.
 
-**Créer** — `create_project(name, parent=...)`. `name` est le basename, sans extension ni
-chemin ; `parent` produit `Parent @ Enfant.md`. L'outil applique le template Templater
-`type_Props-Projet` ; le statut reste vide à la création, à renseigner ensuite via
-`patch_frontmatter`. Ne crée jamais une page projet par `vault_write` : sans template, elle
-n'apparaît ni dans `get_active_projects` ni dans la base `🛠️Projets`.
+**Créer** — `create_from_template(type="GTD-Projet", name=..., links=...)`. `name` est le
+basename littéral, sans extension ni chemin ; le préfixe `P-` est ajouté s'il manque. Le modèle
+démarre en `1.en_attente`. Il n'existe plus d'outil `create_project` (retiré en v1.18) : ne crée
+jamais un projet par `vault_write`, qui contournerait le modèle et les contrôles. Renseigne au
+moins un `gtd_domaine` ou un `gtd_objectif` par `links` ou `patch_frontmatter`.
 
-**Échec de `create_project`** — si la commande Templater répond 404, le fichier est quand même
-créé, vide (`# <name>`), à la racine de `pages/`. Ne relance pas (doublon) : complète ce même
-fichier par `vault_write` avec le frontmatter projet (`type: Projet`, `statut`, `parent`,
-`topic`, `relations`) et les blocs standard du corps (ci-dessous). L'outil n'écrit jamais dans
-`pages/1. Projets/` et aucun outil ne déplace un fichier entre dossiers : signale-le à
-l'utilisateur, qui le rangera lui-même.
-
-**Rattachement** — tout projet porte `topic:` (Topic enfant + Topics parents) en plus de son
-`parent` éventuel. Cf. [Rattachement](#rattachement--parent-topic-relations).
+**Rattachement** — un projet porte `gtd_domaine` OU `gtd_objectif` ; `topic` reste le rattachement
+documentaire (Topic enfant + Topics parents). Cf. [Rattachement](#rattachement--parent-topic-relations).
 
 **Champs Operon** (`status: Project.*`, `operonId`, `parentTask`, `taskType`, compteurs
 `*SubtaskCount`, `progress`) — test de plugin, considérés comme du bruit : ne pas s'en servir
-comme statut, ne pas les supprimer non plus. `type: Projet` + `statut` font foi. Une page créée
-par Operon n'a souvent ni `type: Projet` ni `statut` : elle est invisible dans
-`get_active_projects` et dans les vues des Topics tant qu'on ne les ajoute pas par
-`patch_frontmatter`.
+comme statut, ne pas les supprimer non plus.
 
 **Projet ou checklist ?** — un projet seulement pour un lot à plusieurs étapes avec une fin
 identifiable. Une finition unitaire (poser une prise, changer un joint de porte) est une ligne
@@ -200,15 +201,16 @@ heading de niveau 2 au nom parlant plutôt que d'entasser en fin de page.
 heading tel que renvoyé par le map. Le serveur applique un read-modify-write
 pour cette cible, ce qui corrige le bug d'insertion du plugin natif v4.1.0.
 
-**Mettre à jour les propriétés** — `patch_frontmatter(path, {statut: "3. En cours"})`, jamais
+**Mettre à jour les propriétés** — `patch_frontmatter(path, {gtd_statut_projet: "2.actif"})`, jamais
 `vault_patch(target_type="frontmatter")` ni une réécriture complète. Le merge est idempotent.
 
 **Granularité** — les décisions s'empilent (`append`), l'état d'avancement se remplace
 (`replace`). Un avancement empilé devient un journal et perd sa fonction de réponse à « où
 j'en suis ».
 
-**Lire** — `get_active_projects` pour la liste et les statuts, `get_project_tasks` pour ce qui
-gravite autour. Ne lis la page entière que si le contenu rédactionnel est nécessaire.
+**Lire** — `get_active_projects` pour les projets `2.actif`, `base_query_view` sur
+`GTD.Taches.base` (vue `Tâches de la page`, avec `context_path` = la fiche du projet) pour ses
+tâches. Ne lis la page entière que si le contenu rédactionnel est nécessaire.
 
 ---
 
@@ -295,8 +297,8 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 - Tags utiles : `BigThree`, `Next` (pour les vues du journal) ou tags de contexte ; ne plus poser
   `#Todo`.
 
-**Créer** — `create_task(...)` (ou `vault_write` depuis `type_GTD-Tache.md` sous
-`bases/GTD.Taches/T-<titre>.md` si l'outil métier n'est pas encore basculé).
+**Créer** — `create_task(description, domaine, project, etape, routine, due_date, debut, tags)`.
+L'outil n'a pas de paramètre `parent` : pour ce rattachement, `patch_frontmatter` après création.
 - `gtd_domaine` / `gtd_projet` / `gtd_etape` / `gtd_routine` : vérifier le basename exact avant de
   lier (`get_active_projects`, `search_simple`). Ne jamais inventer un lien ; sans rattachement, la
   tâche atterrit dans `GTD.Taches.base#Inbox des tâches`.
@@ -307,10 +309,17 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 appel a abouti (timeout, connecteur instable), vérifie via `base_query_view` sur
 `GTD.Taches.base` ou `vault_list("bases/GTD.Taches")` avant de rejouer.
 
-**Lire** — `base_query_view` sur `r_templates/resources/bases/GTD.Taches.base` (`Aujourd'hui`,
-`Big Three`, `Next`, `En retard`, `À faire`, `Tâches actives (tout)`, `En attente`, `Planifiées`,
-`Inbox des tâches`, `Tâches de la page` avec `context_path`, `Terminées récemment`), ou
-`get_project_tasks` / `get_overdue_tasks`.
+**Lire** — `base_query_view` sur `r_templates/resources/bases/GTD.Taches.base`, qui porte onze
+vues : `Aujourd'hui`, `Big Three`, `Next`, `En retard`, `À faire`, `Tâches actives`, `En attente`,
+`Planifiées`, `Inbox des tâches`, `Tâches de la page` (avec `context_path`) et `Terminées
+récemment`. C'est la lecture de référence des fiches. `get_project_tasks` et `get_overdue_tasks`
+sont en cours d'alignement sur ces fiches (MCP v1.19.0) : tant que leur contrat n'est pas
+documenté pour la version déployée, ne t'appuie pas sur eux pour établir la liste des tâches d'un
+projet ou des tâches en retard.
+
+**Clore une tâche** — il n'existe pas d'outil métier dédié ; `set_gtd_status` ne gère que les
+étapes et monolithes. `patch_frontmatter` pose `gtd_statut_tache` (`8.terminee` ou `9.annulee`) et
+`gtd_fin` (date ISO du jour).
 
 **Vues Bases contextualisées (`this.file`)** — toute vue filtrée sur la page courante inclut dans un
 bloc `or:` une clause autonome `<propriété>.contains(link(this.file.path))` (sans `list(...)` ni
@@ -357,8 +366,8 @@ cible avec le tag `#list/<Contexte>` — le regroupement fonctionne quel que soi
 **Lire** — `list_query(name=...)` ; `include_done=True` pour voir aussi les items cochés.
 
 **Distinction avec une tâche** — une liste porte des items interchangeables sans échéance ; une
-tâche porte un suivi. Les périmètres sont disjoints : `list_query` ignore les `#Todo`,
-`get_project_tasks` ignore les `#list/`.
+tâche porte un suivi. Les périmètres sont disjoints : `list_query` ne lit que les items
+`#list/`, les tâches suivies sont des fiches lues par `GTD.Taches.base`.
 
 ---
 
