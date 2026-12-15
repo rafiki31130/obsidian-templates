@@ -171,6 +171,21 @@ views:
       - property: date
         direction: DESC
   - type: table
+    name: Sans statut
+    filters:
+      and:
+        - '!gtd_statut_tache'
+    order:
+      - file.name
+      - date
+      - gtd_debut
+      - gtd_echeance
+      - formula.near_parent
+      - topic
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
     name: Tâches de la page
     filters:
       and:
