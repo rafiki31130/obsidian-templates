@@ -100,8 +100,8 @@ views:
   filters:
     and:
     - or:
-      - list(gtd_domaine).contains(this.file.asLink())
-      - gtd_domaine.contains(link(this.file.path))
+      - list(gtd_domaine).contains(this.file.asLink()) || gtd_domaine.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - type
@@ -117,8 +117,8 @@ views:
   filters:
     and:
     - or:
-      - list(gtd_objectif).contains(this.file.asLink())
-      - gtd_objectif.contains(link(this.file.path))
+      - list(gtd_objectif).contains(this.file.asLink()) || gtd_objectif.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   groupBy:
     property: gtd_statut_projet
     direction: ASC
@@ -163,8 +163,8 @@ views:
     - '!file.inFolder("r_knowledge_base_pro")'
     - gtd_statut_projet == "2.actif"
     - or:
-      - list(gtd_domaine).contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
-      - gtd_domaine.contains(link(this.file.path))
+      - list(gtd_domaine).contains(link(this.file.path)) || list(topic).contains(link(this.file.path)) || gtd_domaine.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - type

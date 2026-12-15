@@ -3,8 +3,8 @@ filters:
   - '!file.tags.contains("archived")'
   - file.path != this.file.path
   - or:
-    - list(parent).contains(link(this.file.path)) || list(author).contains(link(this.file.path)) || list(relations).contains(link(this.file.path)) || list(topic).contains(link(this.file.path)) || list(person).contains(link(this.file.path)) || list(gtd_routine).contains(link(this.file.path)) || if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, list(date).contains(link(this.file.path)) || date == this.file.name) || list(gtd_domaine).contains(link(this.file.path)) || list(gtd_projet).contains(link(this.file.path)) || list(gtd_etape).contains(link(this.file.path)) || list(gtd_objectif).contains(link(this.file.path)) || list(gtd_vision).contains(link(this.file.path)) || list(gtd_raison_detre).contains(link(this.file.path)) || list(gtd_predecesseurs).contains(link(this.file.path))
-    - parent.contains(link(this.file.path))
+    - file.hasLink(this.file) || if(date.isType("date"), date.format("YYYY-MM-DD") == this.file.name, date == this.file.name)
+    - parent.contains(link(this.file.name))
   - or:
     - '!type.containsAny("Deadline")'
     - type.isEmpty()
@@ -33,6 +33,7 @@ views:
     direction: ASC
   order:
   - file.name
+  - formula.near_parent
   - statut
   - file.mtime
   sort:
@@ -49,6 +50,7 @@ views:
     - type.containsAny("Meeting", "EntretienTech")
   order:
   - file.name
+  - formula.near_parent
   - date
   - person
   - topic
@@ -68,6 +70,7 @@ views:
     direction: ASC
   order:
   - file.name
+  - formula.near_parent
   - date
   - topic
   sort:
@@ -86,6 +89,7 @@ views:
     direction: ASC
   order:
   - file.name
+  - formula.near_parent
   - topic
   - file.mtime
   sort:
@@ -106,6 +110,7 @@ views:
     - type == "Log"
   order:
   - file.name
+  - formula.near_parent
   - date
   - person
   - topic
@@ -127,6 +132,7 @@ views:
     - type == "Pensées"
   order:
   - file.name
+  - formula.near_parent
   - type
   - topic
   - file.mtime
@@ -149,6 +155,7 @@ views:
     direction: ASC
   order:
   - file.name
+  - formula.near_parent
   - type
   - topic
   - file.mtime

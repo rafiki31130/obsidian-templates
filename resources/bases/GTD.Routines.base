@@ -35,8 +35,8 @@ views:
   filters:
     and:
     - or:
-      - list(gtd_domaine).contains(this.file.asLink())
-      - gtd_domaine.contains(link(this.file.path))
+      - list(gtd_domaine).contains(this.file.asLink()) || gtd_domaine.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
     - gtd_statut_routine != "9.abandonnee"
   order:
   - file.name
@@ -73,8 +73,8 @@ views:
     - '!file.inFolder("r_knowledge_base_pro")'
     - gtd_statut_routine == "1.en_essai" || gtd_statut_routine == "2.active"
     - or:
-      - list(gtd_domaine).contains(link(this.file.path))
-      - gtd_domaine.contains(link(this.file.path))
+      - list(gtd_domaine).contains(link(this.file.path)) || gtd_domaine.contains(link(this.file.path))
+      - parent.contains(link(this.file.path))
   order:
   - file.name
   - gtd_statut_routine
