@@ -1,11 +1,15 @@
 ---
 type: Log
-parent:
-date: "[[{{date:YYYY-MM-DD}}]]"
+parent: null
+date: '[[{{date:YYYY-MM-DD}}]]'
 topic: []
-person:
-rating:
-tags:
+person: null
+rating: null
+tags: null
+gtd_domaine: []
+gtd_projet: []
+gtd_etape: []
+gtd_routine: []
 ---
 <%*
 // Nommage des pages Log : « YYYY-MM-DD HHhmm - », sans prompt.

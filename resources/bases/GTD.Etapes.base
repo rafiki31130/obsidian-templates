@@ -133,8 +133,8 @@ views:
     filters:
       and:
         - or:
-            - list(gtd_projet).contains(this.file.asLink())
-            - gtd_projet.contains(link(this.file.path))
+            - list(gtd_projet).contains(this.file.asLink()) || gtd_projet.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
     groupBy:
       property: gtd_statut_etape
       direction: ASC
@@ -164,8 +164,8 @@ views:
     filters:
       and:
         - or:
-            - list(gtd_projet).contains(this.file.asLink())
-            - gtd_projet.contains(link(this.file.path))
+            - list(gtd_projet).contains(this.file.asLink()) || gtd_projet.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
     groupBy:
       property: gtd_statut_etape
       direction: ASC
@@ -212,8 +212,7 @@ views:
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
         - or:
-            - list(gtd_predecesseurs).contains(link(this.file.path))
-            - gtd_predecesseurs.contains(link(this.file.path))
+            - list(gtd_predecesseurs).contains(link(this.file.name)) || gtd_predecesseurs.contains(link(this.file.name))
         - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
         - type != "GTD-ProjetMonolithe" || (gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne")
     order:

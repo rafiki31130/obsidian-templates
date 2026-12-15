@@ -177,8 +177,8 @@ views:
         - file.path != this.file.path
         - '!file.inFolder("pages/4. Archives")'
         - or:
-            - list(gtd_domaine).contains(link(this.file.path)) || list(gtd_projet).contains(link(this.file.path)) || list(gtd_etape).contains(link(this.file.path)) || list(gtd_routine).contains(link(this.file.path)) || parent.contains(link(this.file.path)) || list(topic).contains(link(this.file.path))
-            - parent.contains(link(this.file.path))
+            - list(gtd_domaine).contains(link(this.file.name)) || list(gtd_projet).contains(link(this.file.name)) || list(gtd_etape).contains(link(this.file.name)) || list(gtd_routine).contains(link(this.file.name)) || list(topic).contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
     order:
       - file.name
       - gtd_statut_tache

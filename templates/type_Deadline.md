@@ -1,10 +1,13 @@
 ---
 type: Deadline
-parent:
-next_due:
-recurrence:
+parent: null
+next_due: null
+recurrence: null
 notice_days: 30
-action:
+action: null
 topic: []
 gtd_domaine: []
+gtd_projet: []
+gtd_etape: []
+gtd_routine: []
 ---
