@@ -1,8 +1,8 @@
 ---
-type: Scratch
-topic: []
-date: "[[{{date:YYYY-MM-DD}}]]"
 parent:
+type: Scratch
+date: "[[{{date:YYYY-MM-DD}}]]"
+topic: []
 relations:
 tags:
 ---

@@ -1,6 +1,6 @@
 ---
-type: SplunkApplication
 parent:
+type: SplunkApplication
 topic: []
 external reference:
 tags:

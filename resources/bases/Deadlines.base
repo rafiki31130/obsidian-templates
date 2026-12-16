@@ -5,107 +5,106 @@ model:
 pluginVersion: 1.0.0
 filters:
   and:
-  - type == "Deadline"
-  - file.path.startsWith("pages")
-  - '!file.tags.containsAny("archived")'
+    - type == "Deadline"
+    - file.path.startsWith("pages")
+    - '!file.tags.containsAny("archived")'
 formulas:
   days_left: (next_due-today()).days
-  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
-    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
 views:
-- type: table
-  name: À venir
-  filters:
-    and:
-    - formula.days_left <= notice_days
-  order:
-  - file.name
-  - next_due
-  - action
-  - recurrence
-  - notice_days
-  - formula.days_left
-  - topic
-  columnSize:
-    file.name: 177
-    note.notice_days: 145
-- type: table
-  name: All
-  order:
-  - next_due
-  - formula.days_left
-  - file.name
-  - action
-  - recurrence
-  - notice_days
-  - topic
-  sort:
-  - property: next_due
-    direction: ASC
-  columnSize:
-    file.name: 177
-    note.action: 306
-    note.notice_days: 145
-- type: table
-  name: Topic
-  filters:
-    and:
-    - file.path != this.file.path
-    - or:
-      - list(topic).contains(link(this.file.name)) || topic.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - next_due
-  - formula.days_left
-  - action
-  - recurrence
-  sort:
-  - property: next_due
-    direction: ASC
-  columnSize:
-    file.name: 220
-    note.action: 306
-- type: table
-  name: Rattachées à la page
-  filters:
-    and:
-    - file.path != this.file.path
-    - '!file.inFolder("pages/4. Archives")'
-    - or:
-      - list(parent).contains(link(this.file.name)) || list(topic).contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - next_due
-  - formula.days_left
-  - action
-  - recurrence
-  - formula.near_parent
-  - topic
-  sort:
-  - property: next_due
-    direction: ASC
-- type: table
-  name: Rattachées au domaine
-  filters:
-    and:
-    - file.path != this.file.path
-    - '!file.inFolder("pages/4. Archives")'
-    - or:
-      - list(parent).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || list(gtd_domaine).contains(link(this.file.name)) || gtd_domaine.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - next_due
-  - formula.days_left
-  - action
-  - recurrence
-  - formula.near_parent
-  - topic
-  sort:
-  - property: next_due
-    direction: ASC
+  - type: table
+    name: À venir
+    filters:
+      and:
+        - formula.days_left <= notice_days
+    order:
+      - file.name
+      - next_due
+      - action
+      - recurrence
+      - notice_days
+      - formula.days_left
+      - topic
+    columnSize:
+      file.name: 177
+      note.notice_days: 145
+  - type: table
+    name: All
+    order:
+      - next_due
+      - formula.days_left
+      - file.name
+      - action
+      - recurrence
+      - notice_days
+      - topic
+    sort:
+      - property: next_due
+        direction: ASC
+    columnSize:
+      file.name: 177
+      note.action: 306
+      note.notice_days: 145
+  - type: table
+    name: Topic
+    filters:
+      and:
+        - file.path != this.file.path
+        - or:
+            - list(topic).contains(link(this.file.name)) || topic.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - next_due
+      - formula.days_left
+      - action
+      - recurrence
+    sort:
+      - property: next_due
+        direction: ASC
+    columnSize:
+      file.name: 220
+      note.action: 306
+  - type: table
+    name: Rattachées à la page
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - or:
+            - list(parent).contains(link(this.file.name)) || list(topic).contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - next_due
+      - formula.days_left
+      - action
+      - recurrence
+      - formula.near_parent
+      - topic
+    sort:
+      - property: next_due
+        direction: ASC
+  - type: table
+    name: Rattachées au domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - or:
+            - list(parent).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || list(gtd_domaine).contains(link(this.file.name)) || gtd_domaine.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - next_due
+      - formula.days_left
+      - action
+      - recurrence
+      - formula.near_parent
+      - topic
+    sort:
+      - property: next_due
+        direction: ASC
 properties:
   formula.near_parent:
     displayName: Parent proche

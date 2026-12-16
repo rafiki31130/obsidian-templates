@@ -16,5 +16,6 @@ Utilisée par : `GTD.Etapes`, `GTD.Projets`, `GTD.ProjetsMonolithes`.
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/2.actif|2.actif]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/3.en_pause|3.en_pause]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/4.bloque|4.bloque]]
+- [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/7.transfere|7.transfere]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/8.termine|8.termine]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/9.abandonne|9.abandonne]]

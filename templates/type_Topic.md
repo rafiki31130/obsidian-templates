@@ -1,6 +1,6 @@
 ---
-type: Topic
 parent:
+type: Topic
 topic:
   - "[[{{title}}]]"
 relations: []

@@ -70,7 +70,7 @@ parent: "[[Nom du parent]]"
 
 `parent` désigne le ou les parents directs, pas la chaîne de tous les ascendants ; `relations` reste un lien libre. Concepts propose aussi un parent direct facultatif. Exception explicite pour les huit types GTD : `parent` peut contenir le lien littéral vers soi pour le préremplissage. Ce lien d’identité n’est pas un ascendant réel et ne remplace pas les liens GTD attendus ; les autres parents sont conservés.
 
-La base `🛠️Projets.base` affiche tous les projets groupés par statut. La vue `pages/` du vault et les scripts `child-pages.js` / `related-projects.js` exploitent cette hiérarchie.
+La base `🛠️Projets.base` affiche tous les projets groupés par statut. La vue `pages/` du vault exploite cette hiérarchie.
 
 ### Créer une page enfant sans `Parent @` dans son titre
 Depuis la note parente en mode édition, lancer **Templater: Open insert template modal**, puis choisir `Script-CreateChildPage`. On peut associer un raccourci à sa commande d’insertion dans les réglages Templater. Ne pas utiliser « Créer une note à partir d’un modèle » : le lanceur s’exécute dans la source et crée lui-même l’enfant.
@@ -320,7 +320,7 @@ Les **valeurs autorisées** des propriétés historiques sont documentées dans 
 
 ### Note projet historique (`type: Projet`)
 
-Le type historique `Projet` n’a plus de modèle : ne pas en créer. Un nouveau projet se crée en `GTD-Projet` ou `GTD-ProjetMonolithe`. Les fiches `type: Projet` existantes restent lisibles par `🛠️Projets.base` et `related-projects.js` ; leurs champs `statut` et `relations` suivent `properties/statut/`.
+Le type historique `Projet` n’a plus de modèle : ne pas en créer. Un nouveau projet se crée en `GTD-Projet` ou `GTD-ProjetMonolithe`. Les fiches `type: Projet` existantes restent lisibles par `🛠️Projets.base` ; leurs champs `statut` et `relations` suivent `properties/statut/`.
 
 ### Note classique (pages libres)
 
@@ -348,7 +348,9 @@ Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes pr
 - `person:` (liens) seulement là où il y a des interlocuteurs : Meeting, EntretienTech (et Person, qui se référence elle-même) ;
 - propriétés propres : Deadline (`next_due`, `recurrence`, `notice_days`, `action`), Projet historique (`statut`, `relations`), Learning (`rating` de 1 à 7), Person (`Anniversaire`).
 
-Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusion : ils peuvent donc contenir du code Templater. Dans le parcours ordinaire, `type_Log` et `type_Meeting` renomment automatiquement la page en `YYYY-MM-DD HHhmm - `, sans prompt de nommage ni reprise de l’ancien titre ; le suffixe reste vide, à compléter manuellement. Le parent éventuel du titre est conservé en propriété et une page déjà horodatée n’est pas renommée, même si son suffixe est encore vide. `Script-CreateChildPage` crée directement la note avec le titre sélectionné ou saisi après l’horodatage. Ces templates s’appliquent via *Définir le type* ou à la création de page, pas via l’insertion de modèle du plugin de base.
+**Ordre canonique du frontmatter.** Le modèle de référence est `type_Log` : le rattachement et le contexte en tête, les liens GTD et les tags en fin. Ordre : 1. `parent` ; 2. `type` ; 3. `date`, `time` ; 4. `topic` ; 5. `person`, `rating` ; 6. propriétés propres au type, dans leur ordre actuel (`next_due`, `recurrence`, `relations`, `statut`, `external reference`…) ; 7. `gtd_domaine`, `gtd_projet`, `gtd_etape`, `gtd_routine` ; 8. `tags`, `aliases`. On ne réordonne que les clés : ni valeur ni présence de clé ne changent (un `parent` absent d’un template reste absent), et `time` suit immédiatement `date`. L’ordre s’applique à tous les `type_*` hors schémas codifiés : les `type_GTD-*` et `type_SRC-*` gardent l’ordre de leur schéma (décision séparée si l’on veut `parent` avant `type` sur les GTD). Il vaut à la création de la page ; `Script_ApplyType` conserve l’ordre des clés d’une page déjà typée. Contrôle : créer une page de chaque type ; les valeurs Templater (`{{date}}`, `{{time}}`) sont toujours rendues.
+
+Les templates `type_*` sont rendus par Templater (`tp.file.include`) avant fusion : ils peuvent donc contenir du code Templater. `type_Log` et `type_Meeting` ne portent pas de code de renommage : après le frontmatter, ils appellent l’include commun `templater/Inc-TimestampRename.md` par `<%* await tp.file.include("[[Inc-TimestampRename]]") -%>`. Cet include renomme la page en `YYYY-MM-DD HHhmm - ` (format Templater `HH[h]mm`), sans prompt de nommage ni reprise de l’ancien titre ; le suffixe reste vide, à compléter manuellement. Le parent éventuel du titre (`Parent @ …`) est conservé en propriété ; une page déjà horodatée n’est pas renommée (test sur le titre complet et sur la partie après `@`, suffixe vide admis) ; une Notice signale un échec. Le bloc de l’include se ferme par `-%>` sans retour à la ligne parasite et l’appel se place après le frontmatter, pour qu’Obsidian lise les propriétés. Ne pas dupliquer cette logique dans un autre template : l’appeler. `Script-CreateChildPage` crée directement la note avec le titre sélectionné ou saisi après l’horodatage. Ces templates s’appliquent via *Définir le type* ou à la création de page, pas via l’insertion de modèle du plugin de base.
 
 Le corps éventuel du template (sections à remplir, vues intégrées) est placé par `Page-DynHierarchy` en bas de page, avant `## Notes`, curseur sous la première section à remplir ; `Script_ApplyType` l’ajoute en fin de page après fusion du frontmatter, sans l’insérer au curseur ni dupliquer le corps existant.
 
@@ -367,7 +369,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Relations.base` | *Réflexions* | Pensées | RaisonDetre, Vision, Domaine |
 | `Relations.base` | *Knowledge* | Concepts, Documentation, Procedure, Reference, Memento, Etude, Learning | Topic et Domaine, sous le titre Connaissances |
 | `Relations.base` | *Ops* | Incident, Changement et Log ; vue historique conservée | Topic uniquement ; pas de seconde vue Logs sur Topic |
-| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut les neuf types GTD, Topic et les types des vues dédiées Meetings, Logs, Ops, Knowledge et Réflexions | huit types GTD et Topic |
+| `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut seulement Meeting, EntretienTech et Log (déjà couverts par leurs vues), tout type commençant par `GTD` et Person ; plus de liste énumérée de types à maintenir | huit types GTD et Topic |
 | `Relations.base` | *Projects* | projets historiques Projet et Project | accès conservé via le sélecteur, pas le socle GTD |
 | `Deadlines.base` | *Rattachées à la page* | Deadline dont `parent` OU `topic` contient le lien exact de la page, tri `next_due` | Topic, Objectif, Projet, ProjetMonolithe, Étape, Routine ; rattachement direct seulement |
 | `Deadlines.base` | *Rattachées au domaine* | même sélection OU `gtd_domaine` facultatif de la Deadline, tri `next_due` | Domaine |
@@ -400,6 +402,33 @@ Décisions du 1er décembre 2026, avec une précision ultérieure : Meetings est
 
 **Pré-remplissage à la création dans les vues contextualisées (`this.file`).** Toute vue Bases filtrée sur la page courante inclut une clause autonome sans `list(...)` ni `||` composé, de la forme `<propriété>.contains(link(this.file.path))`, placée dans un bloc `or:` aux côtés du prédicat d'affichage existant. Cet ajout est neutre sur les résultats affichés, mais permet au bouton d'ajout natif d'Obsidian Bases de pré-remplir automatiquement la propriété lors de la création d'une note depuis la vue : propriété GTD univoque pour une vue dédiée (`gtd_domaine`, `gtd_projet`, `gtd_objectif`, `gtd_vision`, `gtd_raison_detre`, `gtd_predecesseurs`, `topic`), ou `parent` pour une vue polymorphe (`Tâches de la page`, `Relations.base`, `Deadlines.base#Rattachées à la page`, `Splunk.base`). Pré-remplir `parent` évite les notes orphelines et permet de reporter la valeur vers un champ GTD par glisser-déposer. Décision du 13 décembre 2026.
 
+
+### Pastilles de statut dans les vues tableau
+
+Pour lire l’état d’une liste d’un coup d’œil sans perdre l’édition en cellule, chaque propriété de statut a une **formule** qui ne renvoie que l’emoji de sa famille (chaîne vide si la propriété est vide) : `formula.statut_projet`, `statut_etape`, `statut_objectif`, `statut_routine`, `statut_tache` et `statut_source` (propriété `DB_SRC_statut`). Le CSS ne peut pas lire la valeur d’une cellule Bases, d’où la formule. Elle se fonde sur le **préfixe numérique** (`startsWith("2.")`…), pas sur le libellé, pour rester valable à l’ajout d’une valeur ; le sens d’un numéro dépend de la propriété, d’où une formule par propriété.
+
+Dans chaque vue **tableau** qui affiche un statut, la colonne formule est insérée juste avant la propriété d’origine, qui reste affichée et modifiable. `displayName` de la formule : une espace (colonne sans titre) ; largeur courte (`40` dans `columnSize` de chaque vue concernée). Filtres, `groupBy` et colonnes Kanban restent sur la vraie propriété. Une clé de `columnSize` n’apparaît qu’une fois par vue (Obsidian refuse le fichier sinon) et une largeur négative est invalide. Bases concernées : `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Routines`, `GTD.Taches` et `Sources`. Fiches des formules : `bases_properties/GTD/formula.statut_*.md` et `bases_properties/SRC/formula.statut_source.md`.
+
+| Famille d’état | Emoji | Exemples |
+|---|---|---|
+| Cadrage | 🟣 | `0.cadrage_agent` |
+| En attente, proposé, à l’essai | 🟡 | `1.en_attente`, `1.propose`, `1.en_essai` |
+| Pas commencé | ⚪ | `2.a_demarrer`, `1.a_faire`, `1.a_consulter` |
+| Actif, en cours | 🟢 | `2.actif`, `3.en_cours`, `2.active` |
+| Pause, attente externe, validation | 🟠 | `3.en_pause`, `3.en_attente`, `7.validation` |
+| Bloqué | 🔴 | `4.bloque`, `4.bloquee` |
+| Délégation agent | 🤖 | `5.delegation_agent` |
+| Délégué, transféré, référence | 🔵 | `6.delegue`, `7.transfere`, `3.reference` |
+| Fait | ✅ | `8.termine`, `8.terminee`, `8.atteint` |
+| Abandonné, annulé | ⚫ | `9.*` |
+
+### Blocs d’affichage : Bases plutôt que DataviewJS
+
+Les blocs réutilisables intègrent des vues Bases (plus rapides, éditables) au lieu de vues DataviewJS : `Bloc-ChildPages` insère un callout « Notes liées » (`Relations.base#Notes liées`) ; `Bloc-RelatedProjects` un callout « Projets liés » (`GTD.Projets.base#Projets du domaine`). `Page-FleetingNote` n’est pas modifié. `Page-Journal` s’organise en sections « Notes du jour », « Logs » et « Tasks », chaque vue dans un callout typé et repliable : Logs, Réunions, Réflexions et Tâches réalisées (via `Relations.base` et `GTD.Taches.base`), puis Aujourd’hui, Big Three, Next et Étapes ; les rubriques personnelles (« Better me », bouton add-log) sont retirées. Une vue embarquée dans un callout garde le préfixe `> ` sur chaque ligne. Les anciens scripts DataviewJS `child-pages` et `related-projects` sont supprimés.
+
+### Indentation YAML des bases
+
+Les fichiers `.base` suivent le format qu’écrit Obsidian : les listes sont **indentées sous leur clé** (`groupOrder:` puis ses éléments à +2 espaces, de même pour `filters:`/`and:`). Adopter ce format dans le dépôt évite des diffs de forme à chaque synchronisation avec le vault. `GTD.Inbox.base` exclut en outre `type == "Person"` de toutes ses vues : une fiche Person n’est pas un élément à trier.
 
 ### Pages Topic (`Script_CreateTopicPages`)
 
@@ -480,7 +509,9 @@ Le numéro 0 sert au cadrage agent en GTD ; les états ouverts peuvent utiliser 
 
 Les définitions et noms des fiches de valeurs suivent le même format, au niveau de leur schéma partagé. Aucun catalogue de valeurs privées n’est créé.
 
-Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Pour `gtd_statut_projet`, les valeurs sont `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `8.termine` et `9.abandonne`. Le [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|catalogue projet]] fait foi ; ne pas confondre `4.bloque` (projet) avec `4.bloquee` (étape).
+Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Pour `gtd_statut_projet`, les valeurs sont `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `7.transfere`, `8.termine` et `9.abandonne`. Le [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|catalogue projet]] fait foi ; ne pas confondre `4.bloque` (projet) avec `4.bloquee` (étape).
+
+`7.transfere` (projet confié à une autre personne ou équipe) est un statut **clos** : il sort le projet du portefeuille actif, de la charge et des étapes éligibles au Sprint sans le déclarer terminé ni abandonné, et ne déclenche aucune alerte de statut invalide. Partout où le code, les bases ou les filtres traitent `8.termine` et `9.abandonne` comme fermés, `7.transfere` l'est aussi (kanban Portefeuille, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.Etapes`, `gtd-review.js`, `task-contexts.js`). Il n'a pas d'équivalent pour `gtd_statut_etape` : le transfert est une notion de portefeuille.
 
 Pour `gtd_statut_tache`, les valeurs sont `1.a_faire`, `2.en_cours`, `3.en_attente`, `8.terminee` et `9.annulee` ; le [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|catalogue des tâches]] fait foi.
 

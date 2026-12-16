@@ -1,6 +1,6 @@
 ---
-type: Reference
 parent:
+type: Reference
 topic: []
 rating:
 tags:

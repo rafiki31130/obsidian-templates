@@ -1,9 +1,9 @@
 ---
-type: SplunkDashboard
 parent:
+type: SplunkDashboard
 topic: []
-external reference:
 person:
+external reference:
 tags:
 ---
 

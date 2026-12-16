@@ -1,23 +1,33 @@
 
 
-## [[Better me]]
-[[😤Agacements]]
-- [ ] **Le 1%**: 
+## Notes du jour
+
 
 ## Logs
-`button-addlog`
-![[Relations.base]]
 
+> [!note]+ Logs
+> ![[Relations.base#Logs]]
+
+> [!tip]+ Réunions
+> ![[Relations.base#Meetings]]
+
+> [!example]+ Réflexions
+> ![[Relations.base#Réflexions]]
+
+> [!success]+ Tâches réalisées
+> ![[GTD.Taches.base#Terminées récemment]]
 
 ## Tasks
 - > [[GTD.Taches|Toutes les tâches]] / [[GTD - Pilotage|Pilotage GTD]]
 
-### Aujourd'hui et en retard
-![[GTD.Taches.base#Aujourd'hui]]
+> [!danger]+ Aujourd'hui
+> ![[GTD.Taches.base#Aujourd'hui]]
 
-### Big Three
-![[GTD.Taches.base#Big Three]]
+> [!abstract]+ Big Three
+> ![[GTD.Taches.base#Big Three]]
 
-### Next
-![[GTD.Taches.base#Next]]
+> [!tip]+ Next
+> ![[GTD.Taches.base#Next]]
 
+> [!example]+ Étapes
+> ![[GTD.Etapes.base#Sprint]]

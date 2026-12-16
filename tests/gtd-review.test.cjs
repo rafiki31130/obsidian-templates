@@ -66,9 +66,9 @@ for (const [label, date] of [["aujourd'hui", "2026-12-01"], ["future", "2026-12-
   });
 }
 
-test("les projets et monolithes terminés ou abandonnés ne sont pas signalés", () => {
+test("les projets et monolithes transférés, terminés ou abandonnés ne sont pas signalés", () => {
   for (const type of ["GTD-Projet", "GTD-ProjetMonolithe"]) {
-    for (const status of ["8.termine", "9.abandonne"]) {
+    for (const status of ["7.transfere", "8.termine", "9.abandonne"]) {
       assert.deepEqual(dueIssues([duePage(type, { gtd_statut_projet: status, gtd_statut_etape: "3.en_cours" })]), []);
     }
   }

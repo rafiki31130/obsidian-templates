@@ -1,6 +1,6 @@
 ---
-type: Changement
 parent:
+type: Changement
 date: "[[{{date:YYYY-MM-DD}}]]"
 topic: []
 person:

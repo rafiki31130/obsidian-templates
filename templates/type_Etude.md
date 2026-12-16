@@ -1,6 +1,6 @@
 ---
-type: Etude
 parent:
+type: Etude
 topic: []
 rating:
 tags:

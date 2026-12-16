@@ -1,9 +1,9 @@
 filters:
   and:
-  - file.ext == "md"
-  - '!file.inFolder("r_templates")'
-  - '!file.inFolder(".trash")'
-  - (type == "GTD-Projet" || type == "GTD-ProjetMonolithe")
+    - file.ext == "md"
+    - '!file.inFolder("r_templates")'
+    - '!file.inFolder(".trash")'
+    - (type == "GTD-Projet" || type == "GTD-ProjetMonolithe")
 properties:
   file.name:
     displayName: Nom
@@ -21,181 +21,203 @@ properties:
     displayName: Sujets
   formula.near_parent:
     displayName: Parent proche
+  formula.statut_projet:
+    displayName: " "
 views:
-- type: kanban
-  name: Portefeuille
-  filters:
-    and:
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-  groupBy:
-    property: gtd_statut_projet
-    direction: ASC
-  groupOrder:
-  - 0.cadrage_agent
-  - 1.en_attente
-  - 2.actif
-  - 3.en_pause
-  - 4.bloque
-  - 8.termine
-  - 9.abandonne
-  - null
-  order:
-  - file.name
-  - type
-  - formula.near_parent
-  - gtd_echeance
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Portefeuille - tableau
-  filters:
-    and:
-    - gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne"
-  groupBy:
-    property: gtd_statut_projet
-    direction: ASC
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-  columnSize:
-    file.name: 354
-- type: table
-  name: Tous
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Sans domaine ni objectif
-  filters:
-    and:
-    - gtd_domaine.isEmpty() && gtd_objectif.isEmpty()
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Projets du domaine
-  filters:
-    and:
-    - or:
-      - list(gtd_domaine).contains(this.file.asLink()) || gtd_domaine.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Projets de l'objectif
-  filters:
-    and:
-    - or:
-      - list(gtd_objectif).contains(this.file.asLink()) || gtd_objectif.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  groupBy:
-    property: gtd_statut_projet
-    direction: ASC
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-  columnSize:
-    file.name: 380
-- type: list
-  name: Portefeuille - liste
-  filters:
-    and:
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-  groupBy:
-    property: gtd_objectif
-    direction: ASC
-  order:
-  - file.name
-  - type
-  - formula.near_parent
-  - gtd_echeance
-  sort:
-  - property: file.name
-    direction: ASC
-  indentProperties: false
-- type: table
-  name: Projets engagés du domaine
-  filters:
-    and:
-    - file.path != this.file.path
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-    - '!file.inFolder("r_wiki")'
-    - '!file.inFolder("r_knowledge_base_pro")'
-    - gtd_statut_projet == "2.actif"
-    - or:
-      - list(gtd_domaine).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || gtd_domaine.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - topic
-  - gtd_echeance
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Pilotage actif
-  filters:
-    and:
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-    - '!file.inFolder("r_wiki")'
-    - '!file.inFolder("r_knowledge_base_pro")'
-    - gtd_statut_projet == "2.actif"
-  groupBy:
-    property: gtd_objectif
-    direction: ASC
-  order:
-  - file.name
-  - type
-  - gtd_statut_projet
-  - formula.near_parent
-  - gtd_echeance
-  sort:
-  - property: file.name
-    direction: ASC
+  - type: kanban
+    name: Portefeuille
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+    groupBy:
+      property: gtd_statut_projet
+      direction: ASC
+    groupOrder:
+      - 0.cadrage_agent
+      - 1.en_attente
+      - 2.actif
+      - 3.en_pause
+      - 4.bloque
+      - 7.transfere
+      - 8.termine
+      - 9.abandonne
+      - 
+    order:
+      - file.name
+      - type
+      - formula.near_parent
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Portefeuille - tableau
+    filters:
+      and:
+        - gtd_statut_projet != "7.transfere" && gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne"
+    groupBy:
+      property: gtd_statut_projet
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 354
+      formula.statut_projet: 40
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+  - type: table
+    name: Sans domaine ni objectif
+    filters:
+      and:
+        - gtd_domaine.isEmpty() && gtd_objectif.isEmpty()
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+  - type: table
+    name: Projets du domaine
+    filters:
+      and:
+        - or:
+            - list(gtd_domaine).contains(this.file.asLink()) || gtd_domaine.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+  - type: table
+    name: Projets de l'objectif
+    filters:
+      and:
+        - or:
+            - list(gtd_objectif).contains(this.file.asLink()) || gtd_objectif.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    groupBy:
+      property: gtd_statut_projet
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 380
+      formula.statut_projet: 40
+  - type: list
+    name: Portefeuille - liste
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+    groupBy:
+      property: gtd_objectif
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - formula.near_parent
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC
+    indentProperties: false
+  - type: table
+    name: Projets engagés du domaine
+    filters:
+      and:
+        - file.path != this.file.path
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_projet == "2.actif"
+        - or:
+            - list(gtd_domaine).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || gtd_domaine.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - topic
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - gtd_statut_projet == "2.actif"
+    groupBy:
+      property: gtd_objectif
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.near_parent
+      - gtd_echeance
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
 formulas:
-  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
-    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  statut_projet: if(gtd_statut_projet, if(gtd_statut_projet.startsWith("0."), "🟣", if(gtd_statut_projet.startsWith("1."), "🟡", if(gtd_statut_projet.startsWith("2."), "🟢", if(gtd_statut_projet.startsWith("3."), "🟠", if(gtd_statut_projet.startsWith("4."), "🔴", if(gtd_statut_projet.startsWith("7."), "🔵", if(gtd_statut_projet.startsWith("8."), "✅", if(gtd_statut_projet.startsWith("9."), "⚫", "")))))))), "")

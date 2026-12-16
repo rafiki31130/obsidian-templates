@@ -14,6 +14,11 @@ Bases : `GTD.Domaines`, `GTD.Etapes`, `GTD.Objectifs`, `GTD.Projets`, `GTD.Proje
 | [[r_templates/resources/bases_properties/GTD/gtd_predecesseurs|gtd_predecesseurs]] | **Liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/formula.nombre_predecesseurs_bloquants|formula.nombre_predecesseurs_bloquants]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/GTD/formula.projet_actif|formula.projet_actif]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/GTD/formula.statut_etape|formula.statut_etape]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/GTD/formula.statut_objectif|formula.statut_objectif]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/GTD/formula.statut_projet|formula.statut_projet]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/GTD/formula.statut_routine|formula.statut_routine]] | **Calculée (lecture seule)** |
+| [[r_templates/resources/bases_properties/GTD/formula.statut_tache|formula.statut_tache]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/GTD/gtd_domaine|gtd_domaine]] | **Texte ou liste de liens** |
 | [[r_templates/resources/bases_properties/GTD/gtd_debut|gtd_debut]] | **Date** |
 | [[r_templates/resources/bases_properties/GTD/gtd_echeance|gtd_echeance]] | **Date** |

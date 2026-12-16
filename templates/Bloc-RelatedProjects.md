@@ -1,5 +1,2 @@
-> [!abstract]+ [[🛠️Projets.base|Projets liés]] (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/related-projects")
->```
-
+> [!abstract]+ Projets liés
+> ![[GTD.Projets.base#Projets du domaine]]
