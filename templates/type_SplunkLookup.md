@@ -1,6 +1,6 @@
 ---
-type: SplunkLookup
 parent:
+type: SplunkLookup
 topic: []
 external reference:
 tags:

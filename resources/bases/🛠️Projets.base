@@ -1,52 +1,51 @@
 filters:
   and:
-  - '!file.folder.containsAny("template", "properties")'
-  - or:
-    - type.containsAny(link("Projets.base", "Projet"), "Projet")
-  - '!file.tags.containsAny("archived")'
-  - file.path.startsWith("pages")
+    - '!file.folder.containsAny("template", "properties")'
+    - or:
+        - type.containsAny(link("Projets.base", "Projet"), "Projet")
+    - '!file.tags.containsAny("archived")'
+    - file.path.startsWith("pages")
 views:
-- type: table
-  name: Tous les projets
-  groupBy:
-    property: statut
-    direction: ASC
-  order:
-  - file.name
-  - statut
-  - formula.near_parent
-  - relations
-  - type
-  - tags
-  - Pourrie
-  columnSize:
-    file.name: 402
-    note.statut: 238
-    note.parent: 163
-  imageAspectRatio: 0.95
-  cardSize: 350
-- type: kanban
-  name: Kanban
-  filters:
-    or:
-    - '!statut.toString().contains("Terminé")'
-    - file.mtime > now() - "1M"
-  groupBy:
-    property: statut
-    direction: ASC
-  order:
-  - file.name
-  - formula.near_parent
-  - relations
-  columnSize:
-    file.name: 402
-    note.statut: 238
-    note.parent: 163
-  imageAspectRatio: 0.95
-  cardSize: 350
+  - type: table
+    name: Tous les projets
+    groupBy:
+      property: statut
+      direction: ASC
+    order:
+      - file.name
+      - statut
+      - formula.near_parent
+      - relations
+      - type
+      - tags
+      - Pourrie
+    columnSize:
+      file.name: 402
+      note.statut: 238
+      note.parent: 163
+    imageAspectRatio: 0.95
+    cardSize: 350
+  - type: kanban
+    name: Kanban
+    filters:
+      or:
+        - '!statut.toString().contains("Terminé")'
+        - file.mtime > now() - "1M"
+    groupBy:
+      property: statut
+      direction: ASC
+    order:
+      - file.name
+      - formula.near_parent
+      - relations
+    columnSize:
+      file.name: 402
+      note.statut: 238
+      note.parent: 163
+    imageAspectRatio: 0.95
+    cardSize: 350
 formulas:
-  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
-    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
 properties:
   formula.near_parent:
     displayName: Parent proche

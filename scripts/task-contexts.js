@@ -80,7 +80,7 @@ function buildTaskContexts(pages, resolve) {
             const context = byPath.get(contextPath);
             if (!context || !allowed(context)) continue;
             const fields = ['GTD-Projet','GTD-ProjetMonolithe'].includes(context.type) ? ['gtd_statut_projet'] : context.type === 'GTD-Etape' ? ['gtd_statut_etape'] : context.type === 'GTD-Routine' ? ['gtd_statut_routine'] : context.type === 'GTD-Objectif' ? ['gtd_statut_objectif'] : [];
-            for (const field of fields) if (['1.en_attente','3.en_pause','8.termine','8.atteint','9.abandonne','8.terminee','9.abandonnee'].includes(context[field])) {
+            for (const field of fields) if (['1.en_attente','3.en_pause','7.transfere','8.termine','8.atteint','9.abandonne','8.terminee','9.abandonnee'].includes(context[field])) {
                 issues.push({source, detail: context.file.name + ' : ' + field + ' = ' + context[field]});
             }
         }

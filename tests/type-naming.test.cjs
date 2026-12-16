@@ -5,13 +5,14 @@ const { test } = require("node:test");
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const root = path.resolve(__dirname, "..");
-const executionBlock = /<%\*([\s\S]*?)-?%>/g;
+// `-%>` supprime aussi le retour à la ligne qui suit, comme Templater.
+const executionBlock = /<%\*([\s\S]*?)(-)?%>(\n)?/g;
 
 // Test local : les API Obsidian/Templater sont simulées, aucun vault n'est touché.
+// tp.file.include("[[Nom]]") lit templater/Nom.md et exécute ses blocs.
 async function applyType(type, { title = "Sans titre", frontmatter = {}, renameError } = {}) {
-  const source = await fs.readFile(path.join(root, "templates", `type_${type}.md`), "utf8");
   const file = { basename: title };
-  const result = { prompts: [], renames: [], notices: [], frontmatter: { ...frontmatter } };
+  const result = { prompts: [], renames: [], notices: [], includes: [], frontmatter: { ...frontmatter } };
   const tp = {
     config: { target_file: file },
     system: {
@@ -32,6 +33,13 @@ async function applyType(type, { title = "Sans titre", frontmatter = {}, renameE
         if (renameError) throw new Error(renameError);
         file.basename = name;
       },
+      async include(link) {
+        const name = /^\[\[([^\]]+)\]\]$/.exec(link)?.[1];
+        assert.ok(name, `lien d'include invalide : ${link}`);
+        result.includes.push(name);
+        const source = await fs.readFile(path.join(root, "templater", `${name}.md`), "utf8");
+        return render(source);
+      },
     },
   };
   const app = {
@@ -47,14 +55,37 @@ async function applyType(type, { title = "Sans titre", frontmatter = {}, renameE
       result.notices.push({ message, duration });
     }
   }
-  for (const match of source.matchAll(executionBlock)) {
-    await new AsyncFunction("tp", "app", "Notice", match[1])(tp, app, Notice);
+  async function render(source) {
+    let out = "";
+    let last = 0;
+    for (const match of source.matchAll(executionBlock)) {
+      out += source.slice(last, match.index);
+      last = match.index + match[0].length;
+      await new AsyncFunction("tp", "app", "Notice", match[1])(tp, app, Notice);
+      out += match[2] ? "" : match[3] || "";
+    }
+    return out + source.slice(last);
   }
-  result.rendered = source.replace(executionBlock, "");
+  const source = await fs.readFile(path.join(root, "templates", `type_${type}.md`), "utf8");
+  result.rendered = await render(source);
+  result.source = source;
   return result;
 }
 
+const frontmatterOf = (type) =>
+  `---\nparent: null\ntype: ${type}\ndate: '[[{{date:YYYY-MM-DD}}]]'\ntime: '{{time:HH[h]mm}}'\ntopic: []\nperson: null\nrating: null\n` +
+  `gtd_domaine: []\ngtd_projet: []\ngtd_etape: []\ngtd_routine: []\ntags: null\n---\n`;
+
 for (const type of ["Log", "Meeting"]) {
+  test(`${type} : le template appelle l'include après le frontmatter`, async () => {
+    const result = await applyType(type);
+    const frontmatter = frontmatterOf(type);
+    assert.ok(result.source.startsWith(frontmatter));
+    assert.ok(result.source.slice(frontmatter.length).startsWith('<%* await tp.file.include("[[Inc-TimestampRename]]") -%>'));
+    assert.equal((result.source.match(/<%\*/g) || []).length, 1, "pas de code de renommage dupliqué dans le template");
+    assert.deepEqual(result.includes, ["Inc-TimestampRename"]);
+  });
+
   test(`${type} : nom horodaté exact, sans prompt`, async () => {
     const result = await applyType(type);
     assert.deepEqual(result.prompts, [], "le titre ne doit plus être demandé");
@@ -62,7 +93,7 @@ for (const type of ["Log", "Meeting"]) {
     assert.deepEqual(result.notices, []);
   });
 
-  for (const title of ["2026-10-01 08h09 - ", "2026-10-01 08h09 -", "2026-10-01 08h09 - Sujet existant"]) {
+  for (const title of ["2026-10-01 08h09 - ", "2026-10-01 08h09 -", "2026-10-01 08h09 - Sujet existant", "Parent @ 2026-10-01 08h09 -"]) {
     test(`${type} : ne renomme pas un titre déjà horodaté (${JSON.stringify(title)})`, async () => {
       const result = await applyType(type, { title });
       assert.deepEqual(result.prompts, []);
@@ -74,6 +105,12 @@ for (const type of ["Log", "Meeting"]) {
     const result = await applyType(type, { title: "Ancien titre" });
     assert.deepEqual(result.prompts, []);
     assert.deepEqual(result.renames, ["2026-11-16 14h05 - "]);
+  });
+
+  test(`${type} : titre vide`, async () => {
+    const result = await applyType(type, { title: "" });
+    assert.deepEqual(result.renames, ["2026-11-16 14h05 - "]);
+    assert.deepEqual(result.notices, []);
   });
 
   test(`${type} : conserve la hiérarchie du titre en propriété parent`, async () => {
@@ -90,18 +127,18 @@ for (const type of ["Log", "Meeting"]) {
     assert.deepEqual(result.frontmatter, { parent: "[[Parent existant]]", topic: ["[[Sujet]]"] });
   });
 
-  test(`${type} : signale une erreur de renommage (collision simulée)`, async () => {
+  test(`${type} : signale une erreur de renommage (collision simulée) par Notice`, async () => {
     const result = await applyType(type, { renameError: "Le fichier existe déjà" });
     assert.deepEqual(result.notices, [{
-      message: `${type} : renommage impossible (Le fichier existe déjà)`,
+      message: "Renommage horodaté impossible (Le fichier existe déjà)",
       duration: 6000,
     }]);
     assert.deepEqual(result.renames, ["2026-11-16 14h05 - "]);
   });
 
-  test(`${type} : préserve les propriétés et le corps du template`, async () => {
+  test(`${type} : le frontmatter rendu commence le fichier, placeholders intacts`, async () => {
     const result = await applyType(type);
-    const frontmatter = `---\ntype: ${type}\nparent:\ndate: "[[{{date:YYYY-MM-DD}}]]"\ntopic:\nperson:\nrating:\ntags:\n---\n`;
+    const frontmatter = frontmatterOf(type);
     assert.ok(result.rendered.startsWith(frontmatter));
     const body = result.rendered.slice(frontmatter.length);
     if (type === "Meeting") {
@@ -111,3 +148,30 @@ for (const type of ["Log", "Meeting"]) {
     }
   });
 }
+
+// Ordre canonique des propriétés (hors type_GTD-* et type_SRC-*, schémas codifiés).
+const head = ["parent", "type", "date", "time", "topic", "person", "rating"];
+const gtd = ["gtd_domaine", "gtd_projet", "gtd_etape", "gtd_routine"];
+const tail = ["tags", "aliases"];
+const rank = (key, idx) => {
+  if (head.includes(key)) return [0, head.indexOf(key), idx];
+  if (gtd.includes(key)) return [2, gtd.indexOf(key), idx];
+  if (tail.includes(key)) return [3, tail.indexOf(key), idx];
+  return [1, 0, idx];
+};
+
+test("type_* : frontmatter dans l'ordre canonique", async () => {
+  const names = (await fs.readdir(path.join(root, "templates")))
+    .filter((n) => /^type_.*\.md$/.test(n) && !/^type_(GTD|SRC)-/.test(n));
+  assert.ok(names.length > 15);
+  for (const name of names) {
+    const source = await fs.readFile(path.join(root, "templates", name), "utf8");
+    const fm = source.slice(4, source.indexOf("\n---\n", 3));
+    const keys = fm.split("\n").map((l) => /^([^\s#-][^:]*):/.exec(l)?.[1]).filter(Boolean);
+    const sorted = keys
+      .map((k, i) => [k, rank(k, i)])
+      .sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1] || a[1][2] - b[1][2])
+      .map(([k]) => k);
+    assert.deepEqual(keys, sorted, `${name} : ordre des propriétés`);
+  }
+});

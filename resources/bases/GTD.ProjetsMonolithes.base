@@ -1,9 +1,9 @@
 filters:
   and:
-  - file.ext == "md"
-  - '!file.inFolder("r_templates")'
-  - '!file.inFolder(".trash")'
-  - (type == "GTD-ProjetMonolithe")
+    - file.ext == "md"
+    - '!file.inFolder("r_templates")'
+    - '!file.inFolder(".trash")'
+    - (type == "GTD-ProjetMonolithe")
 properties:
   file.name:
     displayName: Nom
@@ -25,72 +25,95 @@ properties:
     displayName: Prédécesseurs à terminer
   formula.near_parent:
     displayName: Parent proche
+  formula.statut_projet:
+    displayName: " "
+  formula.statut_etape:
+    displayName: " "
 views:
-- type: table
-  name: Portefeuille
-  filters:
-    and:
-    - gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne"
-  groupBy:
-    property: gtd_statut_projet
-    direction: ASC
-  order:
-  - file.name
-  - gtd_statut_projet
-  - gtd_statut_etape
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  - gtd_predecesseurs
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Tous
-  order:
-  - file.name
-  - gtd_statut_projet
-  - gtd_statut_etape
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  - gtd_predecesseurs
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Sans domaine ni objectif
-  filters:
-    and:
-    - gtd_domaine.isEmpty() && gtd_objectif.isEmpty()
-  order:
-  - file.name
-  - gtd_statut_projet
-  - gtd_statut_etape
-  - formula.near_parent
-  - gtd_echeance
-  - topic
-  - gtd_predecesseurs
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Dépendances
-  filters:
-    and:
-    - formula.nombre_predecesseurs_bloquants > 0
-    - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-  order:
-  - file.name
-  - gtd_statut_etape
-  - gtd_predecesseurs
-  - formula.nombre_predecesseurs_bloquants
-  sort:
-  - property: file.name
-    direction: ASC
+  - type: table
+    name: Portefeuille
+    filters:
+      and:
+        - gtd_statut_projet != "7.transfere" && gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne"
+    groupBy:
+      property: gtd_statut_projet
+      direction: ASC
+    order:
+      - file.name
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.statut_etape
+      - gtd_statut_etape
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+      - gtd_predecesseurs
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+      formula.statut_etape: 40
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.statut_etape
+      - gtd_statut_etape
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+      - gtd_predecesseurs
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+      formula.statut_etape: 40
+  - type: table
+    name: Sans domaine ni objectif
+    filters:
+      and:
+        - gtd_domaine.isEmpty() && gtd_objectif.isEmpty()
+    order:
+      - file.name
+      - formula.statut_projet
+      - gtd_statut_projet
+      - formula.statut_etape
+      - gtd_statut_etape
+      - formula.near_parent
+      - gtd_echeance
+      - topic
+      - gtd_predecesseurs
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_projet: 40
+      formula.statut_etape: 40
+  - type: table
+    name: Dépendances
+    filters:
+      and:
+        - formula.nombre_predecesseurs_bloquants > 0
+        - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+    order:
+      - file.name
+      - formula.statut_etape
+      - gtd_statut_etape
+      - gtd_predecesseurs
+      - formula.nombre_predecesseurs_bloquants
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.statut_etape: 40
 formulas:
   nombre_predecesseurs_bloquants: list(gtd_predecesseurs).filter(value && (!file(value) || (file(value).properties.type != "GTD-Etape" && file(value).properties.type != "GTD-ProjetMonolithe") || file(value).properties.gtd_statut_etape != "8.terminee")).length
-  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
-    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  statut_projet: if(gtd_statut_projet, if(gtd_statut_projet.startsWith("0."), "🟣", if(gtd_statut_projet.startsWith("1."), "🟡", if(gtd_statut_projet.startsWith("2."), "🟢", if(gtd_statut_projet.startsWith("3."), "🟠", if(gtd_statut_projet.startsWith("4."), "🔴", if(gtd_statut_projet.startsWith("7."), "🔵", if(gtd_statut_projet.startsWith("8."), "✅", if(gtd_statut_projet.startsWith("9."), "⚫", "")))))))), "")
+  statut_etape: if(gtd_statut_etape, if(gtd_statut_etape.startsWith("0."), "🟣", if(gtd_statut_etape.startsWith("1."), "🟡", if(gtd_statut_etape.startsWith("2."), "⚪", if(gtd_statut_etape.startsWith("3."), "🟢", if(gtd_statut_etape.startsWith("4."), "🔴", if(gtd_statut_etape.startsWith("5."), "🤖", if(gtd_statut_etape.startsWith("6."), "🔵", if(gtd_statut_etape.startsWith("7."), "🟠", if(gtd_statut_etape.startsWith("8."), "✅", if(gtd_statut_etape.startsWith("9."), "⚫", "")))))))))), "")

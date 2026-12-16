@@ -1,6 +1,6 @@
 ---
-type: Documentation
 parent:
+type: Documentation
 topic: []
 person:
 rating:

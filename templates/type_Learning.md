@@ -1,6 +1,6 @@
 ---
-type: Learning
 parent:
+type: Learning
 topic: []
 rating:
 tags:

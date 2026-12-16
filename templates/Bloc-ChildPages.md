@@ -1,6 +1,2 @@
-> [!info]+ Pages enfant (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/child-pages")
->```
-
-
+> [!note]+ Notes liées
+> ![[Relations.base#Notes liées]]

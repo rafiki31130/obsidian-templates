@@ -1,6 +1,6 @@
 ---
-type: Procedure
 parent:
+type: Procedure
 topic: []
 rating:
 tags:

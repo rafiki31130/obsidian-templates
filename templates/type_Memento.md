@@ -1,6 +1,6 @@
 ---
-type: Memento
 parent:
+type: Memento
 topic: []
 rating:
 tags:

@@ -60,7 +60,7 @@ test('les filtres projet et le kanban projet suivent le catalogue courant sans c
   const steps = fs.readFileSync(path.join(root,'resources/bases/GTD.Etapes.base'),'utf8');
   const group = /    groupOrder:\n([\s\S]*?)    order:/.exec(projects)[1];
   assert.deepEqual(group.trimEnd().split('\n').map(l => l.trim().replace(/^-\s*/,'')), [
-    '0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','8.termine','9.abandonne','',
+    '0.cadrage_agent','1.en_attente','2.actif','3.en_pause','4.bloque','7.transfere','8.termine','9.abandonne','',
   ]);
   for (const raw of [projects,steps]) {
     assert.equal(raw.includes('4.delegation_agent'),false);

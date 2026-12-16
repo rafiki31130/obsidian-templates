@@ -4,9 +4,13 @@ filters:
     - '!file.inFolder("r_templates")'
     - '!file.inFolder(".trash")'
     - type && type.startsWith("SRC-")
+formulas:
+  statut_source: if(DB_SRC_statut, if(DB_SRC_statut.startsWith("1."), "⚪", if(DB_SRC_statut.startsWith("2."), "🟢", if(DB_SRC_statut.startsWith("3."), "🔵", if(DB_SRC_statut.startsWith("8."), "✅", if(DB_SRC_statut.startsWith("9."), "⚫", ""))))), "")
 properties:
   type:
     displayName: Type de source
+  formula.statut_source:
+    displayName: " "
 views:
   - type: table
     name: Toutes
@@ -17,9 +21,12 @@ views:
       - file.name
       - DB_SRC_createurs
       - DB_SRC_date
+      - formula.statut_source
       - DB_SRC_statut
       - DB_SRC_note
       - topic
+    columnSize:
+      formula.statut_source: 40
   - type: table
     name: En cours
     filters:
@@ -52,8 +59,11 @@ views:
       - DB_SRC_createurs
       - DB_SRC_editeur
       - DB_SRC_date
+      - formula.statut_source
       - DB_SRC_statut
       - DB_SRC_note
+    columnSize:
+      formula.statut_source: 40
   - type: table
     name: Formations
     filters:
@@ -66,8 +76,11 @@ views:
       - DB_SRC_createurs
       - DB_SRC_editeur
       - DB_SRC_date
+      - formula.statut_source
       - DB_SRC_statut
       - DB_SRC_note
+    columnSize:
+      formula.statut_source: 40
   - type: table
     name: Terminées
     filters:

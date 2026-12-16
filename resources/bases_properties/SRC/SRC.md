@@ -11,6 +11,7 @@ Bases : `Sources`.
 
 | Propriété | Type attendu |
 |---|---|
+| [[r_templates/resources/bases_properties/SRC/formula.statut_source|formula.statut_source]] | **Calculée (lecture seule)** |
 | [[r_templates/resources/bases_properties/SRC/DB_SRC_contenant|DB_SRC_contenant]] | **Texte** |
 | [[r_templates/resources/bases_properties/SRC/DB_SRC_createurs|DB_SRC_createurs]] | **Liste** |
 | [[r_templates/resources/bases_properties/SRC/DB_SRC_date|DB_SRC_date]] | **Texte** |

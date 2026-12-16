@@ -1,9 +1,9 @@
 filters:
   and:
-  - file.ext == "md"
-  - '!file.inFolder("r_templates")'
-  - '!file.inFolder(".trash")'
-  - (type == "GTD-Vision")
+    - file.ext == "md"
+    - '!file.inFolder("r_templates")'
+    - '!file.inFolder(".trash")'
+    - (type == "GTD-Vision")
 properties:
   file.name:
     displayName: Nom
@@ -16,51 +16,50 @@ properties:
   formula.near_parent:
     displayName: Parent proche
 views:
-- type: table
-  name: Tous
-  order:
-  - file.name
-  - formula.near_parent
-  - gtd_horizon
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-  columnSize:
-    file.name: 481
-- type: table
-  name: Visions de la raison d'être
-  filters:
-    and:
-    - or:
-      - list(gtd_raison_detre).contains(this.file.asLink()) || gtd_raison_detre.contains(link(this.file.name))
-      - parent.contains(link(this.file.name))
-  order:
-  - file.name
-  - formula.near_parent
-  - gtd_horizon
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-- type: table
-  name: Pilotage actif
-  filters:
-    and:
-    - '!file.inFolder("pages/4. Archives")'
-    - '!file.hasTag("archived")'
-    - '!file.inFolder("r_wiki")'
-    - '!file.inFolder("r_knowledge_base_pro")'
-  order:
-  - file.name
-  - formula.near_parent
-  - gtd_horizon
-  - topic
-  sort:
-  - property: file.name
-    direction: ASC
-  columnSize:
-    file.name: 598
+  - type: table
+    name: Tous
+    order:
+      - file.name
+      - formula.near_parent
+      - gtd_horizon
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 481
+  - type: table
+    name: Visions de la raison d'être
+    filters:
+      and:
+        - or:
+            - list(gtd_raison_detre).contains(this.file.asLink()) || gtd_raison_detre.contains(link(this.file.name))
+            - parent.contains(link(this.file.name))
+    order:
+      - file.name
+      - formula.near_parent
+      - gtd_horizon
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pilotage actif
+    filters:
+      and:
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.hasTag("archived")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+    order:
+      - file.name
+      - formula.near_parent
+      - gtd_horizon
+      - topic
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 598
 formulas:
-  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() &&
-    value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))

@@ -15,11 +15,14 @@ Avec `Script-CreateChildPage`, le titre sélectionné (nettoyé) ou demandé dev
 
 ## Propriétés
 
-Template d'application : `templates/type_Log.md` (contient du code Templater : l'appliquer via *Définir le type* ou à la création de page, pas via l'insertion de modèle du plugin de base).
+Template d'application : `templates/type_Log.md` (appelle l'include Templater `templater/Inc-TimestampRename.md`, partagé avec Meeting, après le frontmatter : l'appliquer via *Définir le type* ou à la création de page, pas via l'insertion de modèle du plugin de base). Le code de renommage vit uniquement dans cet include ; le template n'en contient pas de copie.
 
-- `type: Log`
+Ordre des propriétés dans le template : `parent`, `type`, `date`, `time`, `topic`, `person`, `rating`, `gtd_domaine`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `tags`.
+
 - `parent:` lien facultatif vers le projet ou page dont le Log suit l’activité
+- `type: Log`
 - `date:` lien vers le journal du jour de création (`"[[YYYY-MM-DD]]"`)
+- `time:` heure de création (`HH[h]mm`)
 - `topic:` classement transverse facultatif si un `parent` est renseigné. Minimum sous `pages/`, hors archives, hubs et notes techniques : `topic` OU `parent` ; `relations` seul ne suffit pas. Hors `pages/`, ce minimum n’est pas requis ; voir [[r_templates/resources/bases_properties/Commun/topic|topic]]
 - `person:` lien(s) vers les personnes concernées
 - `rating:` note de 1 à 7

@@ -17,9 +17,12 @@ formulas:
   ouverte: gtd_statut_tache == "1.a_faire" || gtd_statut_tache == "2.en_cours" || gtd_statut_tache == "3.en_attente"
   echue: formula.ouverte && gtd_echeance && gtd_echeance < today()
   near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  statut_tache: if(gtd_statut_tache, if(gtd_statut_tache.startsWith("1."), "⚪", if(gtd_statut_tache.startsWith("2."), "🟢", if(gtd_statut_tache.startsWith("3."), "🟠", if(gtd_statut_tache.startsWith("8."), "✅", if(gtd_statut_tache.startsWith("9."), "⚫", ""))))), "")
 properties:
   formula.near_parent:
     displayName: Parent proche
+  formula.statut_tache:
+    displayName: " "
 views:
   - type: table
     name: Aujourd'hui
@@ -29,6 +32,7 @@ views:
         - (gtd_echeance && gtd_echeance <= today()) || (gtd_debut && gtd_debut <= today())
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
@@ -41,6 +45,7 @@ views:
         direction: ASC
     columnSize:
       file.name: 242
+      formula.statut_tache: 40
   - type: table
     name: Big Three
     filters:
@@ -49,12 +54,15 @@ views:
         - file.tags.contains("BigThree")
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_echeance
       - formula.near_parent
     sort:
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: Next
     filters:
@@ -63,12 +71,15 @@ views:
         - file.tags.contains("Next")
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_echeance
       - formula.near_parent
     sort:
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: En retard
     filters:
@@ -76,12 +87,15 @@ views:
         - formula.echue
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_echeance
       - formula.near_parent
     sort:
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: À faire
     filters:
@@ -89,6 +103,7 @@ views:
         - formula.ouverte
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
@@ -97,6 +112,8 @@ views:
     sort:
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: Tâches actives
     filters:
@@ -163,6 +180,7 @@ views:
         - list(parent).isEmpty()
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_echeance
       - date
@@ -170,6 +188,8 @@ views:
     sort:
       - property: date
         direction: DESC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: Sans statut
     filters:
@@ -196,6 +216,7 @@ views:
             - parent.contains(link(this.file.name))
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_debut
       - gtd_echeance
@@ -205,6 +226,8 @@ views:
     sort:
       - property: gtd_echeance
         direction: ASC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: Tâches de la page terminées
     filters:
@@ -219,11 +242,14 @@ views:
       - file.name
       - gtd_fin
       - formula.near_parent
+      - formula.statut_tache
       - gtd_statut_tache
       - topic
     sort:
       - property: gtd_fin
         direction: DESC
+    columnSize:
+      formula.statut_tache: 40
   - type: table
     name: Terminées récemment
     filters:
@@ -231,9 +257,12 @@ views:
         - gtd_statut_tache == "8.terminee" || gtd_statut_tache == "9.annulee"
     order:
       - file.name
+      - formula.statut_tache
       - gtd_statut_tache
       - gtd_fin
       - formula.near_parent
     sort:
       - property: gtd_fin
         direction: DESC
+    columnSize:
+      formula.statut_tache: 40

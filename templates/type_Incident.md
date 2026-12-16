@@ -1,6 +1,6 @@
 ---
-type: Incident
 parent:
+type: Incident
 date: "[[{{date:YYYY-MM-DD}}]]"
 topic: []
 person:

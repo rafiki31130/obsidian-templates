@@ -8,6 +8,7 @@ formulas:
   projet_actif: if(type == "GTD-ProjetMonolithe", (gtd_statut_projet == "2.actif"), list(gtd_projet).filter(file(value) && file(value).properties.type == "GTD-Projet" && (file(value).properties.gtd_statut_projet == "2.actif") && !file(value).inFolder("pages/4. Archives") && !file(value).hasTag("archived")).length > 0)
   nombre_predecesseurs_bloquants: list(gtd_predecesseurs).filter(value && (!file(value) || (file(value).properties.type != "GTD-Etape" && file(value).properties.type != "GTD-ProjetMonolithe") || file(value).properties.gtd_statut_etape != "8.terminee")).length
   near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
+  statut_etape: if(gtd_statut_etape, if(gtd_statut_etape.startsWith("0."), "🟣", if(gtd_statut_etape.startsWith("1."), "🟡", if(gtd_statut_etape.startsWith("2."), "⚪", if(gtd_statut_etape.startsWith("3."), "🟢", if(gtd_statut_etape.startsWith("4."), "🔴", if(gtd_statut_etape.startsWith("5."), "🤖", if(gtd_statut_etape.startsWith("6."), "🔵", if(gtd_statut_etape.startsWith("7."), "🟠", if(gtd_statut_etape.startsWith("8."), "✅", if(gtd_statut_etape.startsWith("9."), "⚫", "")))))))))), "")
 properties:
   file.name:
     displayName: Nom
@@ -29,6 +30,8 @@ properties:
     displayName: Prédécesseurs à terminer
   formula.near_parent:
     displayName: Parent proche
+  formula.statut_etape:
+    displayName: " "
 views:
   - type: kanban
     name: Sprint
@@ -73,6 +76,7 @@ views:
     order:
       - file.name
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - formula.near_parent
       - gtd_echeance
@@ -83,11 +87,13 @@ views:
         direction: ASC
     columnSize:
       file.name: 318
+      formula.statut_etape: 40
   - type: table
     name: Tous
     order:
       - file.name
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - formula.near_parent
       - gtd_echeance
@@ -96,6 +102,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      formula.statut_etape: 40
   - type: table
     name: Bloquées
     filters:
@@ -104,6 +112,7 @@ views:
     order:
       - file.name
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - formula.near_parent
       - gtd_echeance
@@ -112,6 +121,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      formula.statut_etape: 40
   - type: table
     name: Sans projet
     filters:
@@ -120,6 +131,7 @@ views:
     order:
       - file.name
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - formula.near_parent
       - gtd_echeance
@@ -128,6 +140,8 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      formula.statut_etape: 40
   - type: kanban
     name: Étapes du projet
     filters:
@@ -171,6 +185,7 @@ views:
       direction: ASC
     order:
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - file.name
       - gtd_predecesseurs
@@ -184,6 +199,7 @@ views:
       file.name: 459
       note.gtd_predecesseurs: 448
       note.gtd_echeance: 244
+      formula.statut_etape: 40
   - type: table
     name: Dépendances
     filters:
@@ -194,6 +210,7 @@ views:
         - '!file.hasTag("archived")'
     order:
       - file.name
+      - formula.statut_etape
       - gtd_statut_etape
       - gtd_predecesseurs
       - formula.nombre_predecesseurs_bloquants
@@ -202,6 +219,7 @@ views:
         direction: ASC
     columnSize:
       file.name: 474
+      formula.statut_etape: 40
   - type: table
     name: Successeurs directs
     filters:
@@ -214,10 +232,11 @@ views:
         - or:
             - list(gtd_predecesseurs).contains(link(this.file.name)) || gtd_predecesseurs.contains(link(this.file.name))
         - gtd_statut_etape != "8.terminee" && gtd_statut_etape != "9.abandonnee"
-        - type != "GTD-ProjetMonolithe" || (gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne")
+        - type != "GTD-ProjetMonolithe" || (gtd_statut_projet != "7.transfere" && gtd_statut_projet != "8.termine" && gtd_statut_projet != "9.abandonne")
     order:
       - file.name
       - type
+      - formula.statut_etape
       - gtd_statut_etape
       - formula.near_parent
       - gtd_predecesseurs
@@ -225,3 +244,5 @@ views:
     sort:
       - property: file.name
         direction: ASC
+    columnSize:
+      formula.statut_etape: 40

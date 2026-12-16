@@ -1,10 +1,10 @@
 ---
-type: SplunkSavedsearch
 parent:
+type: SplunkSavedsearch
 topic: []
-external reference:
 person:
 rating:
+external reference:
 tags:
 ---
 
