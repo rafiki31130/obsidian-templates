@@ -44,7 +44,7 @@ views:
       - property: gtd_echeance
         direction: ASC
     columnSize:
-      file.name: 242
+      file.name: 357
       formula.statut_tache: 40
   - type: table
     name: Big Three
@@ -194,7 +194,7 @@ views:
     name: Sans statut
     filters:
       and:
-        - '!gtd_statut_tache'
+        - "!gtd_statut_tache"
     order:
       - file.name
       - date
