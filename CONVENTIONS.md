@@ -70,7 +70,7 @@ parent: "[[Nom du parent]]"
 
 `parent` désigne le ou les parents directs, pas la chaîne de tous les ascendants ; `relations` reste un lien libre. Concepts propose aussi un parent direct facultatif. Exception explicite pour les huit types GTD : `parent` peut contenir le lien littéral vers soi pour le préremplissage. Ce lien d’identité n’est pas un ascendant réel et ne remplace pas les liens GTD attendus ; les autres parents sont conservés.
 
-La base `🛠️Projets.base` affiche tous les projets groupés par statut. La vue `pages/` du vault et les scripts `child-pages.js` / `related-projects.js` exploitent cette hiérarchie.
+La base `🛠️Projets.base` affiche tous les projets groupés par statut. La vue `pages/` du vault exploite cette hiérarchie.
 
 ### Créer une page enfant sans `Parent @` dans son titre
 Depuis la note parente en mode édition, lancer **Templater: Open insert template modal**, puis choisir `Script-CreateChildPage`. On peut associer un raccourci à sa commande d’insertion dans les réglages Templater. Ne pas utiliser « Créer une note à partir d’un modèle » : le lanceur s’exécute dans la source et crée lui-même l’enfant.
@@ -320,7 +320,7 @@ Les **valeurs autorisées** des propriétés historiques sont documentées dans 
 
 ### Note projet historique (`type: Projet`)
 
-Le type historique `Projet` n’a plus de modèle : ne pas en créer. Un nouveau projet se crée en `GTD-Projet` ou `GTD-ProjetMonolithe`. Les fiches `type: Projet` existantes restent lisibles par `🛠️Projets.base` et `related-projects.js` ; leurs champs `statut` et `relations` suivent `properties/statut/`.
+Le type historique `Projet` n’a plus de modèle : ne pas en créer. Un nouveau projet se crée en `GTD-Projet` ou `GTD-ProjetMonolithe`. Les fiches `type: Projet` existantes restent lisibles par `🛠️Projets.base` ; leurs champs `statut` et `relations` suivent `properties/statut/`.
 
 ### Note classique (pages libres)
 
@@ -424,7 +424,7 @@ Dans chaque vue **tableau** qui affiche un statut, la colonne formule est insér
 
 ### Blocs d’affichage : Bases plutôt que DataviewJS
 
-Les blocs réutilisables intègrent des vues Bases (plus rapides, éditables) au lieu de vues DataviewJS : `Bloc-ChildPages` insère un callout « Notes liées » (`Relations.base#Notes liées`) ; `Bloc-RelatedProjects` un callout « Projets liés » (`GTD.Projets.base#Projets du domaine`). `Page-FleetingNote` n’est pas modifié. `Page-Journal` s’organise en sections « Notes du jour », « Logs » et « Tasks », chaque vue dans un callout typé et repliable : Logs, Réunions, Réflexions et Tâches réalisées (via `Relations.base` et `GTD.Taches.base`), puis Aujourd’hui, Big Three, Next et Étapes ; les rubriques personnelles (« Better me », bouton add-log) sont retirées. Une vue embarquée dans un callout garde le préfixe `> ` sur chaque ligne. Les scripts `child-pages` et `related-projects` ne sont plus appelés par ces blocs.
+Les blocs réutilisables intègrent des vues Bases (plus rapides, éditables) au lieu de vues DataviewJS : `Bloc-ChildPages` insère un callout « Notes liées » (`Relations.base#Notes liées`) ; `Bloc-RelatedProjects` un callout « Projets liés » (`GTD.Projets.base#Projets du domaine`). `Page-FleetingNote` n’est pas modifié. `Page-Journal` s’organise en sections « Notes du jour », « Logs » et « Tasks », chaque vue dans un callout typé et repliable : Logs, Réunions, Réflexions et Tâches réalisées (via `Relations.base` et `GTD.Taches.base`), puis Aujourd’hui, Big Three, Next et Étapes ; les rubriques personnelles (« Better me », bouton add-log) sont retirées. Une vue embarquée dans un callout garde le préfixe `> ` sur chaque ligne. Les anciens scripts DataviewJS `child-pages` et `related-projects` sont supprimés.
 
 ### Indentation YAML des bases
 

@@ -79,8 +79,8 @@ Règles :
   projets mais un rappel : une ligne de checklist dans le lot concerné, qui renvoie par wikilink
   vers l'item source (écrit à un seul endroit).
 
-Mécanique utile : `Relations.base` (corps des Topics) se fonde sur `topic` ; le bloc dataviewjs
-`related-projects` se fonde sur `parent` / nommage `@` et `relations`, pas sur `topic`.
+Mécanique utile : `Relations.base` (corps des Topics) se fonde sur `topic` ; la vue
+`GTD.Projets.base#Projets du domaine` se fonde sur `gtd_domaine` et `parent`, pas sur `topic`.
 
 ### Séquence de travail
 

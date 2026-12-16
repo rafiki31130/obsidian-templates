@@ -2,15 +2,11 @@
 `button-applytype` `button-archive` `button-addjournal`
 
 
-> [!abstract]+ [[🛠️Projets.base|Projets liés]] (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/related-projects")
->```
+> [!abstract]+ Projets liés
+> ![[GTD.Projets.base#Projets du domaine]]
 
-> [!info]+ Pages enfant (js)
-> ``` dataviewjs
-dv.view("r_templates/scripts/child-pages")
->```
+> [!note]+ Notes liées
+> ![[Relations.base#Notes liées]]
 
 > [!success]+ Tâches liées (js)
 > ``` dataviewjs

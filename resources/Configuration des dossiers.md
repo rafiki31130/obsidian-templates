@@ -33,12 +33,11 @@ type: Documentation
 - `scripts/gtd-review.js` : `r_templates`, `r_wiki`, `r_knowledge_base_pro`, `.trash`, `journals` (exclusions, ligne 8) ; `4. Archives` et `archived` (ligne 6) ; `pages/` (ligne 129) ; `GTD - Pilotage` et `seuil_charge_gtd` (lignes 155-156) ; `GTD - Contrôles` (ligne 180).
 - `scripts/task-contexts.js` : `pages`, `journals`, `fleeting`, `bases`, `briefings`, `4. Archives`, `#archived` (lignes 58-61) ; `journals/` (lignes 74 et 94).
 - `scripts/related-tasks.js` : chemin `r_templates/scripts/task-contexts`.
-- `scripts/child-pages.js` et `scripts/related-projects.js` : tag `archived` (constante `TAG_ARCHIVED`).
 
 **Lanceurs Templater.**
 
 - `templater/Inline-FleetingNote.md` : dossier `fleeting` et chemin `r_templates/templater/Page-FleetingNote.md`.
-- `templater/Page-DynHierarchy.md` : chemins `r_templates/scripts/related-tasks`, `related-projects`, `child-pages`.
+- `templater/Page-DynHierarchy.md` : chemin `r_templates/scripts/related-tasks`.
 - `templater/Script_CreateTopicPages.md` : dossier `pages` (constante `TOPIC_DIR`).
 
 **Bases (`resources/bases/*.base`).** Les filtres YAML ne savent pas lire une variable : chaque fichier doit être modifié.
