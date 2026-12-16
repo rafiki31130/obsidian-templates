@@ -31,7 +31,7 @@ Daily notes uniquement. Nommage strict : `YYYY-MM-DD.md`. **Pas de frontmatter**
 
 ### Dossier `fleeting/`
 
-Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage strict : `FLT-YYYY.MM.DDThh.mm.ss.md` (timestamp pour garantir l'unicité). Création par le lanceur Templater `Inline-FleetingNote`, qui applique `Page-FleetingNote` ; frontmatter `type`, `parent`, `topic`, puis le callout « Notes liées » (`Relations.base#Notes liées`). L’alias n’est plus une propriété : il reste dans le lien d’insertion `[[nom|alias]]`.
+Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage strict : `FLT-YYYY.MM.DDThh.mm.ss.md` (timestamp pour garantir l'unicité). Création par le lanceur Templater `Inline-FleetingNote`, qui applique `Page-FleetingNote` ; frontmatter `aliases` + `tags`.
 
 ### Concept "inbox note"
 
@@ -424,7 +424,7 @@ Dans chaque vue **tableau** qui affiche un statut, la colonne formule est insér
 
 ### Blocs d’affichage : Bases plutôt que DataviewJS
 
-Les blocs réutilisables intègrent des vues Bases (plus rapides, éditables) au lieu de vues DataviewJS : `Bloc-ChildPages` insère un callout « Notes liées » (`Relations.base#Notes liées`) ; `Bloc-RelatedProjects` un callout « Projets liés » (`GTD.Projets.base#Projets du domaine`) ; `Page-FleetingNote` porte `type` (au lieu de `aliases`) puis le même callout « Notes liées ». `Page-Journal` s’organise en sections « Notes du jour », « Logs » et « Tasks », chaque vue dans un callout typé et repliable : Logs, Réunions, Réflexions et Tâches réalisées (via `Relations.base` et `GTD.Taches.base`), puis Aujourd’hui, Big Three, Next et Étapes ; les rubriques personnelles (« Better me », bouton add-log) sont retirées. Une vue embarquée dans un callout garde le préfixe `> ` sur chaque ligne. Les scripts `child-pages` et `related-projects` ne sont plus appelés par ces blocs.
+Les blocs réutilisables intègrent des vues Bases (plus rapides, éditables) au lieu de vues DataviewJS : `Bloc-ChildPages` insère un callout « Notes liées » (`Relations.base#Notes liées`) ; `Bloc-RelatedProjects` un callout « Projets liés » (`GTD.Projets.base#Projets du domaine`). `Page-FleetingNote` n’est pas modifié. `Page-Journal` s’organise en sections « Notes du jour », « Logs » et « Tasks », chaque vue dans un callout typé et repliable : Logs, Réunions, Réflexions et Tâches réalisées (via `Relations.base` et `GTD.Taches.base`), puis Aujourd’hui, Big Three, Next et Étapes ; les rubriques personnelles (« Better me », bouton add-log) sont retirées. Une vue embarquée dans un callout garde le préfixe `> ` sur chaque ligne. Les scripts `child-pages` et `related-projects` ne sont plus appelés par ces blocs.
 
 ### Indentation YAML des bases
 
