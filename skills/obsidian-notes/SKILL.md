@@ -294,8 +294,8 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 - Rattachement : `gtd_domaine` (rattachement domaine qui sort la tâche de `Inbox des tâches`),
   `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` (scalaire). `topic` reste facultatif et ne
   sort pas la tâche de l'Inbox.
-- Tags utiles : `BigThree`, `Next` (pour les vues du journal) ou tags de contexte ; ne plus poser
-  `#Todo`.
+- Tags utiles : `BigThree`, `Next` (pour les vues du journal), `Agent` (tâche déléguée à un agent,
+  voir « Déléguer une tâche ») ou tags de contexte ; ne plus poser `#Todo`.
 
 **Créer** — `create_task(description, domaine, project, etape, routine, due_date, debut, tags)`.
 L'outil n'a pas de paramètre `parent` : pour ce rattachement, `patch_frontmatter` après création.
@@ -312,10 +312,24 @@ appel a abouti (timeout, connecteur instable), vérifie via `base_query_view` su
 **Lire** — `base_query_view` sur `r_templates/resources/bases/GTD.Taches.base`, qui porte onze
 vues : `Aujourd'hui`, `Big Three`, `Next`, `En retard`, `À faire`, `Tâches actives`, `En attente`,
 `Planifiées`, `Inbox des tâches`, `Tâches de la page` (avec `context_path`) et `Terminées
-récemment`. C'est la lecture de référence des fiches. `get_project_tasks` et `get_overdue_tasks`
-sont en cours d'alignement sur ces fiches (MCP v1.19.0) : tant que leur contrat n'est pas
-documenté pour la version déployée, ne t'appuie pas sur eux pour établir la liste des tâches d'un
-projet ou des tâches en retard.
+récemment`. C'est la lecture de référence des fiches. Depuis le MCP v1.19.0, `get_project_tasks` et
+`get_overdue_tasks` lisent aussi les fiches : `get_project_tasks(project_name)` rend les fiches
+ouvertes (`gtd_statut_tache` 1, 2 ou 3) rattachées à la page par la vue `Tâches de la page` (et,
+pour un projet, à chacune de ses étapes directes), marquées `source: "fiche"`, puis les lignes
+`#Todo` héritées (`source: "ligne"`) ; `get_overdue_tasks` rend les lignes de la vue `En retard`
+(mêmes fiches, même total), et n'ajoute les lignes datées héritées qu'avec
+`include_legacy_lines=true`. Une fiche close n'est jamais rendue : ne pas conclure à une tâche
+absente avant d'avoir regardé son statut. Pour une fiche précise ou un contrôle croisé,
+`base_query_view` reste la référence.
+
+**Déléguer une tâche** — le tag `Agent` dans `tags` d'une fiche `GTD-Tache` ouverte la confie à un
+agent, en exécution seule (pas de cadrage). Il peut être posé à la création (`create_task(...,
+tags=["Agent"])`) ou ensuite par `patch_frontmatter` en conservant les tags existants ; casse
+libre, forme exacte (`agent/x` et `agents` ne comptent pas). L'agent accuse réception par
+`ack-agent/<ID>` ajouté à `tags` (sans retirer `Agent`) et clôt par `patch_frontmatter`
+(`gtd_statut_tache: 8.terminee`, `gtd_fin`) seulement si tout est fait et vérifié. Une ligne
+`- [ ] #Todo #Agent` héritée reste une demande valide. Le tag désigne le responsable : il n'étend
+pas le mandat et ne contourne aucune garde.
 
 **Clore une tâche** — il n'existe pas d'outil métier dédié ; `set_gtd_status` ne gère que les
 étapes et monolithes. `patch_frontmatter` pose `gtd_statut_tache` (`8.terminee` ou `9.annulee`) et
