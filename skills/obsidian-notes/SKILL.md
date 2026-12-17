@@ -40,7 +40,7 @@ un log est perdue, un inventaire éclaté en cinq fleeting notes devient inexplo
 ### Destination par défaut
 
 Quand aucun hub ne s'impose — pas de projet identifié, note trop mince pour justifier une page :
-- **Action à suivre** : fiche tâche `GTD-Tache` sous `bases/GTD.Taches/` via `create_task` (elle reste dans `Inbox des tâches` tant que `gtd_domaine` et les rattachements sont vides).
+- **Action à suivre** : fiche tâche `GTD-Tache` sous `bases/GTD.Taches/` via `create_task` (rattachement obligatoire : GTD, sinon `topic`, sinon `parent`).
 - **Observation datée ou item de liste** : journal du jour via `log_to_daily` ou `add_to_list`.
 
 Une information dans la base ou le journal est datée et retrouvable ; une information nulle part est perdue.
@@ -297,11 +297,16 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 - Tags utiles : `BigThree`, `Next` (pour les vues du journal), `Agent` (tâche déléguée à un agent,
   voir « Déléguer une tâche ») ou tags de contexte ; ne plus poser `#Todo`.
 
-**Créer** — `create_task(description, domaine, project, etape, routine, due_date, debut, tags)`.
-L'outil n'a pas de paramètre `parent` : pour ce rattachement, `patch_frontmatter` après création.
+**Créer** — `create_task(description, domaine, project, etape, routine, topic, parent, due_date, debut, tags)`.
+Le rattachement est obligatoire (serveur MCP v1.20.0 et suivants) : `create_task` refuse, sans écrire,
+si aucun niveau n'est fourni. Ordre de priorité : un rattachement GTD (`domaine`, `project`, `etape`
+ou `routine`) ; à défaut un `topic` (notes Topic ou GTD-Domaine) ; à défaut un `parent`, simple
+référence vers la note d'origine. Le tag `Agent` seul ne rattache pas. Pour clore ou changer le
+statut d'une tâche : `set_task_status(path, value)` (pose `gtd_fin` au jour de Paris).
 - `gtd_domaine` / `gtd_projet` / `gtd_etape` / `gtd_routine` : vérifier le basename exact avant de
-  lier (`get_active_projects`, `search_simple`). Ne jamais inventer un lien ; sans rattachement, la
-  tâche atterrit dans `GTD.Taches.base#Inbox des tâches`.
+  lier (`get_active_projects`, `search_simple`). Ne jamais inventer un lien. Une tâche créée à la main
+  hors outil, sans rattachement, atterrit dans `GTD.Taches.base#Inbox des tâches` ; `create_task`,
+  lui, refuse de créer une tâche sans rattachement.
 - `gtd_echeance` / `gtd_debut` : ISO `YYYY-MM-DD` strict. « demain » est refusé ; convertis
   toi-même en date absolue à partir de la date du jour.
 
