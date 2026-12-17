@@ -15,7 +15,7 @@
 > ![[Relations.base#Réflexions]]
 
 > [!success]+ Tâches réalisées
-> ![[GTD.Taches.base#Terminées récemment]]
+> ![[GTD.Taches.base#Tâches de la page terminées]]
 
 ## Tasks
 - > [[GTD.Taches|Toutes les tâches]] / [[GTD - Pilotage|Pilotage GTD]]
