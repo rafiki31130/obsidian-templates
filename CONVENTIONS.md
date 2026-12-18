@@ -446,6 +446,18 @@ Aucune page existante n'est écrasée ; les dossiers de templates sont ignorés.
 
 ---
 
+## Plan, journal et décisions
+
+Décision du 18/12/2026. Projet, ProjetMonolithe et Étape portent trois sections aux rôles distincts :
+
+- `## Plan` (ancien `## To-dos` des étapes créées avant le 18/12/2026) : la route. Checklist locale ordonnée, détails en sous-cases indentées. Les cases cochées indiquent où on en est. Le plan se met à jour, il ne s'empile pas.
+- `## Journal` : ce qui s'est passé. Entrées `### <date> : <objet>`, ordre antichronologique.
+- `## Décisions` : ce qui est tranché. Une ligne par décision, `- YYYY-MM-DD : <décision> — <raison en une phrase>`, la plus récente en tête de section. Une décision remplacée est barrée et renvoie à la nouvelle, jamais supprimée.
+
+Une entrée de journal qui contient une décision la remonte en une ligne dans `## Décisions` ; le journal garde le détail.
+
+---
+
 ## Écrire par un agent (fichiers, ligne de commande ou API)
 
 Décision du 05/12/2026. Un agent qui écrit dans les fichiers du vault, par la ligne de commande Obsidian ou par une API les applique lui-même ; une écriture externe n’exécute pas Templater :
@@ -455,9 +467,12 @@ Décision du 05/12/2026. Un agent qui écrit dans les fichiers du vault, par la 
 - **Types liés** : chaque lien vise le type attendu par le modèle, par exemple `gtd_projet` vers un `GTD-Projet` ou un `GTD-ProjetMonolithe`, `gtd_predecesseurs` vers une `GTD-Etape`.
 - **Statuts** : utiliser une valeur exacte du catalogue `r_templates/resources/bases_properties/GTD/<propriété>/` (`gtd_statut_projet`, `gtd_statut_etape`, `gtd_statut_routine`, `gtd_statut_objectif`, `gtd_statut_tache`). Toute autre valeur est une erreur.
 - **Tâches** : respecter la section « Modèle de tâches » ; une tâche hors de ce format est invisible pour les vues.
-- **Modification** : relire la note juste avant d'écrire, ne changer que la partie visée et préserver frontmatter, corps et vues intégrées. Ne pas remplacer une section entière qui contient des vues, comme `## To-dos` d'une étape.
+- **Modification** : relire la note juste avant d'écrire, ne changer que la partie visée et préserver frontmatter, corps et vues intégrées. Ne pas remplacer une section entière qui contient des vues, comme `## Plan` (ou `## To-dos`) d'une étape.
 - **Zones interdites** : ne jamais écrire dans `.obsidian/`, `.git/` ni `.trash/` ; ne pas lire ni modifier une note taguée `confidentiel`.
 - **Journal d'étape** : ordre antichronologique. Chaque nouvelle entrée `### <date> : <objet>` se place en tête de `## Journal`. Les journaux antérieurs au 05/12/2026 gardent leur ordre d'origine.
+- **Point nouveau** : il devient une sous-case sous la bonne ligne du `## Plan`, pas une nouvelle page. Page de détail seulement si le sujet le justifie, liée depuis sa case. Voir [[CONVENTIONS#Plan, journal et décisions]].
+- **Fin d'une étape de travail** : cocher le Plan et proposer une à trois décisions. N'écrire dans `## Décisions` que ce que l'utilisateur a validé.
+- **Reprise** : lire `## Plan` et `## Décisions` avant toute autre action.
 
 Les dossiers cités ici (`pages/1. Projets/`, `.obsidian/`, `.trash/`) et le tag `confidentiel` sont des constantes du modèle : voir [[Configuration des dossiers]].
 

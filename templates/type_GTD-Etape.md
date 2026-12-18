@@ -19,7 +19,7 @@ topic: []
 ## Blocage
 
 
-## To-dos
+## Plan
 - [ ] 
 
 > [!success]+ Tâches liées
@@ -30,6 +30,9 @@ topic: []
 
 > [!info]+ Successeurs directs
 > ![[GTD.Etapes.base#Successeurs directs]]
+
+## Décisions
+- 
 
 ## Journal
 
