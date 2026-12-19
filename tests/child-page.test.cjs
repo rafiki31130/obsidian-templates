@@ -13,6 +13,7 @@ const folder = 'r_templates/templater/';
 
 // Aucune écriture réseau ou dans un vault. Les doubles reproduisent l'insertion vide de Templater.
 function fixture(options = {}) {
+  const src = options.sourcePath ? file(options.sourcePath) : source;
   const selected = options.selection || '';
   let value = 'Avant ' + selected + ' Après';
   const original = value;
@@ -47,16 +48,17 @@ function fixture(options = {}) {
     vault:{
       getFileByPath:p=>options.missing===p?null:files.find(f=>f.path===p)||null,
       getMarkdownFiles:()=>files,
-      read:async f=>{assert.equal(f.path,layout.path);return '<LAYOUT>';},
+      read:async f=>{assert.equal(f.path,layout.path);return options.render?realLayout:'<LAYOUT>';},
     },
-    fileManager:{generateMarkdownLink:(child,origin)=>{assert.equal(origin,source.path);return '[['+child.basename+']]';}},
-    workspace:{activeEditor:{file:options.noSource?null:source,editor},getLeaf:()=>({openFile:async child=>{
+    metadataCache:{getFileCache:f=>f.path===src.path&&options.sourceType?{frontmatter:{type:options.sourceType}}:null},
+    fileManager:{generateMarkdownLink:(child,origin)=>{assert.equal(origin,src.path);return '[['+child.basename+']]';}},
+    workspace:{activeEditor:{file:options.noSource?null:src,editor},getLeaf:()=>({openFile:async child=>{
       trace.push(['open',child.basename]);if(options.openError)throw new Error('ouverture refusée');
     }})},
     commands:{executeCommandById:id=>trace.push(['cursor',id])},
   };
   const tp = {
-    config:{target_file:options.noSource?null:source,template_file:file(folder+'Script-CreateChildPage.md')},
+    config:{target_file:options.noSource?null:src,template_file:file(folder+'Script-CreateChildPage.md')},
     file:{
       selection:()=>selected,
       include:async f=>{assert.equal(f.path,selector.path);trace.push(['type']);if(options.duringType)options.duringType({app,edit:text=>{value+=text;}});return type?.path||'';},
@@ -64,7 +66,8 @@ function fixture(options = {}) {
         trace.push(['create',title,open]);
         if(options.createError)throw new Error('existe déjà');
         if(options.createNull)return null;
-        const child=file('pages/'+title+'.md');created.push({child,title,text});return child;
+        const child=file('pages/'+title+'.md');
+        created.push({child,title,text,rendered:options.render?await renderLayout(text,title,type?.basename):null});return child;
       },
     },
     date:{now:format=>{assert.equal(format,'YYYY-MM-DD HH[h]mm');return '2026-12-05 18h00';}},
@@ -80,6 +83,58 @@ function fixture(options = {}) {
     finish:async()=>{for(const hook of hooks)await hook();},
   };
 }
+
+// --- Rendu réel de Page-DynHierarchy avec un moteur Templater minimal (blocs <%* … %> uniquement). ---
+const realLayout = fs.readFileSync(path.join(root, 'templater/Page-DynHierarchy.md'), 'utf8');
+function parseYaml(text) {
+  const out = {};
+  let key = null;
+  for (const line of text.split(/\r?\n/)) {
+    let m;
+    if ((m = /^([A-Za-z_]+):\s*(.*)$/.exec(line))) {
+      key = m[1];
+      const v = m[2].trim();
+      out[key] = v === '' ? null : v === '[]' ? [] : v.replace(/^"(.*)"$/, '$1');
+    } else if ((m = /^\s*-\s+(.*)$/.exec(line)) && key) {
+      if (!Array.isArray(out[key])) out[key] = [];
+      out[key].push(m[1].trim().replace(/^"(.*)"$/, '$1'));
+    }
+  }
+  return out;
+}
+async function renderTemplate(text, env) {
+  let code = '';
+  let rest = text;
+  const re = /<%\*([\s\S]*?)(-?)%>(\r?\n)?/;
+  for (let m; (m = re.exec(rest));) {
+    if (m.index) code += 'tR += ' + JSON.stringify(rest.slice(0, m.index)) + ';\n';
+    code += m[1] + '\n';
+    if (m[3] && !m[2]) code += 'tR += ' + JSON.stringify(m[3]) + ';\n';
+    rest = rest.slice(m.index + m[0].length);
+  }
+  if (rest) code += 'tR += ' + JSON.stringify(rest) + ';\n';
+  return new AsyncFunction('tp', 'app', 'Notice', 'window', 'let tR="";\n' + code + '\nreturn tR;')(env.tp, env.app, env.Notice, env.window);
+}
+async function renderLayout(text, title, typeBasename) {
+  const typeFile = typeBasename ? file('r_templates/templates/' + typeBasename + '.md') : null;
+  const notices = [];
+  const env = {
+    Notice: class { constructor(m) { notices.push(m); } },
+    window: {moment: () => ({format: f => f === 'YYYY-MM-DD' || !f ? '2026-12-19' : '10:00'})},
+    app: {vault: {getFileByPath: p => typeFile && p === typeFile.path ? typeFile : null}},
+    tp: {
+      file: {title, cursor: () => '', include: async f => fs.readFileSync(path.join(root, 'templates', f.basename + '.md'), 'utf8')},
+      config: {template_file: file(folder + 'Page-DynHierarchy.md')},
+      obsidian: {parseYaml},
+    },
+  };
+  return renderTemplate(text, env);
+}
+// Contexte direct (hors lanceur) pour exercer Page-DynHierarchy seul.
+async function renderWithContext(context, title, typeBasename) {
+  return renderLayout('<' + '%* const childPageContext = ' + JSON.stringify(context) + '; %' + '>' + realLayout, title, typeBasename);
+}
+const frontmatter = text => /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1];
 
 for (const [type,title,expected] of [
   ['Scratch','Piste à creuser','Piste à creuser'],
@@ -219,4 +274,105 @@ test('la sélection donne directement le titre et devient un lien après inserti
   assert.equal(f.text(),f.original,'avant le hook, source intacte');
   await f.finish();assert.equal(f.text(),'Avant [[Nom choisi]] Après');assert.equal(f.replacements(),1);
   assert.equal(f.trace.filter(c=>c[0]==='open').length,1);
+});
+
+// --- Reprise du parent GTD dans la propriété GTD correspondante ---
+const gtdTable = [
+  ['GTD-Etape','GTD-Projet','gtd_projet'],['GTD-Etape','GTD-ProjetMonolithe','gtd_projet'],
+  ['GTD-Projet','GTD-Objectif','gtd_objectif'],['GTD-Projet','GTD-Domaine','gtd_domaine'],
+  ['GTD-ProjetMonolithe','GTD-Objectif','gtd_objectif'],['GTD-ProjetMonolithe','GTD-Domaine','gtd_domaine'],
+  ['GTD-Objectif','GTD-Vision','gtd_vision'],['GTD-Objectif','GTD-Domaine','gtd_domaine'],
+  ['GTD-Domaine','GTD-Vision','gtd_vision'],['GTD-Domaine','GTD-RaisonDetre','gtd_raison_detre'],
+  ['GTD-Vision','GTD-RaisonDetre','gtd_raison_detre'],
+  ['GTD-Routine','GTD-Domaine','gtd_domaine'],
+  ['GTD-Tache','GTD-Projet','gtd_projet'],['GTD-Tache','GTD-ProjetMonolithe','gtd_projet'],
+  ['GTD-Tache','GTD-Etape','gtd_etape'],['GTD-Tache','GTD-Domaine','gtd_domaine'],['GTD-Tache','GTD-Routine','gtd_routine'],
+];
+const listOf = (fm, key) => { const m = new RegExp('^' + key + ':\\n((?:  - .*\\n?)+)', 'm').exec(fm + '\n'); return m ? m[1].trim().split('\n').map(l => l.replace(/^\s*- /, '')) : null; };
+async function childFrom(childType, sourceType, title = 'Enfant', sourcePath = 'pages/Source GTD.md', withSelection = false) {
+  const f = fixture({type: childType, sourceType, sourcePath, render: true, prompt: title, selection: withSelection ? title : ''});
+  await f.launch(); await f.finish();
+  const fm = frontmatter(f.created[0]?.rendered);
+  assert.ok(fm, 'frontmatter rendu');
+  return {f, fm};
+}
+for (const [childType, sourceType, prop] of gtdTable) test(`GTD : ${childType} depuis ${sourceType} renseigne ${prop}`, async () => {
+  const {f, fm} = await childFrom(childType, sourceType);
+  assert.ok(fm, 'frontmatter rendu');
+  assert.ok(listOf(fm, prop)?.includes('"[[Source GTD]]"'), `${prop} doit contenir le lien source :\n${fm}`);
+  assert.match(fm, /^parent: "\[\[Source GTD\.md\]\]"$/m, 'parent reste le lien scalaire de la source');
+  assert.equal((fm.match(new RegExp('^' + prop + ':', 'gm')) || []).length, 1, 'propriété non dupliquée');
+});
+test('GTD : Étape depuis Projet, cas de référence', async () => {
+  const {fm} = await childFrom('GTD-Etape', 'GTD-Projet', 'Mon étape', 'pages/P-Mon projet.md');
+  assert.match(fm, /^gtd_projet:\n  - "\[\[P-Mon projet\]\]"$/m);
+  assert.match(fm, /^gtd_statut_etape: 1\.en_attente$/m);
+});
+test('GTD : Projet depuis Domaine garde l’auto-lien gtd_projet et laisse gtd_objectif vide', async () => {
+  const {fm} = await childFrom('GTD-Projet', 'GTD-Domaine', 'Nouveau', 'pages/D-Maison.md');
+  assert.deepEqual(listOf(fm, 'gtd_domaine'), ['"[[D-Maison]]"']);
+  assert.deepEqual(listOf(fm, 'gtd_projet'), ['"[[P-Nouveau]]"']);
+  assert.match(fm, /^gtd_objectif:$/m);
+});
+test('GTD : Tâche depuis Étape remplace le `[]` du modèle par une liste', async () => {
+  const {fm} = await childFrom('GTD-Tache', 'GTD-Etape', 'Faire', 'pages/E-Étape.md');
+  assert.deepEqual(listOf(fm, 'gtd_etape'), ['"[[E-Étape]]"']);
+  assert.match(fm, /^gtd_projet: \[\]$/m);
+  assert.match(fm, /^parent: "\[\[E-Étape\.md\]\]"$/m);
+});
+test('GTD : titre source avec apostrophe et accent, avec sélection', async () => {
+  for (const withSelection of [false, true]) {
+    const {fm} = await childFrom('GTD-Etape', 'GTD-Projet', 'Étape d’été', "pages/P-L'été à Paris.md", withSelection);
+    assert.deepEqual(listOf(fm, 'gtd_projet'), ['"[[P-L\'été à Paris]]"'], fm);
+    assert.match(fm, /^parent: "\[\[P-L'été à Paris\.md\]\]"$/m);
+  }
+});
+test('GTD : source non GTD ou sans type, rendu strictement inchangé', async () => {
+  const ref = await childFrom('GTD-Etape', undefined);
+  for (const sourceType of ['Topic', 'Pensées', 'Log']) {
+    const {fm} = await childFrom('GTD-Etape', sourceType);
+    assert.equal(fm, ref.fm);
+  }
+  assert.match(ref.fm, /^gtd_projet:$/m);
+  assert.equal(listOf(ref.fm, 'gtd_projet'), null);
+});
+test('GTD : couple hors table, rendu inchangé', async () => {
+  for (const [childType, sourceType] of [['GTD-Etape','GTD-Domaine'],['GTD-Etape','GTD-Etape'],['GTD-Tache','GTD-Vision'],['GTD-Vision','GTD-Domaine'],['GTD-Routine','GTD-Projet'],['GTD-Domaine','GTD-Domaine']]) {
+    const base = await childFrom(childType, undefined);
+    const {fm} = await childFrom(childType, sourceType);
+    assert.equal(fm, base.fm, `${childType} depuis ${sourceType}`);
+  }
+});
+test('GTD : type enfant non GTD (Topic, Log) depuis un Projet, rendu inchangé', async () => {
+  for (const childType of ['Topic', 'Log', 'Scratch']) {
+    const base = await childFrom(childType, undefined);
+    const {fm} = await childFrom(childType, 'GTD-Projet');
+    assert.equal(fm, base.fm, childType);
+  }
+});
+test('GTD : le contexte transmis au modèle enfant reste un parent scalaire et ne porte aucune clé GTD hors couple', async () => {
+  const f = fixture({type: 'GTD-Etape', sourceType: 'GTD-Domaine', prompt: 'X'}); await f.launch();
+  assert.equal(/gtdParent/.test(f.created[0].text), false);
+  assert.ok(f.created[0].text.includes('[[Parent.md]]'));
+});
+test('GTD : Échap au type avec source GTD ne crée rien', async () => {
+  const f = fixture({selection: 'Nom annulé', type: null, sourceType: 'GTD-Projet'}); await f.launch(); await f.finish();
+  assert.equal(f.created.length, 0); assert.equal(f.text(), f.original);
+});
+test('GTD : auto-lien du modèle préservé, ajout sans doublon si la propriété visée le contient déjà', async () => {
+  const link = '[[P-Auto]]';
+  // La table n’y mène pas, mais Page-DynHierarchy doit rester sûr pour une même propriété.
+  let out = await renderWithContext({parent: '[[Src.md]]', typePath: 'r_templates/templates/type_GTD-Projet.md', gtdParent: {property: 'gtd_projet', link: '[[Autre projet]]'}}, 'P-Auto', 'type_GTD-Projet');
+  assert.deepEqual(listOf(frontmatter(out), 'gtd_projet'), ['"[[P-Auto]]"', '"[[Autre projet]]"']);
+  out = await renderWithContext({parent: '[[Src.md]]', typePath: 'r_templates/templates/type_GTD-Projet.md', gtdParent: {property: 'gtd_projet', link}}, 'P-Auto', 'type_GTD-Projet');
+  assert.deepEqual(listOf(frontmatter(out), 'gtd_projet'), ['"[[P-Auto]]"']);
+  out = await renderWithContext({parent: '[[Src.md]]', typePath: 'r_templates/templates/type_GTD-Domaine.md', gtdParent: {property: 'gtd_vision', link: '[[V-Vie]]'}}, 'D-Maison', 'type_GTD-Domaine');
+  const fm = frontmatter(out);
+  assert.deepEqual(listOf(fm, 'gtd_domaine'), ['"[[D-Maison]]"']);
+  assert.deepEqual(listOf(fm, 'topic'), ['"[[D-Maison]]"']);
+  assert.deepEqual(listOf(fm, 'gtd_vision'), ['"[[V-Vie]]"']);
+});
+test('GTD : sans gtdParent, Page-DynHierarchy produit le même frontmatter qu’avant', async () => {
+  const out = await renderWithContext({parent: '[[Src.md]]', typePath: 'r_templates/templates/type_GTD-Etape.md'}, 'E-X', 'type_GTD-Etape');
+  assert.match(frontmatter(out), /^gtd_projet:$/m);
 });

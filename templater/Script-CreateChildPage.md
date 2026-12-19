@@ -90,8 +90,24 @@ if (hasSelection && app.vault.getMarkdownFiles().some(file => file.basename.toLo
   return tR;
 }
 
+// Parent GTD : quand source et enfant sont des types GTD d'un couple prévu, la propriété GTD
+// correspondante de l'enfant reçoit le lien vers la source (Page-DynHierarchy l'écrit en liste).
+const gtdParents = {
+  "GTD-Etape": { "GTD-Projet": "gtd_projet", "GTD-ProjetMonolithe": "gtd_projet" },
+  "GTD-Projet": { "GTD-Objectif": "gtd_objectif", "GTD-Domaine": "gtd_domaine" },
+  "GTD-ProjetMonolithe": { "GTD-Objectif": "gtd_objectif", "GTD-Domaine": "gtd_domaine" },
+  "GTD-Objectif": { "GTD-Vision": "gtd_vision", "GTD-Domaine": "gtd_domaine" },
+  "GTD-Domaine": { "GTD-Vision": "gtd_vision", "GTD-RaisonDetre": "gtd_raison_detre" },
+  "GTD-Vision": { "GTD-RaisonDetre": "gtd_raison_detre" },
+  "GTD-Routine": { "GTD-Domaine": "gtd_domaine" },
+  "GTD-Tache": { "GTD-Projet": "gtd_projet", "GTD-ProjetMonolithe": "gtd_projet", "GTD-Etape": "gtd_etape", "GTD-Domaine": "gtd_domaine", "GTD-Routine": "gtd_routine" },
+};
+const sourceType = app.metadataCache?.getFileCache?.(source)?.frontmatter?.type;
+const gtdProperty = typeof sourceType === "string" && type ? gtdParents[type.replace(/^type_/, "")]?.[sourceType] : null;
+const gtdParent = gtdProperty ? { property: gtdProperty, link: `[[${source.basename}]]` } : undefined;
+
 // Passage de données au moteur du modèle enfant, sans délimiteur Templater dans le JSON.
-const context = JSON.stringify({ parent: `[[${source.name}]]`, typePath })
+const context = JSON.stringify({ parent: `[[${source.name}]]`, typePath, gtdParent })
   .replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 const bootstrap = "<" + `%* const childPageContext = ${context}; %` + ">";
 try {
