@@ -450,6 +450,7 @@ Aucune page existante n'est écrasée ; les dossiers de templates sont ignorés.
 
 Décision du 18/12/2026. Projet, ProjetMonolithe et Étape portent trois sections aux rôles distincts :
 
+- `## Objectifs` (étapes seulement, entre `## Blocage` et `## Plan`) : le résultat visé par l'étape et ses critères de fin, en quelques lignes.
 - `## Plan` (ancien `## To-dos` des étapes créées avant le 18/12/2026) : la route. Checklist locale ordonnée, détails en sous-cases indentées. Les cases cochées indiquent où on en est. Le plan se met à jour, il ne s'empile pas.
 - `## Journal` : ce qui s'est passé. Entrées `### <date> : <objet>`, ordre antichronologique.
 - `## Décisions` : ce qui est tranché. Une ligne par décision, `- YYYY-MM-DD : <décision> — <raison en une phrase>`, la plus récente en tête de section. Une décision remplacée est barrée et renvoie à la nouvelle, jamais supprimée.
