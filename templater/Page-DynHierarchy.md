@@ -41,6 +41,18 @@ if (chosen) {
       identityParent = parent ?? (Array.isArray(templateParent) ? templateParent[0] : templateParent) ?? `[[${title}]]`;
       properties = properties.replace(parentBlock, "");
     } else if (parent) properties = properties.replace(parentBlock, "");
+    // Parent GTD transmis par le lanceur : ajout dans la propriété visée, en liste, sans retirer
+    // l'auto-lien ni les valeurs du modèle et sans doublon.
+    const gtdParent = child?.gtdParent;
+    if (/^gtd_[a-z_]+$/.test(gtdParent?.property ?? "") && typeof gtdParent.link === "string") {
+      const key = gtdParent.property;
+      const current = parsedProperties[key];
+      const values = (Array.isArray(current) ? current : [current]).filter(v => typeof v === "string" && v.trim() !== "");
+      if (!values.includes(gtdParent.link)) values.push(gtdParent.link);
+      const block = new RegExp(`^${key}:[^\\r\\n]*(?:\\r?\\n(?:[ \\t]+[^\\r\\n]*|-[ \\t]+[^\\r\\n]*))*`, "m");
+      const lines = `${key}:\n${values.map(v => `  - ${JSON.stringify(v)}`).join("\n")}`;
+      properties = block.test(properties) ? properties.replace(block, () => lines) : `${properties}\n${lines}`;
+    }
     typeProps = properties.split(/\r?\n/).filter(l => l.trim() !== "");
     typeBody = raw.slice(fm[0].length);
   } else {
