@@ -67,8 +67,8 @@ views:
     name: Next
     filters:
       and:
-        - formula.ouverte
-        - file.tags.contains("Next")
+        - gtd_statut_tache == "1.a_faire"
+        - gtd_echeance && gtd_echeance <= today() + "14d"
     order:
       - file.name
       - formula.statut_tache
