@@ -18,7 +18,7 @@
 > ![[GTD.Taches.base#Tâches de la page terminées]]
 
 ## Tasks
-- > [[GTD.Taches|Toutes les tâches]] / [[GTD - Pilotage|Pilotage GTD]]
+- > [[GTD.Taches|Toutes les tâches]] / [[GTD - Pilotage|Pilotage GTD]] / [[GTD - Inbox|Inbox]]
 
 > [!danger]+ Aujourd'hui
 > ![[GTD.Taches.base#Aujourd'hui]]
