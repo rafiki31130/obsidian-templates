@@ -54,7 +54,7 @@ views:
     name: À trier
     filters:
       and:
-        - (file.inFolder("pages") && topic.isEmpty() && parent.isEmpty()) || formula.rattachement_gtd_manquant
+        - ((file.inFolder("pages") || file.inFolder("fleeting")) && topic.isEmpty() && parent.isEmpty()) || formula.rattachement_gtd_manquant
     order:
       - file.name
       - type
