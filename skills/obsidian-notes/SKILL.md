@@ -259,19 +259,21 @@ ajout en fin de fichier. Évite `vault_write` sur un fichier existant : il écra
 
 ## Fleeting note
 
-**Ce que c'est** — un fichier horodaté `fleeting/FLT-YYYY.MM.DDThh.mm.ss.md` avec un alias
-liable en frontmatter. Support de tout ce qui est trop détaillé ou trop mouvant pour une page :
+**Ce que c'est** — un fichier horodaté `fleeting/FLT-YYYY.MM.DDThh.mm.ss - Titre.md` : le titre
+est dans le nom, sans alias. Support de tout ce qui est trop détaillé ou trop mouvant pour une page :
 inventaires, relevés, idées à trier, captures brutes.
 
-**Créer** — `create_fleeting_note(alias, content, page_path=..., tags=[...])`. L'alias doit
-être parlant : c'est lui qui sert de wikilink, le nom de fichier étant illisible. `page_path`
-pointe vers la page hôte et y dépose le lien retour — renseigne-le dès qu'un hub existe.
+**Créer** — `create_fleeting_note(title, content, page_path=..., tags=[...])`. Donne un titre
+court et parlant (100 caractères au plus) : il sert de nom et de lien. Les caractères interdits
+dans un nom de fichier deviennent des espaces ; la réponse donne le chemin réel. `page_path`
+pointe vers la page hôte et y dépose le lien retour — renseigne-le dès qu'un hub existe. `alias`
+est l'ancien nom de `title`.
 
 **Mettre à jour** — `vault_patch` ou `vault_append` sur le chemin de la note. Une note
 d'inventaire s'enrichit, elle ne se recrée pas : `create_fleeting_note` rappelé produit un
 nouveau fichier horodaté, donc un doublon silencieux.
 
-**Retrouver** — `search_simple` sur l'alias ou un terme du contenu, ou le wikilink depuis la
+**Retrouver** — `search_simple` sur un mot du titre ou du contenu, ou le lien depuis la
 page hôte. C'est précisément pourquoi le lien retour compte.
 
 **Granularité** — un sujet, une note. Un inventaire de chantier reste une note unique qu'on

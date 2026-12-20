@@ -10,7 +10,7 @@
 vault/
 ├── pages/       ← notes libres, projets, documentations
 ├── journals/    ← daily notes (YYYY-MM-DD.md)
-├── fleeting/    ← notes éphémères (FLT-YYYY.MM.DDThh.mm.ss.md)
+├── fleeting/    ← notes éphémères (FLT-YYYY.MM.DDThh.mm.ss[ - Titre].md)
 └── r_templates/ ← modèles et ressources partagés (lecture seule)
     ├── templates/   ← templates Obsidian
     ├── templater/   ← scripts Templater
@@ -31,7 +31,7 @@ Daily notes uniquement. Nommage strict : `YYYY-MM-DD.md`. **Pas de frontmatter**
 
 ### Dossier `fleeting/`
 
-Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage strict : `FLT-YYYY.MM.DDThh.mm.ss.md` (timestamp pour garantir l'unicité). Création par le lanceur Templater `Inline-FleetingNote`, qui applique `Page-FleetingNote` ; frontmatter `aliases` + `tags`.
+Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage : `FLT-YYYY.MM.DDThh.mm.ss - Titre.md`, ou `FLT-YYYY.MM.DDThh.mm.ss.md` sans titre ; l'horodatage garantit l'unicité. L'outil `create_fleeting_note` met le titre dans le nom, sans `aliases`. Le lanceur Templater `Inline-FleetingNote` crée encore une note sans titre dans le nom, avec un alias (`Page-FleetingNote` : `aliases`, `parent`, `topic`).
 
 ### Concept "inbox note"
 
