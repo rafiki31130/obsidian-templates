@@ -31,7 +31,7 @@ Daily notes uniquement. Nommage strict : `YYYY-MM-DD.md`. **Pas de frontmatter**
 
 ### Dossier `fleeting/`
 
-Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage : `FLT-YYYY.MM.DDThh.mm.ss - Titre.md`, ou `FLT-YYYY.MM.DDThh.mm.ss.md` sans titre ; l'horodatage garantit l'unicité. L'outil `create_fleeting_note` met le titre dans le nom, sans `aliases`. Le lanceur Templater `Inline-FleetingNote` crée encore une note sans titre dans le nom, avec un alias (`Page-FleetingNote` : `aliases`, `parent`, `topic`).
+Notes éphémères — captures rapides, idées, fragments à trier plus tard. Nommage : `FLT-YYYY.MM.DDThh.mm.ss - Titre.md`, ou `FLT-YYYY.MM.DDThh.mm.ss.md` sans titre ; l'horodatage garantit l'unicité. L'outil `create_fleeting_note` met le titre dans le nom, sans `aliases`. Le lanceur Templater `Inline-FleetingNote` suit la même règle : il demande un titre (vide accepté), refuse d'écraser une note existante et n'écrit pas d'alias ; `Page-FleetingNote` fournit `parent` et `topic`.
 
 ### Concept "inbox note"
 
