@@ -42,5 +42,6 @@ Deux étapes distinctes, dans cet ordre.
   - Dernière ligne de chaque séance, toujours : 15 min de nettoyage, comptées dans la durée totale.
 - Les heures réelles n'apparaissent que dans le tableau « Planning », et seulement si elles sont connues.
 - Important : les tâches salissantes ou pénibles (ex. copeaux de chocolat) se font en début de séance, jamais en plein montage.
-- Tous les tableaux ont, tout à droite, une colonne « Statut » laissée vide.
+- Les tableaux de séance ont, tout à droite, une colonne « Statut » laissée vide (pas la chronologie ni le planning).
+- Les séances sont numérotées (1, 2, 3), jamais désignées par des lettres.
 - Signaler les durées estimées qui ne viennent pas de la recette.
