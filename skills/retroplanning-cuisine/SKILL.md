@@ -34,9 +34,12 @@ Deux étapes distinctes, dans cet ordre.
   - Mise en place en avance, par séance et seulement s'il y a quelque chose à anticiper : un titre « Mise en place en avance » juste avant la mise en place de début de séance, avec le délai de chaque action (ex. 8 h avant : sortir le beurre).
   - Mise en place de début de séance, une par séance : le matériel à sortir (à chaque séance, en sous-liste imbriquée : une case « Matériel », puis une case par objet), les ingrédients à sortir et les pesées faites directement dans le récipient de travail (casserole, cul-de-poule, cuve). La compter dans le temps : première ligne du tableau, à T+0.
   - Matériel à sortir ou à emporter.
-- Chronologie des séances, toujours, même si aucun planning n'est demandé : en tête du document, pour chaque séance, celle (ou le service) qu'elle doit précéder, avec le délai au plus tard et au plus tôt en heures (conservation). Un seul titre et un seul tableau, qui portent aussi le placement : séance, avant, au plus tard, au plus tôt, quand, découpage possible.
+- En tête du document, toujours, deux tableaux sous deux titres.
+  - « Chronologie des séances », même si aucun planning n'est demandé : séance, durée, après (séances qui la précèdent), au plus tard, au plus tôt (conservation), découpage possible.
+  - « Planning » : séance, jour, heure de début, heure de fin.
 - Un tableau par séance de travail, avec sa durée totale dans le titre : Chrono, opération, durée active, durée passive.
   - Chrono, en première colonne : temps cumulé depuis le début de la séance (T+0, T+10 min, T+25 min, T+1 h 55). Il repart de T+0 à chaque séance.
   - Dernière ligne de chaque séance, toujours : 15 min de nettoyage, comptées dans la durée totale.
-- Les heures réelles n'apparaissent que dans la colonne « Quand » de la chronologie, et seulement si elles sont connues. Pas de section de placement séparée.
+- Les heures réelles n'apparaissent que dans le tableau « Planning », et seulement si elles sont connues.
+- Important : les tâches salissantes ou pénibles (ex. copeaux de chocolat) se font en début de séance, jamais en plein montage.
 - Signaler les durées estimées qui ne viennent pas de la recette.
