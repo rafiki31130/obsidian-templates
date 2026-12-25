@@ -426,18 +426,20 @@ s'écrivent plus dans le journal : elles vivent comme fiches `GTD-Tache` sous `b
 ## Placement et zones d'écriture
 
 Racine du vault : `pages/`, `journals/`, `fleeting/`, `attachments/`, `bases/`, `briefings/`,
-`r_wiki/`, `r_knowledge_base_pro/`, `r_templates/`.
+`r_templates/`.
 
 | Zone | Écriture par les outils |
 |---|---|
 | `pages/` | Créer, modifier — zone principale |
 | `journals/` | Append via outils métier uniquement |
 | `fleeting/` | Créer via `create_fleeting_note`, retoucher ensuite |
-| `attachments/`, `r_wiki/`, `bases/`, `briefings/` | Possible selon le besoin |
+| `attachments/`, `bases/`, `briefings/` | Possible selon le besoin |
 | `r_templates/` | **Lecture seule** — refusé en écriture |
 
+**Wiki et KB Pro : hors du vault.** Ils se lisent dans leurs dépôts Git (clone local ou interface web de la forge) et s'écrivent par worktree et PR, selon les règles de chaque dépôt. Leurs anciens dossiers `r_wiki/` et `r_knowledge_base_pro/` ne sont plus dans le vault : n'y écris rien avec les outils du vault, même s'ils réapparaissent, et signale-le dans ce cas. Sans accès à ces dépôts, dis-le au lieu de chercher dans le vault.
+
 Garde-fous du serveur : pas de fichier à la racine, pas de nouveau dossier de premier niveau,
-et seul `r_wiki/` accepte de nouveaux sous-dossiers — pas `pages/`, dont les sous-dossiers
+et `pages/` n'accepte pas de nouveaux sous-dossiers : ses sous-dossiers
 existants (`1. Projets/` … `4. Archives/`) restent utilisables (la hiérarchie de sujet passe par le
 nommage `Parent @ Enfant`). Ailleurs, le dossier parent
 doit déjà exister.
