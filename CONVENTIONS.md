@@ -1,7 +1,7 @@
 # Conventions du vault Obsidian
 
 > Document de référence. Toute écriture manuelle ou automatisée (agent, script, outil externe) doit respecter ces conventions.
-> Édition portable du modèle, préparée le 2026-12-08. Point d'entrée de migration : [[README]]. Dossiers et constantes à adapter : [[Configuration des dossiers]].
+> Édition portable du modèle, préparée le 2026-12-08. Point d'entrée de migration : [[r_templates/README]]. Dossiers et constantes à adapter : [[Configuration des dossiers]].
 
 ---
 ## Structure du vault
