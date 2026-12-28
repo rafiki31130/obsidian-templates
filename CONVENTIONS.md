@@ -140,7 +140,7 @@ Le nom de fichier porte le préfixe `T-`.
 |---|---|
 | `gtd_debut` | « pas avant » : date planifiée |
 | `gtd_echeance` | « pas après » : échéance |
-| `gtd_fin` | Date de clôture, posée par les modèles de terminaison ou d’annulation |
+| `gtd_fin` | Date de clôture, posée par les modèles de transfert, de terminaison ou d’annulation |
 
 Une date d’exécution fixe s’exprime en posant `gtd_debut` égale à `gtd_echeance`. Le report décale `gtd_debut` ou `gtd_echeance` sans clôturer l’action. Lors de la migration d’une ancienne ligne Tasks, `📅` devient `gtd_echeance` et `⏳` devient `gtd_debut`.
 
