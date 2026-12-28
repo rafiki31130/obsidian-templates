@@ -20,6 +20,7 @@ La formule se fonde sur le préfixe numérique (`startsWith`), pas sur le libell
 | ⚪ | `1.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/1.a_faire|1.a_faire]] | À faire |
 | 🟢 | `2.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/2.en_cours|2.en_cours]] | En cours |
 | 🟠 | `3.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/3.en_attente|3.en_attente]] | En attente |
+| 🔵 | `7.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/7.transfere|7.transfere]] | Transféré |
 | ✅ | `8.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/8.terminee|8.terminee]] | Terminée |
 | ⚫ | `9.` | [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/9.annulee|9.annulee]] | Annulée |
 
@@ -28,5 +29,5 @@ La formule se fonde sur le préfixe numérique (`startsWith`), pas sur le libell
 ### GTD.Taches
 
 ```text
-if(gtd_statut_tache, if(gtd_statut_tache.startsWith("1."), "⚪", if(gtd_statut_tache.startsWith("2."), "🟢", if(gtd_statut_tache.startsWith("3."), "🟠", if(gtd_statut_tache.startsWith("8."), "✅", if(gtd_statut_tache.startsWith("9."), "⚫", ""))))), "")
+if(gtd_statut_tache, if(gtd_statut_tache.startsWith("1."), "⚪", if(gtd_statut_tache.startsWith("2."), "🟢", if(gtd_statut_tache.startsWith("3."), "🟠", if(gtd_statut_tache.startsWith("7."), "🔵", if(gtd_statut_tache.startsWith("8."), "✅", if(gtd_statut_tache.startsWith("9."), "⚫", "")))))), "")
 ```

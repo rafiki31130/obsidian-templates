@@ -288,8 +288,8 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 `#Todo`).
 
 **Frontmatter** (aligné sur `r_templates/templates/type_GTD-Tache.md`) :
-- `gtd_statut_tache` : `1.a_faire`, `2.en_cours`, `3.en_attente` (ouvertes) ; `8.terminee`,
-  `9.annulee` (closes).
+- `gtd_statut_tache` : `1.a_faire`, `2.en_cours`, `3.en_attente` (ouvertes) ; `7.transfere`,
+  `8.terminee`, `9.annulee` (closes).
 - Dates : `date` (création, `"[[YYYY-MM-DD]]"`), `gtd_debut` (pas avant), `gtd_echeance` (pas
   après), `gtd_fin` (date de clôture, posée par les modèles de propriété simples `Props-Tache-Terminer`
   / `Props-Tache-Annuler`).
