@@ -236,7 +236,7 @@ views:
       and:
         - file.path != this.file.path
         - '!file.inFolder("pages/4. Archives")'
-        - gtd_statut_tache == "8.terminee"
+        - gtd_statut_tache == "7.transfere" || gtd_statut_tache == "8.terminee"
         - or:
             - list(gtd_domaine).contains(link(this.file.name)) || list(gtd_projet).contains(link(this.file.name)) || list(gtd_etape).contains(link(this.file.name)) || list(gtd_routine).contains(link(this.file.name)) || list(topic).contains(link(this.file.name)) || (gtd_fin && if(gtd_fin.isType("date"), gtd_fin.format("YYYY-MM-DD") == this.file.name, gtd_fin == this.file.name))
             - parent.contains(link(this.file.name))
