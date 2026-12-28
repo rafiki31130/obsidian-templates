@@ -338,9 +338,11 @@ libre, forme exacte (`agent/x` et `agents` ne comptent pas). L'agent accuse réc
 `- [ ] #Todo #Agent` héritée reste une demande valide. Le tag désigne le responsable : il n'étend
 pas le mandat et ne contourne aucune garde.
 
-**Clore une tâche** — il n'existe pas d'outil métier dédié ; `set_gtd_status` ne gère que les
-étapes et monolithes. `patch_frontmatter` pose `gtd_statut_tache` (`7.transfere`, `8.terminee` ou `9.annulee`) et
-`gtd_fin` (date ISO du jour).
+**Clore une tâche** — `set_task_status(path, value)` clôt ou rouvre une fiche `GTD-Tache` ;
+`set_gtd_status` ne gère que les étapes et monolithes. `7.transfere`, `8.terminee` et `9.annulee`
+posent `gtd_fin` (jour de Paris, date existante conservée) ; `1.a_faire`, `2.en_cours` et
+`3.en_attente` la vident. Si l'outil manque, `patch_frontmatter` pose `gtd_statut_tache` et
+`gtd_fin` ensemble.
 
 **Vues Bases contextualisées (`this.file`)** — toute vue filtrée sur la page courante inclut dans un
 bloc `or:` une clause autonome `<propriété>.contains(link(this.file.path))` (sans `list(...)` ni
