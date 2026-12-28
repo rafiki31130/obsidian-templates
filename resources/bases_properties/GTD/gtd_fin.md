@@ -1,5 +1,5 @@
 
-Date de clôture d’une action suivie, posée par les modèles de terminaison ou d’annulation.
+Date de clôture d’une action suivie, posée par les modèles de transfert, de terminaison ou d’annulation.
 
 ## Type et rôle
 

@@ -288,11 +288,11 @@ un frontmatter typé, lue par les vues natives de `GTD.Taches.base` (sans plugin
 `#Todo`).
 
 **Frontmatter** (aligné sur `r_templates/templates/type_GTD-Tache.md`) :
-- `gtd_statut_tache` : `1.a_faire`, `2.en_cours`, `3.en_attente` (ouvertes) ; `8.terminee`,
-  `9.annulee` (closes).
+- `gtd_statut_tache` : `1.a_faire`, `2.en_cours`, `3.en_attente` (ouvertes) ; `7.transfere`,
+  `8.terminee`, `9.annulee` (closes).
 - Dates : `date` (création, `"[[YYYY-MM-DD]]"`), `gtd_debut` (pas avant), `gtd_echeance` (pas
   après), `gtd_fin` (date de clôture, posée par les modèles de propriété simples `Props-Tache-Terminer`
-  / `Props-Tache-Annuler`).
+  / `Props-Tache-Transferer` / `Props-Tache-Annuler`).
 - Rattachement : `gtd_domaine` (rattachement domaine qui sort la tâche de `Inbox des tâches`),
   `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` (scalaire). `topic` reste facultatif et ne
   sort pas la tâche de l'Inbox.
@@ -339,7 +339,7 @@ libre, forme exacte (`agent/x` et `agents` ne comptent pas). L'agent accuse réc
 pas le mandat et ne contourne aucune garde.
 
 **Clore une tâche** — il n'existe pas d'outil métier dédié ; `set_gtd_status` ne gère que les
-étapes et monolithes. `patch_frontmatter` pose `gtd_statut_tache` (`8.terminee` ou `9.annulee`) et
+étapes et monolithes. `patch_frontmatter` pose `gtd_statut_tache` (`7.transfere`, `8.terminee` ou `9.annulee`) et
 `gtd_fin` (date ISO du jour).
 
 **Vues Bases contextualisées (`this.file`)** — toute vue filtrée sur la page courante inclut dans un
@@ -352,7 +352,7 @@ automatiquement le rattachement à la création (et de le glisser-déposer vers 
 
 **Workflow sans script** — les transitions de statut passent par `patch_frontmatter` (côté agent) ou
 par les modèles de propriété simples (`Props-Tache-Demarrer`, `Props-Tache-Terminer`,
-`Props-Tache-Annuler`). La récurrence est portée par la `GTD-Routine` parente (`gtd_recurrence` au
+`Props-Tache-Transferer`, `Props-Tache-Annuler`). La récurrence est portée par la `GTD-Routine` parente (`gtd_recurrence` au
 format RRULE).
 
 **Ne jamais** écrire une nouvelle action suivie comme ligne `- [ ] #Todo` dans le journal.

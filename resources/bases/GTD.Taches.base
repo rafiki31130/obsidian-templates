@@ -17,7 +17,7 @@ formulas:
   ouverte: gtd_statut_tache == "1.a_faire" || gtd_statut_tache == "2.en_cours" || gtd_statut_tache == "3.en_attente"
   echue: formula.ouverte && gtd_echeance && gtd_echeance < today()
   near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
-  statut_tache: if(gtd_statut_tache, if(gtd_statut_tache.startsWith("1."), "⚪", if(gtd_statut_tache.startsWith("2."), "🟢", if(gtd_statut_tache.startsWith("3."), "🟠", if(gtd_statut_tache.startsWith("8."), "✅", if(gtd_statut_tache.startsWith("9."), "⚫", ""))))), "")
+  statut_tache: if(gtd_statut_tache, if(gtd_statut_tache.startsWith("1."), "⚪", if(gtd_statut_tache.startsWith("2."), "🟢", if(gtd_statut_tache.startsWith("3."), "🟠", if(gtd_statut_tache.startsWith("7."), "🔵", if(gtd_statut_tache.startsWith("8."), "✅", if(gtd_statut_tache.startsWith("9."), "⚫", "")))))), "")
 properties:
   formula.near_parent:
     displayName: Parent proche
@@ -256,7 +256,7 @@ views:
     name: Terminées récemment
     filters:
       and:
-        - gtd_statut_tache == "8.terminee" || gtd_statut_tache == "9.annulee"
+        - gtd_statut_tache == "7.transfere" || gtd_statut_tache == "8.terminee" || gtd_statut_tache == "9.annulee"
     order:
       - file.name
       - formula.statut_tache

@@ -17,8 +17,8 @@ tags: []
 > [!info]- Rappel GTD : la tâche
 > - **C'est** : une action suivie, avec un statut, des dates et un rattachement facultatif.
 > - **Ce n'est pas** : une checklist locale. Une case sans statut de tâche reste une checklist dans sa note.
-> - **Statuts** : `1.a_faire`, `2.en_cours`, `3.en_attente` sont ouvertes ; `8.terminee` et `9.annulee` sont closes.
-> - **Dates** : `gtd_debut` = pas avant, `gtd_echeance` = pas après, `gtd_fin` posée seulement par les modèles de terminaison ou d'annulation.
+> - **Statuts** : `1.a_faire`, `2.en_cours`, `3.en_attente` sont ouvertes ; `7.transfere`, `8.terminee` et `9.annulee` sont closes.
+> - **Dates** : `gtd_debut` = pas avant, `gtd_echeance` = pas après, `gtd_fin` posée seulement par les modèles de transfert, de terminaison ou d'annulation.
 > - **Rattachement** : renseigner `gtd_domaine` pour sortir la tâche de l’Inbox (et un projet, une étape ou une routine si applicable). `topic` reste facultatif et ne sort pas la tâche de l’Inbox.
 
 ## Contexte

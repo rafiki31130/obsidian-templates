@@ -96,7 +96,7 @@ Décision du 13/12/2026 : une action suivie devient une **fiche de tâche**, `ty
 
 Le frontmatter de référence est `r_templates/templates/type_GTD-Tache.md` : `gtd_statut_tache`, `date` (création), `gtd_debut`, `gtd_echeance`, `gtd_fin`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `topic`, `parent`, `tags`. Les modèles font foi ; ne pas créer de frontmatter à la main.
 
-Les changements de statut passent par des **modèles de propriété simples**, `Props-Tache-Demarrer`, `Props-Tache-Terminer` et `Props-Tache-Annuler`, qui ne portent que le frontmatter à fusionner. Aucun script de workflow n’est créé pour les tâches. Le report se fait à la main sur `gtd_debut` ou `gtd_echeance`.
+Les changements de statut passent par des **modèles de propriété simples**, `Props-Tache-Demarrer`, `Props-Tache-Terminer`, `Props-Tache-Transferer` et `Props-Tache-Annuler`, qui ne portent que le frontmatter à fusionner. Aucun script de workflow n’est créé pour les tâches. Le report se fait à la main sur `gtd_debut` ou `gtd_echeance`.
 
 ### Anciennes tâches en ligne (Tasks)
 
@@ -140,7 +140,7 @@ Le nom de fichier porte le préfixe `T-`.
 |---|---|
 | `gtd_debut` | « pas avant » : date planifiée |
 | `gtd_echeance` | « pas après » : échéance |
-| `gtd_fin` | Date de clôture, posée par les modèles de terminaison ou d’annulation |
+| `gtd_fin` | Date de clôture, posée par les modèles de transfert, de terminaison ou d’annulation |
 
 Une date d’exécution fixe s’exprime en posant `gtd_debut` égale à `gtd_echeance`. Le report décale `gtd_debut` ou `gtd_echeance` sans clôturer l’action. Lors de la migration d’une ancienne ligne Tasks, `📅` devient `gtd_echeance` et `⏳` devient `gtd_debut`.
 
@@ -177,6 +177,7 @@ Décision du 13/12/2026 : le statut est porté par `gtd_statut_tache`, champ dé
 | `1.a_faire` | À faire | oui |
 | `2.en_cours` | En cours | oui |
 | `3.en_attente` | En attente d’un tiers ou d’un événement | oui |
+| `7.transfere` | Transférée à une autre personne ou équipe | non |
 | `8.terminee` | Terminée | non |
 | `9.annulee` | Annulée | non |
 
@@ -533,9 +534,9 @@ Les définitions et noms des fiches de valeurs suivent le même format, au nivea
 
 Pour `gtd_statut_etape`, `1.en_attente` signifie « En attente » et `2.a_demarrer` « À démarrer », y compris sur les monolithes. Les modèles démarrent en `1.en_attente`. Le référentiel complet est [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|gtd_statut_etape]]. Pour `gtd_statut_projet`, les valeurs sont `0.cadrage_agent`, `1.en_attente`, `2.actif`, `3.en_pause`, `4.bloque`, `7.transfere`, `8.termine` et `9.abandonne`. Le [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|catalogue projet]] fait foi ; ne pas confondre `4.bloque` (projet) avec `4.bloquee` (étape).
 
-`7.transfere` (projet confié à une autre personne ou équipe) est un statut **clos** : il sort le projet du portefeuille actif, de la charge et des étapes éligibles au Sprint sans le déclarer terminé ni abandonné, et ne déclenche aucune alerte de statut invalide. Partout où le code, les bases ou les filtres traitent `8.termine` et `9.abandonne` comme fermés, `7.transfere` l'est aussi (kanban Portefeuille, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.Etapes`, `gtd-review.js`, `task-contexts.js`). Il n'a pas d'équivalent pour `gtd_statut_etape` : le transfert est une notion de portefeuille.
+`7.transfere` (projet confié à une autre personne ou équipe) est un statut **clos** : il sort le projet du portefeuille actif, de la charge et des étapes éligibles au Sprint sans le déclarer terminé ni abandonné, et ne déclenche aucune alerte de statut invalide. Partout où le code, les bases ou les filtres traitent `8.termine` et `9.abandonne` comme fermés, `7.transfere` l'est aussi (kanban Portefeuille, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.Etapes`, `gtd-review.js`, `task-contexts.js`). Il n'a pas d'équivalent pour `gtd_statut_etape` : les étapes n'ont pas de transfert. Les fiches de tâche ont leur propre `7.transfere`, clos lui aussi.
 
-Pour `gtd_statut_tache`, les valeurs sont `1.a_faire`, `2.en_cours`, `3.en_attente`, `8.terminee` et `9.annulee` ; le [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|catalogue des tâches]] fait foi.
+Pour `gtd_statut_tache`, les valeurs sont `1.a_faire`, `2.en_cours`, `3.en_attente`, `7.transfere`, `8.terminee` et `9.annulee` ; le [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/gtd_statut_tache|catalogue des tâches]] fait foi.
 
 
 ## Cadrage et délégation aux agents
@@ -544,7 +545,7 @@ Projets : ajout de `0.cadrage_agent` seulement ; un projet se délègue par ses 
 
 Les projets `2.actif` comptent dans la charge et dans les liens parents actifs du Sprint. Le projet `4.bloque` reste ouvert et apparaît au Portefeuille ; il ne compte ni comme projet actif/engagé ni dans la charge projet et ne rend pas ses étapes éligibles au Sprint à lui seul. Aucun contrôle nouveau n’est attaché à ce statut. Les étapes `3.en_cours`, `5.delegation_agent`, `6.delegue` et `7.validation` comptent dans la charge. Un seul parent engagé suffit pour une étape partagée. Les états de cadrage 0 ne comptent pas dans la charge. Aucun statut de fiche existante n’est changé automatiquement.
 
-**Déléguer une fiche tâche.** Une fiche `GTD-Tache` de `bases/GTD.Taches/` se délègue à un agent par le tag `Agent` dans ses `tags` (casse libre, forme exacte : `agent/x` ou `agents` ne comptent pas). Tant qu’elle est ouverte (`gtd_statut_tache` `1.a_faire`, `2.en_cours` ou `3.en_attente`), elle est une demande de tâche seule : exécution seulement, sans cadrage. Une fiche close (`8.terminee`, `9.annulee`) ou bloquée n’est plus une demande. L’agent accuse réception en ajoutant le tag `ack-agent/<ID>` à `tags`, sans retirer `Agent` ni les autres tags. Il ne clôt la fiche (`gtd_statut_tache: 8.terminee`, `gtd_fin`) que si tout est fait et vérifié ; sinon il laisse le statut et dit ce qui reste. Le tag `Agent` peut être posé à la création de la fiche, y compris par `create_task`. Une ligne `- [ ] #Todo #Agent` déjà présente dans une note reste une demande valide (héritage). Le tag indique le responsable : il n’étend pas le mandat de l’agent et ne contourne aucune garde.
+**Déléguer une fiche tâche.** Une fiche `GTD-Tache` de `bases/GTD.Taches/` se délègue à un agent par le tag `Agent` dans ses `tags` (casse libre, forme exacte : `agent/x` ou `agents` ne comptent pas). Tant qu’elle est ouverte (`gtd_statut_tache` `1.a_faire`, `2.en_cours` ou `3.en_attente`), elle est une demande de tâche seule : exécution seulement, sans cadrage. Une fiche close (`7.transfere`, `8.terminee`, `9.annulee`) ou bloquée n’est plus une demande. L’agent accuse réception en ajoutant le tag `ack-agent/<ID>` à `tags`, sans retirer `Agent` ni les autres tags. Il ne clôt la fiche (`gtd_statut_tache: 8.terminee`, `gtd_fin`) que si tout est fait et vérifié ; sinon il laisse le statut et dit ce qui reste. Le tag `Agent` peut être posé à la création de la fiche, y compris par `create_task`. Une ligne `- [ ] #Todo #Agent` déjà présente dans une note reste une demande valide (héritage). Le tag indique le responsable : il n’étend pas le mandat de l’agent et ne contourne aucune garde.
 
 Le dossier de pilotage est `r_templates/resources/GTD - Pilotage/`. Une seule ligne de liens dynamiques rappelle les projets engagés au-dessus du kanban Sprint et les objectifs actifs au-dessus du kanban Portefeuille. Ces rappels excluent les objets archivés et ne recopient aucune valeur utilisateur dans des fiches de propriétés.
 

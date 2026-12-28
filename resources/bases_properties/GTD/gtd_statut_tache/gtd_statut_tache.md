@@ -15,5 +15,6 @@ Utilisée par : `GTD.Taches`.
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/1.a_faire|1.a_faire]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/2.en_cours|2.en_cours]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/3.en_attente|3.en_attente]]
+- [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/7.transfere|7.transfere]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/8.terminee|8.terminee]]
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_tache/9.annulee|9.annulee]]
