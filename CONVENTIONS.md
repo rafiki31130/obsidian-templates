@@ -380,10 +380,6 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Relations.base` | *Journal par type* | éléments horodatés (Log, Meeting, EntretienTech, Decision, Incident, Changement, Briefing, Journal), groupés par type, tri `date`, `time`, nom décroissants ; archives comprises | Projet, ProjetMonolithe, Étape |
 | `Relations.base` | *Journal chronologique* | mêmes éléments sans groupe, type en première colonne | par le sélecteur de la vue du Journal |
 | `Relations.base` | *Notes liées hors journal* | *Notes liées* sans les types du Journal ni les pages de `journals/`, sans groupe, tri date de création décroissante | Projet, ProjetMonolithe, Étape |
-
-Dans les vues du Journal, un élément sans `time` (Incident, Changement, Briefing, anciens Logs) se classe après ceux du même jour qui en ont un. Le bouton d’ajout de ces vues préremplit `parent` et `type: Log` (mesuré sous Obsidian 1.16.2) : changer le type au besoin.
-
-La liste des types horodatés est écrite dans les trois dernières vues : elles se modifient ensemble (`tests/fiches-gtd.test.cjs` les compare).
 | `Relations.base` | *Projects* | projets historiques Projet et Project | accès conservé via le sélecteur, pas le socle GTD |
 | `Deadlines.base` | *Rattachées à la page* | Deadline dont `parent` OU `topic` contient le lien exact de la page, tri `next_due` | Topic, Objectif, Projet, ProjetMonolithe, Étape, Routine ; rattachement direct seulement |
 | `Deadlines.base` | *Rattachées au domaine* | même sélection OU `gtd_domaine` facultatif de la Deadline, tri `next_due` | Domaine |
@@ -401,6 +397,10 @@ La liste des types horodatés est écrite dans les trois dernières vues : elles
 | `GTD.Taches.base` | *Aujourd'hui*, *En retard*, *À faire*, *En attente*, *Inbox des tâches*, *Terminées récemment* | sélections d'état sur `gtd_statut_tache` et les dates | note de dossier `GTD.Taches`, Inbox et contrôles |
 | `GTD.Routines.base` | *Routines entretenues du domaine* | routine `1.en_essai` ou `2.active`, lien direct `gtd_domaine`, hors archives | Domaine ; Routines du domaine reste accessible pour les pauses et Revue mensuelle reste inchangée |
 | `GTD.Topics.base` | *Topics du domaine* | parent direct OU domaine facultatif, hors soi | Domaine, en référence |
+
+Dans les vues du Journal, un élément sans `time` (Incident, Changement, Briefing, anciens Logs) se classe après ceux du même jour qui en ont un. Le bouton d’ajout de ces vues préremplit `parent` et `type: Log` (mesuré sous Obsidian 1.16.2) : changer le type au besoin.
+
+La liste des types horodatés est écrite dans *Journal par type*, *Journal chronologique* et *Notes liées hors journal* : ces trois vues se modifient ensemble (`tests/fiches-gtd.test.cjs` les compare).
 
 **Callouts minimaux des modèles.** Les bases de travail et les liens de contexte des horizons sont dans un callout `[!abstract]+`, les Deadlines et successeurs dans `[!info]+`, les références (Journal, Meetings, Logs, Connaissances, Ops, Réflexions, Notes liées et Topics liés) dans `[!note]+`. Toutes les vues sont en callouts dépliés par défaut (`+`), y compris les références. Les callouts de rappel, qui ne contiennent pas de vue, restent repliés (`-`). Chaque intégration a son titre. Ce choix ne modifie pas les sections d’édition. Aucune réorganisation supplémentaire n’est prévue pour la mise en page ou les vues vides.
 
