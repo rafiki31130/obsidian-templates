@@ -19,6 +19,8 @@ await dv.view("r_templates/scripts/gtd-review", { section: "sprint" });
 
 ## Revue hebdomadaire
 
+- [ ] Rattacher les tâches et les notes orphelines : [[GTD - Inbox]].
+- [ ] Promouvoir en étape ou en projet les tâches qui ont grossi.
 - [ ] Relire les étapes des projets actifs et nommer les résultats manquants.
 - [ ] Pour une étape « À démarrer », écrire les prochaines actions et rendre le premier geste évident.
 - [ ] Garder la charge (projets engagés + étapes en charge) sous le seuil d'alerte ; voir [[GTD - Régler le seuil d'alerte]].

@@ -24,6 +24,8 @@ await dv.view("r_templates/scripts/gtd-review", { section: "summary" });
 - Chaque semaine : [[GTD - Inbox]], puis [[GTD - Sprint]], puis [[GTD - Contrôles#Étapes]] et [[GTD - Contrôles#Rattachements et statuts]].
 - Chaque mois : [[GTD - Portefeuille]], puis [[GTD - Contrôles#Projets]] et [[GTD - Contrôles#Objectifs, domaines et routines]].
 
+Pour se faire accompagner par un agent : skill `r_templates/skills/gtd-revues/SKILL.md`.
+
 ## Objets GTD actifs
 
 Les raisons d'être, les visions et les domaines sont affichés tant qu'ils ne sont pas archivés. Les objectifs sont au statut `2.actif` ; les projets, monolithes inclus, sont au statut `2.actif`. Les archives et les miroirs documentaires sont exclus.

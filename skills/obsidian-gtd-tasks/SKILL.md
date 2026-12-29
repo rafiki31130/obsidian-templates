@@ -9,6 +9,9 @@ metadata:
 
 # Tâches GTD : choisir, rattacher, vérifier
 
+> [!warning] Priorité à `CONVENTIONS.md`, section « Modèle de tâches »
+> Depuis le 13/12/2026, une action suivie est une **fiche `GTD-Tache`** sous `bases/GTD.Taches/`, créée par `create_task` avec un rattachement obligatoire (domaine, projet, étape ou routine ; sinon `topic` ; sinon `parent`). Tout passage ci-dessous qui demande une ligne `#Todo` au journal, ou interdit `gtd_etape` et l'objet GTD-Tâche, est périmé. Restent valables : dédupliquer avant de créer, séparer les dates, écrire une seule fois, relire.
+
 **Son chargement ne vaut jamais autorisation d’écrire.** Il ne crée ni automatisation ni règle d’accès. Les essais joints sont fictifs et locaux ; ils ne prouvent pas l’usage natif dans Obsidian.
 
 ## When to Use
