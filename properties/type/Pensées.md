@@ -23,4 +23,4 @@ Corps : aucun (page libre, section Notes).
 
 ## Différence avec les autres types
 
-Un **Concepts** est une connaissance objective ; Pensées est un point de vue personnel.
+Un **Concepts** est une connaissance objective ; Pensées est un point de vue personnel. Pour une piste à garder et à creuser, voir **Idee**.
