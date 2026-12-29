@@ -17,23 +17,22 @@ gtd_projet:
 > - **Ce n'est pas** : une action unique (tâche), une responsabilité sans fin (domaine), un sujet sans résultat défini.
 > - **Revue** : hebdomadaire.
 
-## Pourquoi
+## Quoi / Pourquoi
 
 
-## Critères de fin
+### Critères de fin / hypothèses
 
 
-### Hypothèses initiales
+## État
+
+### Notes rapides / Blocages
+
+
+### Plan
 
 - [ ] 
 
-## État actuel
-
-
-## Étapes
-
-> [!abstract]+ Étapes du projet
-> ![[GTD.Etapes.base#Étapes du projet]]
+#### Lots, tâches et échéances
 
 > [!success]+ Tâches liées
 > ![[GTD.Taches.base#Tâches de la page]]
@@ -41,32 +40,18 @@ gtd_projet:
 > [!info]+ Deadlines rattachées
 > ![[Deadlines.base#Rattachées à la page]]
 
-## Notes
+### Journal
 
-
-### Références
-
-- 
-
-## Plan
-
-- [ ] 
-
-## Journal
-
-> [!note]+ Réunions et entretiens
-> ![[Relations.base#Meetings]]
-
-> [!note]+ Logs
-> ![[Relations.base#Logs]]
+> [!note]+ Journal
+> ![[Relations.base#Journal par type]]
 
 > [!note]+ Notes liées
-> ![[Relations.base#Notes liées]]
+> ![[Relations.base#Notes liées hors journal]]
+
+## Notes et artéfacts
 
 
-## Décisions
+## Étapes
 
-
-## Livrables
-
-- 
+> [!abstract]+ Étapes du projet
+> ![[GTD.Etapes.base#Étapes du projet]]

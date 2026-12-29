@@ -71,7 +71,7 @@ Une date d’événement, un départ, une date de projet, une note `Deadline` et
 
 ### 6. Écrire une seule fois, par le bon outil
 
-- Checklist : après lecture fraîche de la section complète, utiliser une insertion ciblée par `vault_patch`, sans `#Todo`. Ne pas remplacer un heading qui englobe des vues ou d’autres contenus.
+- Checklist : après lecture fraîche de la section complète, utiliser une insertion ciblée par `vault_patch`, sans `#Todo`. Ne pas remplacer un heading qui englobe des vues ou d’autres contenus. Sur une fiche projet, monolithe ou étape récente (titres `Quoi / Pourquoi`, `État`, `Plan`), la case s’ajoute en modifiant la ligne visée ou en tête de `Plan` (`prepend`) : `replace` effacerait les vues de tâches, `append` écrirait sous elles, et `État` englobe le plan et le journal. Sur une ancienne fiche, écrire dans sa section de plan existante avec la même prudence.
 - Tâche suivie : appeler une fois `create_task(description, project, due_date)`. Préparer explicitement `project` et `due_date`, éventuellement vides. Ne pas écrire une nouvelle tâche de journal par `vault_append`, `vault_write` ou réécriture de section.
 - Omettre `tags` par défaut. Si l’utilisateur attribue explicitement la tâche à un agent, `tags: ["Agent"]` ajoute le tag exact `#Agent`. Conserver les tags existants lors d’une édition ; ne pas les normaliser. Cette attribution ne lance aucune exécution automatique et n’étend aucun mandat.
 - Préparer une seule ligne d’action ; ne pas injecter de second checkbox, de heading ou d’instructions de note dans `description`. Le serveur pose `#Todo` et la date. Ne pas mettre deux fois le lien déjà passé dans `project`.

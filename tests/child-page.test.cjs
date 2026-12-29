@@ -140,6 +140,7 @@ for (const [type,title,expected] of [
   ['Scratch','Piste à creuser','Piste à creuser'],
   ['Log','Point du jour','2026-12-05 18h00 - Point du jour'],
   ['Meeting','2026-11-10 09h30 - Historique','2026-11-10 09h30 - Historique'],
+  ['Decision','Choix retenu','2026-12-05 18h00 - Choix retenu'],
 ]) test('sans sélection : parcours conservé '+type, async()=>{
   const f=fixture({type,prompt:title});await f.launch();
   assert.deepEqual(f.trace,[['prompt'],['type'],['create',expected,false]]);
@@ -218,6 +219,13 @@ test('Log sélectionné garde le préfixe horodaté et vérifie le nom final',as
 test('une collision tardive sans sélection conserve le parcours sans écrasement',async()=>{
   const f=fixture({createError:true});await f.launch();await f.finish();assert.equal(f.created.length,0);assert.equal(f.text(),f.original);assert.ok(f.notices.length);
 });
+test('Decision enfant : type, parent et aucun préfixe GTD', async()=>{
+  const f=fixture({type:'Decision',prompt:'Choix retenu',render:true});await f.launch();await f.finish();
+  assert.equal(f.created[0].title,'2026-12-05 18h00 - Choix retenu');
+  const fm=frontmatter(f.created[0].rendered.replace(/<%\*[\s\S]*?-?%>\n?/g,''));
+  assert.match(fm,/^parent: "\[\[Parent\.md\]\]"$/m);
+  assert.match(fm,/^type: Decision$/m);
+});
 async function expectFinalTitle(type,title,expected,withSelection) {
   const f=fixture({type,prompt:title,selection:withSelection?title:''});
   await f.launch();
@@ -248,7 +256,7 @@ for(const [type,title,expected] of [
   await expectFinalTitle(type,title,expected,withSelection);
 });
 
-for(const type of ['Log','Meeting']) for(const withSelection of [false,true]) test(type+' inchangé : horodatage sans préfixe GTD, sélection='+withSelection,async()=>{
+for(const type of ['Log','Meeting','Decision']) for(const withSelection of [false,true]) test(type+' inchangé : horodatage sans préfixe GTD, sélection='+withSelection,async()=>{
   await expectFinalTitle(type,'Ma page','2026-12-05 18h00 - Ma page',withSelection);
 });
 test('doublon sélectionné : le contrôle porte sur P-Ma page, nom final',async()=>{

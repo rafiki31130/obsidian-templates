@@ -1,6 +1,6 @@
 <%*
-// Include commun à type_Log et type_Meeting : « YYYY-MM-DD HHhmm - », sans prompt.
-// Appelé par tp.file.include depuis type_Log et type_Meeting, APRÈS le frontmatter.
+// Include commun à type_Log, type_Meeting et type_Decision : « YYYY-MM-DD HHhmm - », sans prompt.
+// Appelé par tp.file.include depuis type_Log, type_Meeting et type_Decision, APRÈS le frontmatter.
 // Ne jamais écrire de balise fermante de Templater dans un commentaire de ce bloc.
 // (« : » est interdit dans un nom de fichier, d'où le « h » : format Templater HH[h]mm.)
 // Le titre peut ensuite être complété manuellement.

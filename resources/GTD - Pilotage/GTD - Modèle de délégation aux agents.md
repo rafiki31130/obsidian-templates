@@ -88,7 +88,7 @@ tags:
 
 **Chaque publication se rattache à une fiche hôte exacte.** Écrire un `parent` texte scalaire, par exemple `parent: "[[Nom de la fiche]]"`, jamais une liste ; ne pas multiplier les parents d’un Log pour une étape partagée. Utiliser les modèles du vault par un moyen autorisé et qualifié. Si la création ou le rendu du modèle n’est pas disponible, déclarer la publication incomplète plutôt que fabriquer une note typée brute ou annoncer sa réussite.
 
-**Vérifier le contenu publié et son accès depuis la fiche.** Contrôler le rattachement et la visibilité du Log dans Logs et du Scratch dans Notes liées selon les vues présentes. Un document final n’apparaît pas nécessairement dans Notes liées : ajouter un lien direct vers chaque livrable important dans la fiche, notamment dans `Livrables` si cette section existe. Le résultat doit rester durable et consultable sans accéder à l’espace de travail de son auteur. Ne pas confondre contenu relu, sélection par une vue et affichage dans un client.
+**Vérifier le contenu publié et son accès depuis la fiche.** Contrôler le rattachement et la visibilité du Log dans le Journal (ou dans Logs sur une ancienne fiche) et du Scratch dans Notes liées, selon les vues présentes. Un document final n’apparaît pas nécessairement dans Notes liées : ajouter un lien direct vers chaque livrable important dans la fiche, dans `Notes et artéfacts`, ou dans `Livrables` sur une ancienne fiche qui a cette section. Le résultat doit rester durable et consultable sans accéder à l’espace de travail de son auteur. Ne pas confondre contenu relu, sélection par une vue et affichage dans un client.
 
 ## Remettre sans clore à la place de l’humain
 
@@ -99,4 +99,4 @@ tags:
 - [[r_templates/CONVENTIONS#Modèle de tâches|Tâches et symboles]] et [[r_templates/CONVENTIONS#Cadrage et délégation aux agents|Cadrage et délégation]].
 - [[r_templates/resources/bases_properties/GTD/gtd_statut_projet/gtd_statut_projet|Catalogue des statuts projet]] et [[r_templates/resources/bases_properties/GTD/gtd_statut_etape/gtd_statut_etape|Catalogue des statuts étape]].
 - [[r_templates/resources/bases_properties/GTD/gtd_predecesseurs|Dépendances]] et [[r_templates/templates/type_GTD-ProjetMonolithe|Modèle du projet monolithe]].
-- [[r_templates/templates/type_Log|Modèle Log]], [[r_templates/templates/type_Scratch|Modèle Scratch]], [[r_templates/resources/bases/Relations.base#Logs|Vue Logs]] et [[r_templates/resources/bases/Relations.base#Notes liées|Vue Notes liées]].
+- [[r_templates/templates/type_Log|Modèle Log]], [[r_templates/templates/type_Scratch|Modèle Scratch]], [[r_templates/resources/bases/Relations.base#Journal par type|Vue Journal]], [[r_templates/resources/bases/Relations.base#Logs|Vue Logs]] et [[r_templates/resources/bases/Relations.base#Notes liées|Vue Notes liées]].

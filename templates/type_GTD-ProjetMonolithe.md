@@ -19,18 +19,22 @@ gtd_projet:
 > - **Le passer en projet à étapes** : dès qu'apparaissent des lots distincts, des dépendances ou plusieurs intervenants.
 > - **Ce n'est pas** : une action unique (tâche), une finition à cocher dans une checklist.
 
-## Pourquoi
+## Quoi / Pourquoi
 
 
-## Critères de fin
+### Critères de fin / hypothèses
 
 
-### Hypothèses initiales
+## État
+
+### Notes rapides / Blocages
+
+
+### Plan
 
 - [ ] 
 
-## État actuel
-
+#### Lots, tâches et échéances
 
 > [!success]+ Tâches liées
 > ![[GTD.Taches.base#Tâches de la page]]
@@ -41,32 +45,12 @@ gtd_projet:
 > [!info]+ Successeurs directs
 > ![[GTD.Etapes.base#Successeurs directs]]
 
-## Notes
+### Journal
 
-
-### Références
-
-- 
-
-## Plan
-
-- [ ] 
-
-## Journal
-
-> [!note]+ Réunions et entretiens
-> ![[Relations.base#Meetings]]
-
-> [!note]+ Logs
-> ![[Relations.base#Logs]]
+> [!note]+ Journal
+> ![[Relations.base#Journal par type]]
 
 > [!note]+ Notes liées
-> ![[Relations.base#Notes liées]]
+> ![[Relations.base#Notes liées hors journal]]
 
-
-## Décisions
-
-
-## Livrables
-
-- 
+## Notes et artéfacts

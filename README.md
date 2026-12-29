@@ -10,7 +10,7 @@
 |---|---|---|
 | Noyau GTD | 8 types GTD (raison d'être, vision, domaine, objectif, projet, projet monolithe, étape, routine), Topic, Deadline, Hub ; bases `GTD.*`, `Deadlines`, `Relations` ; pages `resources/GTD - Pilotage/` ; schémas `resources/bases_properties/Commun` et `GTD` | Indispensable |
 | Socle | Journal du jour, archivage, boutons, vue Tasks, lanceurs `templater/`, vues `scripts/`, tests `tests/` | Indispensable |
-| Notes ordinaires | Types Log, Meeting, Person, Concepts, Documentation, Procedure, Reference, etc. (`templates/type_*.md`, `properties/type/`) | Optionnel, générique |
+| Notes ordinaires | Types Log, Meeting, Decision, Person, Concepts, Documentation, Procedure, Reference, etc. (`templates/type_*.md`, `properties/type/`) | Optionnel, générique |
 | Skills agent | `skills/obsidian-notes`, `skills/obsidian-gtd-tasks` : choix de l'objet et écriture correcte par un agent | Indispensable pour un agent |
 | Module Sources (SRC) | Fiches de sources bibliographiques (livre, article, cours, film, podcast, etc.) : `templates/type_SRC-*.md`, `templates/Fiche-Source.md`, base `resources/bases/Sources.base`, schéma `resources/bases_properties/SRC/` | Optionnel : ne pas copier si inutile |
 | Module Splunk | Quatre types de fiches (application, dashboard, lookup, recherche sauvegardée) : `templates/type_Splunk*.md`, `properties/type/Splunk*.md`, base `resources/bases/Splunk.base` | Optionnel : ne pas copier si inutile |

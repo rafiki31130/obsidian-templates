@@ -162,6 +162,90 @@ views:
     sort:
       - property: file.mtime
         direction: DESC
+  - type: table
+    name: Journal par type
+    filters:
+      and:
+        - file.ext == "md"
+        - '!file.inFolder("r_templates")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - '!file.inFolder(".trash")'
+        - list(type).containsAny("Log", "Meeting", "EntretienTech", "Decision", "Incident", "Changement", "Briefing", "Journal")
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - formula.near_parent
+      - date
+      - time
+      - person
+      - topic
+    sort:
+      - property: date
+        direction: DESC
+      - property: time
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 360
+      note.date: 140
+      note.time: 80
+  - type: table
+    name: Journal chronologique
+    filters:
+      and:
+        - file.ext == "md"
+        - '!file.inFolder("r_templates")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - '!file.inFolder(".trash")'
+        - list(type).containsAny("Log", "Meeting", "EntretienTech", "Decision", "Incident", "Changement", "Briefing", "Journal")
+    order:
+      - type
+      - file.name
+      - formula.near_parent
+      - date
+      - time
+      - person
+      - topic
+    sort:
+      - property: date
+        direction: DESC
+      - property: time
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    columnSize:
+      note.type: 130
+      file.name: 360
+      note.date: 140
+      note.time: 80
+  - type: table
+    name: Notes liées hors journal
+    filters:
+      and:
+        - file.ext == "md"
+        - '!file.inFolder("pages/4. Archives")'
+        - '!file.inFolder("r_templates")'
+        - '!file.inFolder("r_wiki")'
+        - '!file.inFolder("r_knowledge_base_pro")'
+        - '!file.inFolder(".trash")'
+        - '!file.inFolder("journals")'
+        - type.isEmpty() || (!list(type).containsAny("Log", "Meeting", "EntretienTech", "Decision", "Incident", "Changement", "Briefing", "Journal", "Person") && list(type).filter(value.startsWith("GTD")).length == 0)
+    order:
+      - file.name
+      - formula.near_parent
+      - type
+      - topic
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      file.name: 360
 formulas:
   near_parent: if(list(parent).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(parent).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_etape).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_routine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_projet).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_objectif).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_domaine).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_vision).filter(value && value != file.asLink() && value != link(file.path)), if(list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)).length > 0, list(gtd_raison_detre).filter(value && value != file.asLink() && value != link(file.path)), null))))))))
 properties:
