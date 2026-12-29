@@ -79,7 +79,10 @@ test('Page-DynHierarchy n’ajoute pas de second titre Notes', () => {
   assert.ok(!hasNotes.test('### Notes rapides / Blocages\n'));
 });
 
-test('type_Decision est la copie de type_Log au type près', () => {
-  assert.equal(read('templates/type_Decision.md'), read('templates/type_Log.md').replace('type: Log\n', 'type: Decision\n'));
+test('type_Decision est la copie de type_Log au type et à la garde près', () => {
+  const guard = 'if (tp.config.target_file.path.startsWith("r_templates/")) throw new Error("Modèle laissé intact."); ';
+  assert.equal(read('templates/type_Decision.md'), read('templates/type_Log.md')
+    .replace('type: Log\n', 'type: Decision\n')
+    .replace('<%* await', `<%* ${guard}await`));
   assert.match(read('properties/type/Decision.md'), /^---\ntype: Decision\n---\n/);
 });
