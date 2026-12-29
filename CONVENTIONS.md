@@ -390,7 +390,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `GTD.Objectifs.base` | *Objectifs actifs du domaine* | objectif `2.actif`, lien direct `gtd_domaine`, hors archives | Domaine ; Objectifs du domaine reste accessible pour les autres états |
 | `GTD.Projets.base` | *Projets de l'objectif* | projets et monolithes contributifs par `gtd_objectif`, états historiques conservés | Objectif |
 | `GTD.Projets.base` | *Projets engagés du domaine* | Projet ou ProjetMonolithe en `2.actif`, lien exact `gtd_domaine` OU `topic` ; les deux colonnes sont visibles, hors archives | Domaine ; Projets du domaine reste accessible pour les autres états |
-| `GTD.Etapes.base` | *Étapes du projet* | étapes rattachées au projet, kanban par statut ; avancement et validation restent distincts | Projet seulement, jamais ProjetMonolithe |
+| `GTD.Etapes.base` | *Étapes du projet - tableau* | étapes rattachées au projet, tableau groupé par statut ; avancement et validation restent distincts ; le kanban *Étapes du projet* reste au sélecteur | Projet seulement, jamais ProjetMonolithe |
 | `GTD.Etapes.base` | *Successeurs directs* | Étape ou ProjetMonolithe non clos, non archivé, dont `gtd_predecesseurs` cite la page ; hors soi | Étape et ProjetMonolithe ; information de contexte, pas une alerte |
 | `GTD.Taches.base` | *Tâches de la page* | fiches `GTD-Tache` référençant la page par `gtd_domaine`, `gtd_projet`, `gtd_etape`, `gtd_routine`, `parent` ou `topic`, tri `gtd_echeance` | Domaine, Projet, ProjetMonolithe, Étape et Routine ; rattachement direct, sans remontée indirecte |
 | `GTD.Taches.base` | *Tâches actives (tout)* | toutes les fiches ouvertes (`1.a_faire`, `2.en_cours`, `3.en_attente`), toutes colonnes dont le parent proche et les champs de rattachement éditables, tri statut puis `gtd_echeance` | note de dossier `GTD.Taches` ; vue de travail exhaustive |
@@ -462,10 +462,9 @@ Deux formes de fiche Projet, ProjetMonolithe et Étape coexistent. Les titres pr
 
 - `## Quoi / Pourquoi`, puis `### Critères de fin / hypothèses` : le résultat visé.
 - `## État`, puis `### Notes rapides / Blocages` : où on en est et ce qui bloque.
-- `### Plan` : la route. Checklist locale ordonnée, détails en sous-cases indentées. Le plan se met à jour, il ne s'empile pas. Les vues de tâches et d'échéances suivent sous `#### Lots, tâches et échéances`.
+- `### Plan` : la route. Checklist locale ordonnée, détails en sous-cases indentées. Le plan se met à jour, il ne s'empile pas. Les vues de tâches et d'échéances suivent sous `#### Lots, tâches et échéances`, puis, sur un projet seulement, les étapes en tableau.
 - `### Journal` : vue *Journal par type* des notes horodatées rattachées (Log, Meeting, Decision…), puis les notes liées.
 - `## Notes et artéfacts` : texte libre, références et liens vers les livrables.
-- `## Étapes` (projet seulement).
 - **Décision** : une note `Decision` rattachée par `parent`. Une décision remplacée est conservée et renvoie à la nouvelle.
 
 **Ancienne fiche** (décision du 18/12/2026, toujours valable pour elle).
@@ -578,7 +577,7 @@ Une dépendance est satisfaite quand le prédécesseur est `8.terminee`. Les aba
 
 Le statut d’étape `6.delegue` signifie délégué à une autre personne, de manière implicite. `5.delegation_agent` reste réservé aux agents. Les deux délégations comptent dans la charge en cours et nécessitent un projet parent actif. Aucun statut de délégation humaine n’est ajouté aux projets ; les statuts historiques sont conservés.
 
-La vue `Étapes du projet` de `GTD.Etapes.base` est un kanban par statut d’étape, avec le même filtre de rattachement au projet courant. L’ancienne vue reste disponible sous `Étapes du projet — tableau`. Les dépendances restent visibles sans masquer automatiquement les cartes bloquées.
+Le modèle de fiche Projet intègre la vue `Étapes du projet - tableau` de `GTD.Etapes.base`, un tableau groupé par statut d’étape, sous les deadlines rattachées. La vue `Étapes du projet`, un kanban par statut avec le même filtre de rattachement au projet courant, reste au sélecteur. Les dépendances restent visibles sans masquer automatiquement les cartes bloquées.
 
 ## Création GTD depuis une sélection
 La commande unique `Script-CreateChildPage` crée désormais toute page enfant par le parcours décrit dans [[CONVENTIONS#Créer une page enfant sans `Parent @` dans son titre]]. Avec une sélection, son texte nettoyé donne directement le nom ; sans sélection, le titre est demandé comme avant. Le type reste choisi explicitement. Les champs et statuts initiaux sont ceux du modèle sélectionné ; `parent` désigne la page de départ. Quand le type choisi et le type de la note de départ sont tous deux GTD et forment un couple de la table ci-dessous, la propriété GTD correspondante de l’enfant reprend aussi le lien vers la note de départ (`- "[[Nom]]"`, en liste, sans retirer l’auto-lien du modèle ni créer de doublon). Table (enfant ← type de la source : propriété) : Étape ← Projet ou Monolithe : `gtd_projet` ; Projet et Monolithe ← Objectif : `gtd_objectif`, ← Domaine : `gtd_domaine` ; Objectif ← Vision : `gtd_vision`, ← Domaine : `gtd_domaine` ; Domaine ← Vision : `gtd_vision`, ← Raison d’être : `gtd_raison_detre` ; Vision ← Raison d’être : `gtd_raison_detre` ; Routine ← Domaine : `gtd_domaine` ; Tâche ← Projet ou Monolithe : `gtd_projet`, ← Étape : `gtd_etape`, ← Domaine : `gtd_domaine`, ← Routine : `gtd_routine`. Hors table, ou si la source n’est pas GTD, aucun rattachement métier n’est déduit.

@@ -50,6 +50,22 @@ for (const type of fiches) test(`${type} : un seul titre Notes, une seule liste 
   for (const match of text.matchAll(/!\[\[Relations\.base#([^\]]+)\]\]/g)) view(match[1]);
   assert.doesNotMatch(text, /%%/);
   assert.equal(/GTD\.Etapes\.base#Étapes du projet/.test(text), type === 'GTD-Projet');
+  assert.doesNotMatch(text, /^#+ Étapes\s*$/m);
+});
+
+test('GTD-Projet : étapes en tableau, après les Deadlines et avant le Journal', () => {
+  const text = read('templates/type_GTD-Projet.md');
+  assert.ok(text.includes([
+    '> [!info]+ Deadlines rattachées',
+    '> ![[Deadlines.base#Rattachées à la page]]',
+    '',
+    '> [!abstract]+ Étapes du projet',
+    '> ![[GTD.Etapes.base#Étapes du projet - tableau]]',
+    '',
+    '### Journal',
+  ].join('\n')));
+  assert.deepEqual(text.match(/GTD\.Etapes\.base#[^\]]+/g), ['GTD.Etapes.base#Étapes du projet - tableau']);
+  assert.match(read('resources/bases/GTD.Etapes.base'), /- type: table\n {4}name: Étapes du projet - tableau\n/);
 });
 
 test('Page-DynHierarchy n’ajoute pas de second titre Notes', () => {

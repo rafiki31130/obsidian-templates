@@ -40,6 +40,9 @@ gtd_projet:
 > [!info]+ Deadlines rattachées
 > ![[Deadlines.base#Rattachées à la page]]
 
+> [!abstract]+ Étapes du projet
+> ![[GTD.Etapes.base#Étapes du projet - tableau]]
+
 ### Journal
 
 > [!note]+ Journal
@@ -49,9 +52,3 @@ gtd_projet:
 > ![[Relations.base#Notes liées hors journal]]
 
 ## Notes et artéfacts
-
-
-## Étapes
-
-> [!abstract]+ Étapes du projet
-> ![[GTD.Etapes.base#Étapes du projet]]
