@@ -81,7 +81,7 @@ const gtdPrefixes = {
 // Respecter tout préfixe majuscule existant, même différent de celui du type choisi.
 if (gtdPrefixes[type] && !/^[A-Z]+-/.test(title)) title = gtdPrefixes[type] + title;
 // Créer directement sous le nom final : le type n'a pas à renommer une note déjà créée.
-if ((type === "type_Log" || type === "type_Meeting") && !/^\d{4}-\d{2}-\d{2} \d{2}h\d{2} -(?: |$)/.test(title)) {
+if (["type_Log", "type_Meeting", "type_Decision"].includes(type) && !/^\d{4}-\d{2}-\d{2} \d{2}h\d{2} -(?: |$)/.test(title)) {
   title = `${tp.date.now("YYYY-MM-DD HH[h]mm")} - ${title}`;
 }
 

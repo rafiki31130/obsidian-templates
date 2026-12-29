@@ -122,7 +122,8 @@ il n'admet que les substitutions décrites dans sa description, et refuse le res
 Exception, où le frontmatter s'écrit à la main **en recopiant le template de type**
 (`r_templates/templates/type_*.md`) et les valeurs de `r_templates/properties/` ou de
 `r_templates/resources/bases_properties/`, pour un objet qu'aucun outil métier ne crée : la
-**Page Topic** (cf. [Page Topic](#page-topic)).
+**Page Topic** (cf. [Page Topic](#page-topic)), et la note **Decision** (cf.
+[Page projet](#page-projet)).
 
 Quel que soit l'outil, la **première ligne du corps reste vide** après le `---` de fermeture :
 le curseur s'y place à l'ouverture et masquerait sinon le premier callout.
@@ -191,7 +192,7 @@ identifiable. Une finition unitaire (poser une prise, changer un joint de porte)
 de checklist dans le `Reste à faire` du Topic concerné, pas un projet.
 
 **Structure du corps** — le corps type (projets, étapes, domaines et Topics) enchaîne, après la
-ligne vide : `` `button-applytype` `button-archive` ``, les vues de bases natives (`GTD.Taches.base#Tâches de la page`, `Relations.base`, etc.), puis `## Notes`.
+ligne vide : `` `button-applytype` `button-archive` ``, les vues de bases natives (`GTD.Taches.base#Tâches de la page`, `Relations.base`, etc.), puis `## Notes`. Les fiches projet, monolithe et étape récentes ont leurs propres titres (voir ci-dessous).
 Recopie-les d'une page existante ou du modèle `r_templates/templates/type_*.md` quand tu écris un corps à la main. Au-delà, le corps est
 libre : n'impose pas un canevas, lis les headings existants avec
 `vault_get_document_map` et écris dans la section qui convient. Si aucune ne convient, crée un
@@ -204,9 +205,24 @@ pour cette cible, ce qui corrige le bug d'insertion du plugin natif v4.1.0.
 **Mettre à jour les propriétés** — `patch_frontmatter(path, {gtd_statut_projet: "2.actif"})`, jamais
 `vault_patch(target_type="frontmatter")` ni une réécriture complète. Le merge est idempotent.
 
-**Granularité** — les décisions s'empilent (`append`), l'état d'avancement se remplace
-(`replace`). Un avancement empilé devient un journal et perd sa fonction de réponse à « où
-j'en suis ».
+**Deux formes de fiche** (projet, monolithe, étape) — reconnais-la aux titres renvoyés par
+`vault_get_document_map`, pas à sa date :
+
+| Besoin | Nouvelle fiche | Ancienne fiche |
+|---|---|---|
+| État ou blocage | `Notes rapides / Blocages` ; ne remplace jamais `État` | section d'état ou `Blocage` existante |
+| Plan | sous `Plan` : modifie la ligne visée ou insère en tête (`prepend`) ; ni `replace` ni `append`, qui écrirait sous les vues | section `Plan` existante, même prudence si elle contient des vues |
+| Jalon | note `Log` rattachée ; une entrée écrite dans la fiche prend un titre `####` (`###` fermerait le `Journal`) | entrée `### <date> : <objet>` en tête de `Journal` |
+| Décision | note `Decision` rattachée par `parent` | une ligne dans la section de décisions, si elle existe |
+| Livrable | lien dans `Notes et artéfacts` | `Livrables`, si elle existe |
+
+`create_from_template` ne crée pas le type `Decision` : écris la note par `vault_write` avec le
+frontmatter recopié de `r_templates/templates/type_Decision.md`, sous un nom
+`YYYY-MM-DD HHhmm - <objet>.md`, sans le bloc Templater.
+
+**Granularité** — l'état d'avancement se remplace (`replace`), sur la seule section d'état qui ne
+contient ni plan ni vues. Un avancement empilé devient un journal et perd sa fonction de réponse
+à « où j'en suis ».
 
 **Lire** — `get_active_projects` pour les projets `2.actif`, `base_query_view` sur
 `GTD.Taches.base` (vue `Tâches de la page`, avec `context_path` = la fiche du projet) pour ses

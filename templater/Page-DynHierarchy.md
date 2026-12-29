@@ -98,7 +98,7 @@ const hasTaskView = /GTD\.Taches\.base|r_templates\/scripts\/related-tasks/.test
 const taskFallback = !typedViews.includes(typeName) && !hasTaskView
   ? '> [!success]+ Tâches liées\n> ![[GTD.Taches.base#Tâches de la page]]\n\n'
   : "";
-const hasNotes = /^## Notes\s*$/m.test(bodyOut);
+const hasNotes = /^## Notes(?: et artéfacts)?\s*$/m.test(bodyOut);
 const pageTail = bodyOut + (hasNotes ? "" : "## Notes\n\n") + (cursorPlaced ? "" : cursor);
 
 %>

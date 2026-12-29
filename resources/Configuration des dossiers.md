@@ -14,7 +14,7 @@ type: Documentation
 | Notes libres | `pages/` | Notes, projets et Topics. Seul périmètre du contrôle « Pages sans Topic ni parent ». |
 | Archives | `pages/4. Archives/` | Sous-dossier exclu des vues actives. |
 | Dossier de projets par défaut | `pages/1. Projets/` | Destination d'une étape sans dossier de projet, pour un agent qui écrit hors Obsidian. |
-| Journaux | `journals/` | Notes quotidiennes `YYYY-MM-DD.md`, sans frontmatter. Source de l'Inbox des tâches. |
+| Journaux | `journals/` | Notes quotidiennes `YYYY-MM-DD.md`, sans frontmatter. Source de l'Inbox des tâches ; exclues de *Notes liées hors journal*. |
 | Notes éphémères | `fleeting/` | Créées par `Inline-FleetingNote`. |
 | Collections | `bases/` | Fiches des collections (par exemple `bases/GTD.Projets/`). |
 | Briefings | `briefings/` | Source de tâches facultative, lue par `task-contexts.js`. |
@@ -44,6 +44,7 @@ type: Documentation
 
 - `pages/4. Archives`, `archived`, `r_templates`, `r_wiki`, `r_knowledge_base_pro`, `.trash`, selon le fichier : `Deadlines`, `GTD.Domaines`, `GTD.Etapes`, `GTD.Inbox`, `GTD.Objectifs`, `GTD.Projets`, `GTD.ProjetsMonolithes`, `GTD.RaisonsDetre`, `GTD.Routines`, `GTD.Topics`, `GTD.Visions`, `Relations` et `🛠️Projets`.
 - `pages`, `bases`, `fleeting`, `journals` : `GTD.Inbox.base` (périmètre de tri).
+- `journals` : `Relations.base` (exclusion dans *Notes liées hors journal*).
 
 **Pages et modèles.**
 

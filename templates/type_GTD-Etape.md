@@ -15,15 +15,22 @@ topic: []
 > - **Ce n'est pas** : une simple action (to-do), un thème de notes, le projet entier.
 > - **Statuts** : `7.validation` = produit, en attente de ta validation ; seul `8.terminee` lève une dépendance.
 
-
-## Blocage
-
-
-## Objectifs
+## Quoi / Pourquoi
 
 
-## Plan
+### Critères de fin / hypothèses
+
+
+## État
+
+### Notes rapides / Blocages
+
+
+### Plan
+
 - [ ] 
+
+#### Lots, tâches et échéances
 
 > [!success]+ Tâches liées
 > ![[GTD.Taches.base#Tâches de la page]]
@@ -34,21 +41,12 @@ topic: []
 > [!info]+ Successeurs directs
 > ![[GTD.Etapes.base#Successeurs directs]]
 
-## Décisions
-- 
+### Journal
 
-## Journal
-
-> [!note]+ Réunions et entretiens
-> ![[Relations.base#Meetings]]
-
-> [!note]+ Logs
-> ![[Relations.base#Logs]]
+> [!note]+ Journal
+> ![[Relations.base#Journal par type]]
 
 > [!note]+ Notes liées
-> ![[Relations.base#Notes liées]]
+> ![[Relations.base#Notes liées hors journal]]
 
-## Scratch
-- 
-
-
+## Notes et artéfacts

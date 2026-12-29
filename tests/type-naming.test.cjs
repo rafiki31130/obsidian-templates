@@ -76,7 +76,7 @@ const frontmatterOf = (type) =>
   `---\nparent: null\ntype: ${type}\ndate: '[[{{date:YYYY-MM-DD}}]]'\ntime: '{{time:HH[h]mm}}'\ntopic: []\nperson: null\nrating: null\n` +
   `gtd_domaine: []\ngtd_projet: []\ngtd_etape: []\ngtd_routine: []\ntags: null\n---\n`;
 
-for (const type of ["Log", "Meeting"]) {
+for (const type of ["Log", "Meeting", "Decision"]) {
   test(`${type} : le template appelle l'include après le frontmatter`, async () => {
     const result = await applyType(type);
     const frontmatter = frontmatterOf(type);
