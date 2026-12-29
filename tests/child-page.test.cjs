@@ -337,7 +337,7 @@ test('GTD : titre source avec apostrophe et accent, avec sélection', async () =
 });
 test('GTD : source non GTD ou sans type, rendu strictement inchangé', async () => {
   const ref = await childFrom('GTD-Etape', undefined);
-  for (const sourceType of ['Topic', 'Pensées', 'Log']) {
+  for (const sourceType of ['Topic', 'Idée', 'Log']) {
     const {fm} = await childFrom('GTD-Etape', sourceType);
     assert.equal(fm, ref.fm);
   }

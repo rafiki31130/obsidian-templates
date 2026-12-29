@@ -73,7 +73,7 @@ Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/
 
 Le domaine d’un Topic est facultatif ; conserver son `parent` direct et son éventuel `gtd_domaine`. L’auto-topic n’est pas une preuve de rattachement à un domaine. Les Topics ne comptent ni au Sprint ni dans la charge.
 
-Le formalisme GTD est limité aux neuf types du [[r_templates/resources/bases_properties/GTD/type/type|catalogue des types GTD]]. `GTD-Tache` en est l’exception explicite, décrite ci-dessus. Les notes ordinaires (Log, Meeting, Pensées, fleeting…) utilisent librement `parent` et `relations`, sans obligation de lien ou workflow GTD. Leurs anciens liens GTD restent préservés, sans règle de multirattachement GTD sur ces notes.
+Le formalisme GTD est limité aux neuf types du [[r_templates/resources/bases_properties/GTD/type/type|catalogue des types GTD]]. `GTD-Tache` en est l’exception explicite, décrite ci-dessus. Les notes ordinaires (Log, Meeting, Idée, fleeting…) utilisent librement `parent` et `relations`, sans obligation de lien ou workflow GTD. Leurs anciens liens GTD restent préservés, sans règle de multirattachement GTD sur ces notes.
 
 Un `GTD-Domaine` se rattache à au moins une vision (`gtd_vision`) **ou** une raison d’être (`gtd_raison_detre`). Son auto-lien `gtd_domaine` et son auto-parent ne satisfont pas ce rattachement supérieur.
 

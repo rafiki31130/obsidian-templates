@@ -101,7 +101,7 @@ parent: "[[Nom exact du parent]]"
 
 **`Topic` et `Deadline` restent hors GTD.** Un Topic organise un sujet ; son domaine est facultatif. Une Deadline représente une contrainte datée externe avec son propre modèle, sans statut ni workflow GTD. Préserver un éventuel `gtd_domaine` légitime sur ces objets. Ne pas fusionner Deadlines, `gtd_echeance` et dates Tasks dans un échéancier implicite.
 
-**Les notes ordinaires gardent leur souplesse.** Sous `pages/`, hors archives, hubs et notes techniques, le minimum documentaire est `topic` OU `parent` renseigné ; `relations` seul ne suffit pas. Hors de ce périmètre, ne pas imposer ce minimum. Aucun lien GTD ni rattachement métier unique n'est exigé d'un Log, Meeting, source, pensée, référence ou fleeting. Conserver leurs liens utiles et leurs parents.
+**Les notes ordinaires gardent leur souplesse.** Sous `pages/`, hors archives, hubs et notes techniques, le minimum documentaire est `topic` OU `parent` renseigné ; `relations` seul ne suffit pas. Hors de ce périmètre, ne pas imposer ce minimum. Aucun lien GTD ni rattachement métier unique n'est exigé d'un Log, Meeting, source, idée, référence ou fleeting. Conserver leurs liens utiles et leurs parents.
 
 **Le type exact `hub` est réservé aux accueils de dossiers de bases.** Ne pas l'appliquer à un sujet ou un projet. Les types des autres collections, les listes `#list/`, les checklists locales et les pièces jointes ne sont pas reclassés en bloc. L'Inbox reste une vue de tri, pas un nouveau dossier ni une instruction de classement automatique.
 

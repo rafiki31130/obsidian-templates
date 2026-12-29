@@ -11,7 +11,7 @@ L’Inbox est une vue de tri, pas un dossier de capture. Les tâches rapides res
 
 - **Sous `pages/`, hors archives, hubs et notes techniques** : minimum `topic` **OU** `parent` renseigné. Une note qui a un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne suffit pas.**
 - **Hors `pages/`**, notamment `fleeting/`, `bases/`, `briefings/` et `journals/` : cette obligation de rattachement minimum ne s’applique pas.
-- **Note ordinaire, Log, Meeting, Pensées ou fleeting** : aucun formalisme GTD ni règle de multirattachement GTD ne s’applique. Préserver les anciens liens, les parents et les relations sans migration destructive ni rattachement inventé.
+- **Note ordinaire, Log, Meeting, Idée ou fleeting** : aucun formalisme GTD ni règle de multirattachement GTD ne s’applique. Préserver les anciens liens, les parents et les relations sans migration destructive ni rattachement inventé.
 - **Objet GTD** : compléter indépendamment les propriétés et l’ascendant attendus de son type. L’auto-parent satisfait la présence générique mais n’est jamais une preuve d’ascendant GTD.
 - **Topics** : le type `Topic` reste transversal et hors GTD ; son domaine est facultatif. Chaque `GTD-Domaine` joue aussi systématiquement le rôle Topic, avec son propre lien dans `topic`, sans double typage.
 - **Action** : tâche `#Todo` avec le lien utile ; les checklists locales restent dans leur note. L’archivage relève d’une décision, pas d’une disparition automatique de l’Inbox.
