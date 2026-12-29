@@ -129,7 +129,7 @@ views:
         - '!file.inFolder("r_wiki")'
         - '!file.inFolder("r_knowledge_base_pro")'
         - '!file.inFolder(".trash")'
-        - type == "Pensées"
+        - type == "Idée"
     order:
       - file.name
       - formula.near_parent

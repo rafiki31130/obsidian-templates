@@ -41,7 +41,7 @@ DB_SRC_statut     : 1.a_consulter · 2.en_cours · 8.termine · 9.abandonne · 3
 DB_SRC_debut/fin  : période de consultation (lecture, visionnage, suivi)
 DB_SRC_note       : 1 à 7 (échelle Kepano : 7 exceptionnel … 1 à fuir)
 topic             : liste commune de liens vers les Topics pertinents, sans sujet artificiel ; sous pages/, topic OU parent suffit ; hors pages/, les deux sont facultatifs
-Notes dérivées (pensées, concepts, synthèses) : parent facultatif vers "[[<cette fiche>]]" pour exprimer la filiation ; relations facultatives pour les liens transversaux. Aucun rattachement GTD requis.
+Notes dérivées (idées, concepts, synthèses) : parent facultatif vers "[[<cette fiche>]]" pour exprimer la filiation ; relations facultatives pour les liens transversaux. Aucun rattachement GTD requis.
 Références : [[r_templates/properties/type/Topic|Type Topic]] · [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]].
 %%
 

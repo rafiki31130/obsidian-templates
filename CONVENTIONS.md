@@ -39,7 +39,7 @@ L’Inbox est une **vue de tri**, [[GTD - Inbox]], pas un dossier de capture. Le
 
 Sous `pages/`, hors archives, hubs et notes techniques, le rattachement minimum est **`topic` OU `parent` renseigné**. Une note avec un parent n’a pas besoin d’un Topic additionnel. **`relations` seul ne satisfait pas ce critère.** Hors `pages/`, notamment dans `fleeting/`, `bases/`, `briefings/` et `journals/`, cette obligation de rattachement minimum ne s’applique pas.
 
-Une note ordinaire (Log, Meeting, Pensées, fleeting…) utilise librement `parent` et `relations`, sans formalisme GTD obligatoire. Préserver ses anciens liens `gtd_*`, sans migration destructive ni règle de multirattachement GTD sur ces notes. Ne pas inventer de Topic ou de parent pour faire sortir une note du tri.
+Une note ordinaire (Log, Meeting, Idée, fleeting…) utilise librement `parent` et `relations`, sans formalisme GTD obligatoire. Préserver ses anciens liens `gtd_*`, sans migration destructive ni règle de multirattachement GTD sur ces notes. Ne pas inventer de Topic ou de parent pour faire sortir une note du tri.
 
 Pour les huit types GTD, le rattachement structurel reste propre au type : Vision → `gtd_raison_detre` ; Domaine → `gtd_vision` **ou** `gtd_raison_detre` ; Objectif → `gtd_vision` ou `gtd_domaine` ; Projet/Monolithe → `gtd_objectif` ou `gtd_domaine` ; Étape → `gtd_projet` ; Routine → `gtd_domaine`. La raison d’être est racine.
 
@@ -350,8 +350,8 @@ Bouton `button-addjournal` (« Add to journal », présent sur les pages enfant 
 Un template `templates/type_<Type>.md` par type ; sa fiche décrit les mêmes propriétés et le même corps (les deux restent alignés). Les types codifiés GTD (et ceux d’une famille optionnelle ajoutée) sont documentés sous `r_templates/resources/bases_properties/<Schéma>/type/` ; les types hors de ces familles, dont `Topic`, restent sous `properties/type/`. Principe : **structurer juste assez**. Chaque type ne porte que les propriétés qui servent une vue ou une recherche :
 
 - `topic:` liste de liens vers des fiches `Topic` ou `GTD-Domaine` jouant aussi ce rôle. Sous `pages/`, hors archives, hubs et notes techniques, le minimum est `topic` OU `parent` ; un parent dispense de Topic additionnel et `relations` seul ne suffit pas. Hors `pages/`, cette obligation ne s’applique pas ; définition unique : [[r_templates/resources/bases_properties/Commun/topic|topic]] ;
-- `parent:` lien direct facultatif vers le projet, dossier logique, système ou application de rattachement ; ne pas recopier une chaîne d’ascendants. Proposé sur Changement, Deadline, Decision, Documentation, Concepts, EntretienTech, Etude, Idee, Incident, Learning, Log, Meeting, Memento, Procedure, Projet, Reference et Scratch. Les types autonomes (Briefing, Journal, Pensées, Person et Topic) ne proposent pas ce champ par défaut ; il peut être renseigné si la note est explicitement créée comme enfant. La création ordinaire ne reprend jamais automatiquement la page active ; elle conserve la convention `Parent @ Enfant`.
-- `date: "[[YYYY-MM-DD]]"` (lien vers le journal du jour) sur les types datés : Briefing, Changement, Decision, EntretienTech, Incident, Journal, Log, Meeting, Pensées, Scratch ;
+- `parent:` lien direct facultatif vers le projet, dossier logique, système ou application de rattachement ; ne pas recopier une chaîne d’ascendants. Proposé sur Changement, Deadline, Decision, Documentation, Concepts, EntretienTech, Etude, Incident, Learning, Log, Meeting, Memento, Procedure, Projet, Reference et Scratch. Les types autonomes (Briefing, Journal, Idée, Person et Topic) ne proposent pas ce champ par défaut ; il peut être renseigné si la note est explicitement créée comme enfant. La création ordinaire ne reprend jamais automatiquement la page active ; elle conserve la convention `Parent @ Enfant`.
+- `date: "[[YYYY-MM-DD]]"` (lien vers le journal du jour) sur les types datés : Briefing, Changement, Decision, EntretienTech, Incident, Journal, Log, Meeting, Idée, Scratch ;
 - `person:` (liens) seulement là où il y a des interlocuteurs : Meeting, EntretienTech (et Person, qui se référence elle-même) ;
 - propriétés propres : Deadline (`next_due`, `recurrence`, `notice_days`, `action`), Projet historique (`statut`, `relations`), Learning (`rating` de 1 à 7), Person (`Anniversaire`).
 
@@ -373,7 +373,7 @@ Comme dans le système de Kepano, les pages affichent les notes connexes par des
 | `Relations.base` | *All* (défaut) | notes pointant vers la page par les propriétés relationnelles, dont `parent`, `topic`, `relations`, `person`, `date` et les liens `gtd_*` ; fiche courante exclue | hub (dossiers de bases), Person (Liens), journal du jour ; accès historique conservé |
 | `Relations.base` | *Meetings* | Meeting et EntretienTech, tri date décroissante ; vue réutilisée telle quelle | Person (Rencontres), Topic, Domaine ; fiches Projet, ProjetMonolithe et Étape créées avant la vue *Journal par type* |
 | `Relations.base` | *Logs* | Log seul, tri date décroissante | Routine ; fiches Projet, ProjetMonolithe et Étape créées avant la vue *Journal par type* |
-| `Relations.base` | *Réflexions* | Pensées | RaisonDetre, Vision, Domaine |
+| `Relations.base` | *Réflexions* | Idée | RaisonDetre, Vision, Domaine |
 | `Relations.base` | *Knowledge* | Concepts, Documentation, Procedure, Reference, Memento, Etude, Learning | Topic et Domaine, sous le titre Connaissances |
 | `Relations.base` | *Ops* | Incident, Changement et Log ; vue historique conservée | Topic uniquement ; pas de seconde vue Logs sur Topic |
 | `Relations.base` | *Notes liées* | reste des supports, notes sans type comprises ; exclut seulement Meeting, EntretienTech et Log (déjà couverts par leurs vues), tout type commençant par `GTD` et Person ; plus de liste énumérée de types à maintenir | Topic et types GTD hors Projet, ProjetMonolithe et Étape ; fiches de ces trois types créées avant le Journal |
@@ -617,7 +617,7 @@ Les contrôles structurels GTD restent indépendants : un objet GTD dans `bases/
 
 Le domaine d’un Topic est **facultatif**. Son organisation peut utiliser un `parent` direct ; conserver les parents existants et un éventuel `gtd_domaine`, sans exiger ce dernier. L’auto-topic identifie la fiche mais n’est pas un rattachement à un domaine. L’absence de domaine n’est pas une incohérence GTD sur un Topic. La vue « Sans domaine », si conservée, reste une exploration facultative.
 
-`topic` ne remplace ni un parent direct ni les liens GTD propres aux objets d’action. Il n’impose pas de lien GTD aux Log, Meeting, Pensées ou fleeting. Un Topic n’a pas de workflow d’action, ne compte ni au Sprint, ni dans la charge, ni comme engagement actif d’un domaine.
+`topic` ne remplace ni un parent direct ni les liens GTD propres aux objets d’action. Il n’impose pas de lien GTD aux Log, Meeting, Idée ou fleeting. Un Topic n’a pas de workflow d’action, ne compte ni au Sprint, ni dans la charge, ni comme engagement actif d’un domaine.
 
 Références canoniques : [[r_templates/properties/type/Topic|Type Topic]] et [[r_templates/resources/bases_properties/Commun/topic|Propriété topic]]. Restaurer la clé en conservant l’union des liens ; préserver les anciennes cibles vers des domaines sans retyper ou dupliquer ces domaines.
 
