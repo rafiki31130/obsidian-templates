@@ -10,9 +10,9 @@ const executionBlock = /<%\*([\s\S]*?)(-)?%>(\n)?/g;
 
 // Test local : les API Obsidian/Templater sont simulées, aucun vault n'est touché.
 // tp.file.include("[[Nom]]") lit templater/Nom.md et exécute ses blocs.
-async function applyType(type, { title = "Sans titre", frontmatter = {}, renameError } = {}) {
-  const file = { basename: title };
-  const result = { prompts: [], renames: [], notices: [], includes: [], frontmatter: { ...frontmatter } };
+async function applyType(type, { title = "Sans titre", path: filePath = `pages/${title}.md`, frontmatter = {}, renameError, trace = {} } = {}) {
+  const file = { basename: title, path: filePath };
+  const result = Object.assign(trace, { prompts: [], renames: [], notices: [], includes: [], frontmatter: { ...frontmatter } });
   const tp = {
     config: { target_file: file },
     system: {
@@ -146,6 +146,23 @@ for (const type of ["Log", "Meeting", "Decision"]) {
     } else {
       assert.equal(body.trim(), "");
     }
+  });
+}
+
+// Templater exécute aussi un fichier neuf reçu par synchronisation et ne le réécrit que si le
+// rendu aboutit : l'include doit donc échouer, pas seulement s'abstenir de renommer.
+for (const [type, title, filePath] of [
+  ["Log", "type_Log", "r_templates/templates/type_Log.md"],
+  ["Meeting", "type_Meeting", "r_templates/templates/type_Meeting.md"],
+  ["Log", "type_Log 1", "ailleurs/type_Log 1.md"],
+  ["Log", "CONVENTIONS", "r_templates/CONVENTIONS.md"],
+]) {
+  test(`${filePath} : le rendu est abandonné, rien n'est renommé ni modifié`, async () => {
+    const trace = {};
+    await assert.rejects(applyType(type, { title, path: filePath, trace }), /laissé intact/);
+    assert.deepEqual(trace.renames, []);
+    assert.deepEqual(trace.frontmatter, {});
+    assert.deepEqual(trace.notices, []);
   });
 }
 
