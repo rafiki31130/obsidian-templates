@@ -12,3 +12,4 @@ gtd_etape: []
 gtd_routine: []
 tags: null
 ---
+<%* await tp.file.include("[[Inc-TimestampRename]]") -%>
