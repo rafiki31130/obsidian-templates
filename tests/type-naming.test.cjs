@@ -10,9 +10,9 @@ const executionBlock = /<%\*([\s\S]*?)(-)?%>(\n)?/g;
 
 // Test local : les API Obsidian/Templater sont simulées, aucun vault n'est touché.
 // tp.file.include("[[Nom]]") lit templater/Nom.md et exécute ses blocs.
-async function applyType(type, { title = "Sans titre", frontmatter = {}, renameError } = {}) {
-  const file = { basename: title };
-  const result = { prompts: [], renames: [], notices: [], includes: [], frontmatter: { ...frontmatter } };
+async function applyType(type, { title = "Sans titre", path: filePath = `pages/${title}.md`, frontmatter = {}, renameError, trace = {}, includeFilter = (source) => source } = {}) {
+  const file = { basename: title, path: filePath };
+  const result = Object.assign(trace, { prompts: [], renames: [], notices: [], includes: [], frontmatter: { ...frontmatter } });
   const tp = {
     config: { target_file: file },
     system: {
@@ -38,7 +38,7 @@ async function applyType(type, { title = "Sans titre", frontmatter = {}, renameE
         assert.ok(name, `lien d'include invalide : ${link}`);
         result.includes.push(name);
         const source = await fs.readFile(path.join(root, "templater", `${name}.md`), "utf8");
-        return render(source);
+        return render(includeFilter(source));
       },
     },
   };
@@ -76,12 +76,16 @@ const frontmatterOf = (type) =>
   `---\nparent: null\ntype: ${type}\ndate: '[[{{date:YYYY-MM-DD}}]]'\ntime: '{{time:HH[h]mm}}'\ntopic: []\nperson: null\nrating: null\n` +
   `gtd_domaine: []\ngtd_projet: []\ngtd_etape: []\ngtd_routine: []\ntags: null\n---\n`;
 
+// Decision porte sa propre garde : il peut arriver sur un appareil avant le nouvel include.
+const decisionGuard = 'if (tp.config.target_file.path.startsWith("r_templates/")) throw new Error("Modèle laissé intact."); ';
+
 for (const type of ["Log", "Meeting", "Decision"]) {
   test(`${type} : le template appelle l'include après le frontmatter`, async () => {
     const result = await applyType(type);
     const frontmatter = frontmatterOf(type);
     assert.ok(result.source.startsWith(frontmatter));
-    assert.ok(result.source.slice(frontmatter.length).startsWith('<%* await tp.file.include("[[Inc-TimestampRename]]") -%>'));
+    const call = `<%* ${type === "Decision" ? decisionGuard : ""}await tp.file.include("[[Inc-TimestampRename]]") -%>`;
+    assert.ok(result.source.slice(frontmatter.length).startsWith(call));
     assert.equal((result.source.match(/<%\*/g) || []).length, 1, "pas de code de renommage dupliqué dans le template");
     assert.deepEqual(result.includes, ["Inc-TimestampRename"]);
   });
@@ -148,6 +152,57 @@ for (const type of ["Log", "Meeting", "Decision"]) {
     }
   });
 }
+
+// Templater exécute aussi un fichier neuf reçu par synchronisation et ne le réécrit que si le
+// rendu aboutit : l'include doit donc échouer, pas seulement s'abstenir de renommer.
+for (const [type, title, filePath] of [
+  ["Log", "type_Log", "r_templates/templates/type_Log.md"],
+  ["Meeting", "type_Meeting", "r_templates/templates/type_Meeting.md"],
+  ["Log", "type_Log 1", "ailleurs/type_Log 1.md"],
+  ["Log", "CONVENTIONS", "r_templates/CONVENTIONS.md"],
+  ["Decision", "type_Decision", "r_templates/templates/type_Decision.md"],
+]) {
+  test(`${filePath} : le rendu est abandonné, rien n'est renommé ni modifié`, async () => {
+    const trace = {};
+    await assert.rejects(applyType(type, { title, path: filePath, trace }), /laissé intact/);
+    assert.deepEqual(trace.renames, []);
+    assert.deepEqual(trace.frontmatter, {});
+    assert.deepEqual(trace.notices, []);
+  });
+}
+
+// L'include d'avant la garde : la synchronisation ne garantit pas qu'il soit remplacé avant
+// l'arrivée du modèle.
+const withoutIncludeGuard = (source) => {
+  const old = source.replace(/^if \(tsFile\.basename\.startsWith\("type_"\)[\s\S]*?^}\n/m, "");
+  assert.notEqual(old, source, "la garde de l'include n'a pas été retirée");
+  return old;
+};
+
+test("type_Decision sous r_templates reste intact même avec l'ancien include", async () => {
+  const trace = {};
+  await assert.rejects(
+    applyType("Decision", {
+      title: "type_Decision",
+      path: "r_templates/templates/type_Decision.md",
+      includeFilter: withoutIncludeGuard,
+      trace,
+    }),
+    /Modèle laissé intact/,
+  );
+  assert.deepEqual(trace.includes, [], "l'include ne doit même pas être appelé");
+  assert.deepEqual(trace.renames, []);
+  assert.deepEqual(trace.frontmatter, {});
+});
+
+test("témoin : sans sa garde, l'ancien include renommerait un modèle", async () => {
+  const result = await applyType("Log", {
+    title: "type_Log",
+    path: "r_templates/templates/type_Log.md",
+    includeFilter: withoutIncludeGuard,
+  });
+  assert.deepEqual(result.renames, ["2026-11-16 14h05 - "]);
+});
 
 // Ordre canonique des propriétés (hors type_GTD-* et type_SRC-*, schémas codifiés).
 const head = ["parent", "type", "date", "time", "topic", "person", "rating"];

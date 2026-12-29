@@ -5,6 +5,12 @@
 // (« : » est interdit dans un nom de fichier, d'où le « h » : format Templater HH[h]mm.)
 // Le titre peut ensuite être complété manuellement.
 const tsFile = tp.config.target_file;
+// Un modèle n'est pas une note. Arrivé par synchronisation, Templater l'exécute comme un fichier
+// neuf. L'erreur abandonne tout le rendu : ni renommage, ni réécriture, le fichier reste intact.
+// Un simple « ne pas renommer » ne suffit pas : Templater réécrirait le modèle sans cet appel.
+if (tsFile.basename.startsWith("type_") || tsFile.path.startsWith("r_templates/")) {
+  throw new Error(`« ${tsFile.basename} » est un modèle ou un fichier de r_templates : laissé intact.`);
+}
 const tsTitle = tsFile.basename;
 const tsAt = tsTitle.lastIndexOf("@");
 const tsParent = tsAt > -1 ? tsTitle.slice(0, tsAt).trim() : "";
