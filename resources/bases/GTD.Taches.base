@@ -251,6 +251,7 @@ views:
       - property: gtd_fin
         direction: DESC
     columnSize:
+      file.name: 348
       formula.statut_tache: 40
   - type: table
     name: Terminées récemment
